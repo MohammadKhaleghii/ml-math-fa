@@ -27,10 +27,10 @@
 </div>
 
 <h2><span class="qn">1</span>سهم یک کلاس: <span class="l">p<sub>i</sub></span></h2>
-<p>در گرهی با 10 رکورد که 3 تا «Yes» و 7 تا «No» است:</p>
+<p>کلاسی 10 نفره را در نظر بگیرید که در آن 3 نفر مشروط شده‌اند («Yes») و 7 نفر نه («No»). در درخت تصمیم به چنین گروهی «گره» می‌گوییم و به هر نفر یک «رکورد»:</p>
 <div class="bar" aria-label="3 از 10 بله، 7 از 10 نه"><span style="width:30%;background:var(--bad)">Yes: 3</span><span style="width:70%;background:var(--accent)">No: 7</span></div>
 <div class="f">p<sub>Yes</sub> = <span class="fr"><i>3</i><i>10</i></span> = 0.3 &nbsp;&nbsp;&nbsp; p<sub>No</sub> = <span class="fr"><i>7</i><i>10</i></span> = 0.7<small>سهم = تعداد آن کلاس ÷ کل رکوردهای گره (همان کسر درس 2)</small></div>
-<p>به <span class="l">p<sub>i</sub></span> «فراوانی نسبی» هم می‌گویند. اگر یک رکورد را تصادفی از این گره برداریم، احتمال اینکه «Yes» باشد 0.3 است. پس سهم همان <strong>احتمال</strong> است.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>به <span class="l">p<sub>i</sub></span> «فراوانی نسبی» هم می‌گویند. اگر یک نفر را تصادفی از این کلاس انتخاب کنیم، احتمال اینکه مشروط شده باشد 0.3 است. پس سهم همان <strong>احتمال</strong> است.<sup class="cite"><a href="#s1">1</a></sup></p>
 <div class="callout good">
   <span class="label">جمع سهم‌ها همیشه 1 است</span>
   <span class="l">0.3 + 0.7 = 1</span>. چون هر رکورد دقیقاً در یک کلاس است. پس با دو کلاس، اگر یکی را بدانید دیگری <span class="l">1 − p</span> است. این را در <span class="l">Error rate = 1 − Accuracy</span> و در Gini <span class="l">(1 − Σ p²)</span> می‌بینید.
@@ -43,9 +43,10 @@
 <p>در درس 6 همهٔ داده‌ها وزن برابر داشتند. ولی گاهی بعضی سهم بزرگ‌تری دارند. مثال: کلاسی با 30 دانشجو میانگین 15 دارد و کلاسی با 10 دانشجو میانگین 19. میانگین کل <em>17 نیست</em>، چون کلاس اول سه برابر بزرگ‌تر است:</p>
 <div class="f">میانگین وزنی = <span class="fr"><i>30</i><i>40</i></span> × 15 + <span class="fr"><i>10</i><i>40</i></span> × 19 = 11.25 + 4.75 = 16<small>هر مقدار ضرب در سهم وزنش؛ جمع وزن‌ها 1 است</small></div>
 <div class="f">Σ<sub>j</sub> <span class="fr"><i>N<sub>j</sub></i><i>N</i></span> · I<sub>j</sub><small>شکل کلی؛ دقیقاً فرمول «ناخالصی فرزندها» در درخت تصمیم (درس 12 ml)</small></div>
-<h3>مثال درخت تصمیم (اسلاید 33)</h3>
-<p>شکاف «مالک خانه» 10 رکورد را به دو فرزند تقسیم کرد: 3 رکورد با ناخالصی 0 و 7 رکورد با ناخالصی 0.985:</p>
-<div class="f"><span class="fr"><i>3</i><i>10</i></span> × 0 + <span class="fr"><i>7</i><i>10</i></span> × 0.985 = 0 + 0.690 = 0.690</div>
+<h3>همین حساب در درخت تصمیم</h3>
+<p>20 دانشجو را با پرسش «سر کلاس‌ها حاضر می‌شود؟» دو گروه کرده‌ایم: گروه «بله» 15 نفر است با ناخالصی 0.32 و گروه «نه» 5 نفر با ناخالصی 0 (همه یک نتیجه دارند). ناخالصی کل بعد از شکاف، میانگین وزنی این دو است:</p>
+<div class="f"><span class="fr"><i>15</i><i>20</i></span> × 0.32 + <span class="fr"><i>5</i><i>20</i></span> × 0 = 0.24 + 0 = 0.24<small>گروه بزرگ‌تر وزن بیشتری دارد</small></div>
+<p>«ناخالصی» را در درس 11 می‌بینید؛ اینجا فقط عددی است که باید میانگین وزنی‌اش را بگیریم. در درس 12 دورهٔ ml همین حساب را برای داده‌های دیگری انجام می‌دهید. <span class="sl">اسلاید 33</span></p>
 
 <h2>بررسی فهم</h2>
 <div class="exercise" data-kind="mcq">
@@ -59,7 +60,7 @@
 </div>
 <div class="exercise" data-kind="num">
   <p class="q">میانگین وزنی، با دست.</p>
-  <div class="num-row" data-answer="0.686" data-tol="0.002"><span>فرزندها: 5 رکورد با 0.971، 3 رکورد با 0، 2 رکورد با 1</span><p class="why"><span class="l">5/10×0.971 + 3/10×0 + 2/10×1 = 0.4855 + 0 + 0.2 ≈ 0.686</span> (اسلاید 34)</p></div>
+  <div class="num-row" data-answer="0.524" data-tol="0.002"><span>سه گروه: 4 نفر با ناخالصی 0.811، 4 نفر با 0، 2 نفر با 1</span><p class="why"><span class="l">4/10×0.811 + 4/10×0 + 2/10×1 = 0.3244 + 0 + 0.2 ≈ 0.524</span></p></div>
   <div class="num-row" data-answer="0.3"><span>Classification error گرهٔ <span class="l">(Yes 3, No 7)</span></span><p class="why"><span class="l">1 − max(0.3, 0.7) = 0.3</span></p></div>
 </div>
 

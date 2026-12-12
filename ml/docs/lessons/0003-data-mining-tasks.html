@@ -29,36 +29,37 @@
 <p><strong>متغیر هدف</strong> (<span class="en">target</span> یا <span class="en">label</span>) ستونی است که می‌خواهیم حدسش بزنیم، مثل «قیمت خانه» یا «تقلب هست یا نه». ستون‌هایی که از رویشان حدس می‌زنیم <strong>متغیرهای پیش‌بین</strong> یا <strong>ویژگی</strong> (<span class="en">predictors / features</span>) نام دارند.<sup class="cite"><a href="#s1">1</a></sup></p>
 <div class="fam">
   <div class="card"><h3>با نظارت <span class="en">supervised</span></h3>
-    <p>هدف داریم. مدل روی داده‌هایی که جوابشان معلوم است (<strong>مجموعهٔ آموزشی</strong>) آموزش می‌بیند. اسلاید 58 این دسته را «مدل‌سازی پیش‌بینانه» می‌نامد.<sup class="cite"><a href="#s1">1</a></sup></p>
+    <p>هدف داریم. مدل روی داده‌هایی که جوابشان معلوم است (<strong>مجموعهٔ آموزشی</strong>) آموزش می‌بیند. به این دسته «مدل‌سازی پیش‌بینانه» (<span class="en">predictive modeling</span>) هم می‌گویند.<sup class="cite"><a href="#s4">4</a></sup></p>
     <ul><li>رگرسیون</li><li>طبقه‌بندی</li><li>پیش‌بینی آینده</li></ul></div>
   <div class="card"><h3>بدون نظارت <span class="en">unsupervised</span></h3>
     <p>هدفی نداریم. دنبال ساختار در خود داده‌ایم: چه چیزهایی شبیه‌اند، چه چیزهایی با هم می‌آیند، چه چیزی غیرعادی است.</p>
     <ul><li>خوشه‌بندی</li><li>قواعد انجمنی</li><li>تشخیص ناهنجاری (اغلب)</li></ul></div>
 </div>
-<p class="cap"><span class="tag add">تکمیل</span> اسلایدها اصطلاح «با نظارت/بدون نظارت» را نمی‌آورند، ولی این همان تقسیمی است که بقیهٔ درس یادگیری ماشین بر اساسش پیش می‌رود.<sup class="cite"><a href="#s2">2</a></sup></p>
+<p class="cap"><span class="tag add">تکمیل</span> این تقسیم در اسلایدها با این نام نیامده، ولی همان تقسیمی است که بقیهٔ درس یادگیری ماشین بر اساسش پیش می‌رود.<sup class="cite"><a href="#s2">2</a></sup></p>
 
-<h2><span class="qn">2</span>شش وظیفهٔ اسلاید 47</h2>
+<h2><span class="qn">2</span>شش وظیفهٔ اصلی <span class="sl">اسلاید 47 تا 55</span></h2>
+<p>هر وظیفه با یک مثال از یک کتاب‌فروشی آنلاین و یک اپ سفارش غذا:</p>
 <div class="table-wrap"><table>
-  <tr><th>وظیفه</th><th>نوع</th><th>خروجی</th><th>مثال اسلاید</th><th>روش نمونه</th></tr>
-  <tr><td><strong>توصیف</strong> <span class="en">Description</span></td><td>—</td><td>الگوی قابل فهم برای انسان</td><td>درخت تصمیم برای بیماری قلبی (سن، درد قفسهٔ سینه، سیگار)</td><td>درخت تصمیم (شفاف)؛ شبکهٔ عصبی کم‌شفاف است</td></tr>
-  <tr><td><strong>رگرسیون</strong> <span class="en">Regression</span></td><td>با نظارت</td><td><strong>عدد پیوسته</strong></td><td>معدل ارشد از روی معدل کارشناسی؛ قیمت خانه</td><td>رگرسیون خطی</td></tr>
-  <tr><td><strong>طبقه‌بندی</strong> <span class="en">Classification</span></td><td>با نظارت</td><td><strong>دستهٔ گسسته</strong></td><td>تراکنش تقلبی؛ ایمیل اسپم؛ تشخیص بیماری</td><td>درخت تصمیم، رگرسیون لجستیک، SVM</td></tr>
-  <tr><td><strong>پیش‌بینی</strong> <span class="en">Prediction</span></td><td>با نظارت</td><td>عدد یا دسته، دربارهٔ <strong>آینده</strong></td><td>قیمت سهام سه ماه بعد؛ تقاضای خودروی برقی</td><td>همان روش‌ها، به‌اضافهٔ سری زمانی</td></tr>
-  <tr><td><strong>خوشه‌بندی</strong> <span class="en">Clustering</span></td><td>بدون نظارت</td><td>گروه‌هایی از رکوردهای شبیه</td><td>بخش‌بندی مشتری‌ها بر اساس رفتار خرید</td><td>k-means</td></tr>
-  <tr><td><strong>انجمنی</strong> <span class="en">Association</span></td><td>بدون نظارت</td><td>قاعدهٔ «اگر … آنگاه …»</td><td>سبد خرید (درس 4)</td><td>Apriori</td></tr>
+  <tr><th>وظیفه</th><th>نوع</th><th>خروجی</th><th>مثال</th><th>روش نمونه</th></tr>
+  <tr><td><strong>توصیف</strong> <span class="en">Description</span></td><td>—</td><td>الگوی قابل فهم برای انسان</td><td>قاعده‌ای خوانا مثل «کاربرانی که دو سفارش آخرشان دیر رسیده و شکایت کرده‌اند معمولاً دیگر سفارش نمی‌دهند»</td><td>درخت تصمیم (شفاف)؛ شبکهٔ عصبی کم‌شفاف است</td></tr>
+  <tr><td><strong>رگرسیون</strong> <span class="en">Regression</span></td><td>با نظارت</td><td><strong>عدد پیوسته</strong></td><td>زمان رسیدن سفارش (دقیقه) از روی فاصله و ساعت</td><td>رگرسیون خطی</td></tr>
+  <tr><td><strong>طبقه‌بندی</strong> <span class="en">Classification</span></td><td>با نظارت</td><td><strong>دستهٔ گسسته</strong></td><td>نظر یک خواننده دربارهٔ کتاب مثبت است یا منفی</td><td>درخت تصمیم، رگرسیون لجستیک، SVM</td></tr>
+  <tr><td><strong>پیش‌بینی</strong> <span class="en">Prediction</span></td><td>با نظارت</td><td>عدد یا دسته، دربارهٔ <strong>آینده</strong></td><td>تعداد سفارش‌های شب امتحان‌های پایان‌ترم</td><td>همان روش‌ها، به‌اضافهٔ سری زمانی</td></tr>
+  <tr><td><strong>خوشه‌بندی</strong> <span class="en">Clustering</span></td><td>بدون نظارت</td><td>گروه‌هایی از رکوردهای شبیه</td><td>گروه‌بندی خواننده‌ها بر اساس ژانرها و زمان خرید</td><td>k-means</td></tr>
+  <tr><td><strong>انجمنی</strong> <span class="en">Association</span></td><td>بدون نظارت</td><td>قاعدهٔ «اگر … آنگاه …»</td><td>«خریداران کتاب آمار، کتاب پایتون هم می‌خرند» (درس 4)</td><td>Apriori</td></tr>
 </table></div>
-<p>منبع ستون‌ها: اسلایدهای 48 تا 55.<sup class="cite"><a href="#s1">1</a></sup> «توصیف» بیشتر یک <em>هدف</em> است تا یک نوع مسئله: همان درخت تصمیمی که طبقه‌بندی می‌کند، چون شفاف است، توصیف هم می‌کند (اسلاید 48).</p>
+<p>«توصیف» بیشتر یک <em>هدف</em> است تا یک نوع مسئله: همان درخت تصمیمی که طبقه‌بندی می‌کند، چون شفاف است، توصیف هم می‌کند. مثال‌های اسلایدها از حوزه‌های دیگرند (بیماری قلبی، معدل ارشد، تقلب، قیمت سهام)، ولی همین شش نوع‌اند.</p>
 
 <div class="callout warn">
-  <span class="label"><span class="tag fix">اصلاح</span> «estimation» همان رگرسیون است</span>
-  اسلاید 53 می‌گوید پیش‌بینی «شبیه طبقه‌بندی و <span class="en">estimation</span>» است، ولی estimation هیچ‌جا تعریف نشده. منظور <strong>رگرسیون</strong> است: کتاب Larose، که این بخش از آن آمده، اسم این وظیفه را Estimation گذاشته است.<sup class="cite"><a href="#s3">3</a></sup>
+  <span class="label"><span class="tag fix">اصلاح</span> «estimation» همان رگرسیون است <span class="sl">اسلاید 53</span></span>
+  اسلاید: پیش‌بینی «شبیه طبقه‌بندی و <span class="en">estimation</span>» است، بدون تعریف estimation ← درست: estimation همان <strong>رگرسیون</strong> است؛ کتاب Larose این نام را به کار می‌برد.<sup class="cite"><a href="#s3">3</a></sup>
 </div>
 
 <h3>طبقه‌بندی یا رگرسیون؟ فقط به خروجی نگاه کنید</h3>
 <div class="table-wrap"><table>
   <tr><th></th><th>طبقه‌بندی</th><th>رگرسیون</th></tr>
   <tr><td>خروجی</td><td>برچسب از یک فهرست بسته: اسپم/عادی، کم/متوسط/زیاد</td><td>عدد روی یک بازهٔ پیوسته: 12.7 میلیون، 17.25</td></tr>
-  <tr><td>شکل اسلاید 52</td><td>یک <em>مرز</em> که دو دسته نقطه را جدا می‌کند</td><td>یک <em>خط</em> که از میان ابر نقطه‌ها می‌گذرد</td></tr>
+  <tr><td>در نمودار</td><td>یک <em>مرز</em> که دو دسته نقطه را جدا می‌کند</td><td>یک <em>خط</em> که از میان ابر نقطه‌ها می‌گذرد</td></tr>
 </table></div>
 <div class="callout good">
   <span class="label"><span class="tag add">تکمیل</span> دو دام رایج</span>
@@ -66,18 +67,18 @@
   <p><span class="qn">2</span>عدد بودن خروجی کافی نیست. «کد استان» یا «شمارهٔ دسته» عدد است ولی دسته‌ای است. پرسش درست این است: آیا 2.5 معنا دارد؟ اگر نه، طبقه‌بندی است.</p>
 </div>
 
-<h2><span class="qn">3</span>همان وظایف، با نام‌های کتاب Tan (اسلاید 57 و 58)</h2>
-<p>اسلاید 57 فهرست دیگری با چهار وظیفه دارد. دو فهرست از دو کتاب مختلف آمده‌اند و اسلایدها ربطشان را نگفته‌اند:<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s4">4</a></sup></p>
+<h2><span class="qn">3</span>همان وظایف، با نام‌های کتاب Tan <span class="sl">اسلاید 57 و 58</span></h2>
+<p>کتاب Tan همین وظایف را در چهار دسته می‌گذارد. اگر در منبعی این نام‌ها را دیدید، معادلشان این است:<sup class="cite"><a href="#s4">4</a></sup></p>
 <div class="table-wrap"><table>
-  <tr><th>نام در اسلاید 58 (Tan)</th><th>معادل در اسلاید 47</th></tr>
+  <tr><th>نام در کتاب Tan</th><th>معادل در جدول بالا</th></tr>
   <tr><td>مدل‌سازی پیش‌بینانه <span class="en">Predictive Modeling</span></td><td>رگرسیون + طبقه‌بندی + پیش‌بینی</td></tr>
   <tr><td>تحلیل خوشه <span class="en">Cluster Analysis</span></td><td>خوشه‌بندی</td></tr>
   <tr><td>تحلیل انجمنی <span class="en">Association Analysis</span></td><td>انجمنی</td></tr>
-  <tr><td>تشخیص ناهنجاری <span class="en">Anomaly Detection</span></td><td><strong>در فهرست 47 نیست.</strong> یافتن رکوردهای غیرعادی، مثل تقلب یا محصول معیوب. ابزار سادهٔ آن را در درس‌های 6 و 7 می‌سازید (3σ و IQR).</td></tr>
+  <tr><td>تشخیص ناهنجاری <span class="en">Anomaly Detection</span></td><td><strong>در جدول بالا نیست.</strong> یافتن رکوردهای غیرعادی، مثل سفارشی با مبلغ 50 برابر میانگین یا کارتی که ناگهان از شهر دیگری خرید می‌کند. ابزار سادهٔ آن را در درس‌های 6 و 7 می‌سازید (3σ و IQR).</td></tr>
 </table></div>
 
 <h2><span class="qn">4</span>کاربردها: کدام وظیفه پشت هر کدام است؟</h2>
-<p>اسلایدهای 24 تا 33 هشت حوزه را نشان می‌دهند. این جدول هر حوزه را به وظیفهٔ غالبش وصل می‌کند:<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>هر حوزهٔ کاربردی معمولاً یک یا دو وظیفهٔ غالب دارد: <span class="sl">اسلاید 24 تا 33</span></p>
 <div class="table-wrap"><table>
   <tr><th>حوزه</th><th>کار</th><th>وظیفه</th></tr>
   <tr><td>سلامت</td><td>پیش‌بینی پیامد بیمار</td><td>طبقه‌بندی / پیش‌بینی</td></tr>
@@ -89,12 +90,13 @@
   <tr><td>CRM</td><td>شناسایی، جذب و نگهداشت مشتری</td><td>خوشه‌بندی / طبقه‌بندی</td></tr>
 </table></div>
 <div class="callout warn">
-  <span class="label"><span class="tag warn">احتیاط</span> تشخیص دروغ (اسلاید 27)</span>
+  <span class="label"><span class="tag warn">احتیاط</span> تشخیص دروغ <span class="sl">اسلاید 27</span></span>
   تشخیص دروغ از روی چهره پشتوانهٔ علمی ضعیفی دارد، چون حالت چهره نشانهٔ قابل اعتمادی از دروغ نیست. این مثال را نمونه‌ای از «طبقه‌بندی تصویر» بدانید، نه کاربردی جاافتاده.
 </div>
 
 <h2><span class="qn">5</span>بیش‌برازش: مهم‌ترین چالش برای یادگیری ماشین</h2>
-<p>اسلاید 62: بیش‌برازش (<span class="en">overfitting</span>) یعنی مدل دادهٔ آموزشی را با نویز و داده‌های پرتش «حفظ» می‌کند. روی دادهٔ آموزشی عالی است و روی دادهٔ تازه ضعیف.<sup class="cite"><a href="#s1">1</a></sup> مثل دانشجویی که جواب‌های نمونه‌سؤال را حفظ کرده ولی سؤال تازه را نمی‌تواند حل کند.</p>
+<p>بیش‌برازش (<span class="en">overfitting</span>) یعنی مدل دادهٔ آموزشی را با نویز و داده‌های پرتش «حفظ» می‌کند. روی دادهٔ آموزشی عالی است و روی دادهٔ تازه ضعیف.<sup class="cite"><a href="#s5">5</a></sup> مثل دانشجویی که جواب‌های نمونه‌سؤال را حفظ کرده ولی سؤال تازه را نمی‌تواند حل کند. <span class="sl">اسلاید 62</span></p>
+<p><strong>مثال:</strong> مدلی که زمان رسیدن غذا را حدس می‌زند یاد گرفته «سفارش شمارهٔ 4581 دقیقاً 47 دقیقه طول کشید». روی همان سفارش‌های قدیمی خطایش تقریباً صفر است، ولی برای سفارش فردا هیچ کمکی نمی‌کند، چون شمارهٔ سفارش دلیل تأخیر نبود.</p>
 <p>تنها راه فهمیدنش این است که مدل را روی داده‌ای بسنجیم که <strong>در آموزش ندیده</strong>. برای همین داده را تقسیم می‌کنیم:<sup class="cite"><a href="#s2">2</a></sup></p>
 <div class="split" aria-label="تقسیم داده">
   <div style="width:70%;background:var(--accent)">آموزش</div>
@@ -105,9 +107,9 @@
 <ul>
   <li><strong>نشانه:</strong> دقت آموزش خیلی بالا، دقت آزمون خیلی پایین‌تر.</li>
   <li><strong>علت‌های رایج:</strong> مدل بیش از حد پیچیده، یا دادهٔ آموزشی کم یا غیرنماینده.<sup class="cite"><a href="#s5">5</a></sup></li>
-  <li><strong>راه‌حل‌ها (اسلاید 62):</strong> اعتبارسنجی دقیق مدل و منظم‌سازی (<span class="en">regularization</span>)؛ همچنین مدل ساده‌تر یا دادهٔ بیشتر.</li>
+  <li><strong>راه‌حل‌ها:</strong> اعتبارسنجی دقیق مدل و منظم‌سازی (<span class="en">regularization</span>)؛ همچنین مدل ساده‌تر یا دادهٔ بیشتر.</li>
 </ul>
-<p>سه چالش دیگر اسلاید 60: <strong>کلان‌داده</strong> (ذخیره و پردازش حجم زیاد)، <strong>هزینهٔ مقیاس</strong> (هزینهٔ محاسبه با حجم داده بالا می‌رود) و <strong>حریم خصوصی و امنیت</strong> (حفاظت از دادهٔ حساس).<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>سه چالش دیگر: <strong>کلان‌داده</strong> (ذخیره و پردازش حجم زیاد)، <strong>هزینهٔ مقیاس</strong> (هزینهٔ محاسبه با حجم داده بالا می‌رود) و <strong>حریم خصوصی و امنیت</strong> (حفاظت از دادهٔ حساس، مثل آدرس خانهٔ کاربران اپ غذا). <span class="sl">اسلاید 60</span></p>
 
 <h2>تمرین 1: کدام وظیفه؟</h2>
 <div class="exercise" data-kind="match" data-choices="reg:رگرسیون|cls:طبقه‌بندی|clu:خوشه‌بندی|asc:انجمنی|ano:ناهنجاری">
@@ -142,7 +144,7 @@
   </div>
 </div>
 <div class="exercise" data-kind="mcq">
-  <p class="q">در اسلاید 53، واژهٔ «estimation» به کدام وظیفه اشاره دارد؟</p>
+  <p class="q">در بعضی کتاب‌ها (مثل Larose) واژهٔ «estimation» برای یک وظیفه به کار می‌رود. کدام؟</p>
   <div class="options">
     <button data-correct data-why="کتاب Larose رگرسیون را Estimation می‌نامد.">رگرسیون، یعنی تخمین عدد پیوسته</button>
     <button data-why="طبقه‌بندی جداگانه در همان جمله آمده است.">طبقه‌بندی، یعنی تخمین یک دسته</button>

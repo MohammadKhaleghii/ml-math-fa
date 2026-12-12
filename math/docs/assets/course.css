@@ -235,3 +235,6 @@ figcaption, .cap { font-size: .85rem; color: var(--muted); }
 
 /* Item numbers inside Persian text (questions, headings, table rows): a badge, so they never merge with formula digits */
 .qn { display: inline-block; direction: ltr; min-width: 1.7em; padding: 0 .35em; margin: 0 0 0 .5em; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .85em; line-height: 1.7; text-align: center; font-variant-numeric: tabular-nums; vertical-align: .05em; }
+
+/* Small pointer to the slide deck. The lesson never depends on it. */
+.sl { display: inline-block; font-size: .72rem; font-weight: 400; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0 .55em; margin-inline-start: .4em; line-height: 1.6; vertical-align: .15em; white-space: nowrap; }

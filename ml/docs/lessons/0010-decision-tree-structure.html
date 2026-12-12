@@ -19,82 +19,85 @@
 
 <p class="kicker">درس 10 از 14 · جلسهٔ «Decision Tree»، ص 14 تا 26 · حدود 30 دقیقه</p>
 <h1>درخت تصمیم:<br>ساختار، الگوریتم Hunt و انواع شکاف</h1>
-<p class="lede">در پایان این درس باید بتوانید یک رکورد تازه را با درخت تصمیم طبقه‌بندی کنید، مراحل الگوریتم Hunt را روی دادهٔ وام دنبال کنید، و برای هر نوع ویژگی (دودویی، اسمی، ترتیبی، پیوسته) بگویید چه شکاف‌هایی مجاز است.</p>
+<p class="lede">در پایان این درس باید بتوانید یک رکورد تازه را با درخت تصمیم طبقه‌بندی کنید، با الگوریتم Hunt یک درخت کوچک را قدم‌به‌قدم بسازید، و برای هر نوع ویژگی (دودویی، اسمی، ترتیبی، پیوسته) بگویید چه شکاف‌هایی مجاز است.</p>
 
-<h2><span class="qn">1</span>سه نوع گره</h2>
+<h2><span class="qn">1</span>سه نوع گره <span class="sl">اسلاید 15</span></h2>
 <div class="table-wrap"><table>
   <tr><th>گره</th><th>یال ورودی</th><th>یال خروجی</th><th>چه دارد</th></tr>
   <tr><td><strong>ریشه</strong> <span class="en">root</span></td><td>ندارد</td><td>صفر یا بیشتر</td><td>اولین پرسش دربارهٔ یک ویژگی</td></tr>
   <tr><td><strong>داخلی</strong> <span class="en">internal</span></td><td>دقیقاً یکی</td><td>دو یا بیشتر</td><td>یک پرسش (<span class="en">attribute test condition</span>)</td></tr>
   <tr><td><strong>برگ</strong> <span class="en">leaf</span></td><td>دقیقاً یکی</td><td>ندارد</td><td>یک برچسب کلاس</td></tr>
 </table></div>
-<p class="cap">منبع: اسلاید 15 و کتاب Tan.<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s2">2</a></sup></p>
+<p>درخت تصمیم مثل بازی «بیست سؤالی» است: هر گرهٔ داخلی یک سؤال دربارهٔ یک ویژگی می‌پرسد، جواب تعیین می‌کند به کدام شاخه بروید، و برگ جواب نهایی را می‌دهد.<sup class="cite"><a href="#s2">2</a></sup></p>
 <div class="callout warn">
-  <span class="label"><span class="tag warn">احتیاط</span> ریشه «مهم‌ترین ویژگی» است؟</span>
-  اسلاید 15 می‌گوید ریشه «مهم‌ترین ویژگی» را نشان می‌دهد. دقیق‌ترش این است: ریشه ویژگی‌ای است که الگوریتم در <em>اولین قدم</em> با معیارش (درس 12) بهترین تشخیص داده است. چون الگوریتم حریصانه قدم‌به‌قدم انتخاب می‌کند، این لزوماً مهم‌ترین ویژگی در کل درخت نیست.<sup class="cite"><a href="#s4">4</a></sup>
+  <span class="label"><span class="tag warn">احتیاط</span> ریشه «مهم‌ترین ویژگی» است؟ <span class="sl">اسلاید 15</span></span>
+  ریشه ویژگی‌ای است که الگوریتم در <em>اولین قدم</em> با معیارش (درس 12) بهترین تشخیص داده است. چون الگوریتم حریصانه و قدم‌به‌قدم انتخاب می‌کند، این لزوماً مهم‌ترین ویژگی در کل درخت نیست.<sup class="cite"><a href="#s4">4</a></sup>
 </div>
 
 <h2><span class="qn">2</span>طبقه‌بندی یک رکورد تازه</h2>
-<p>درخت پستانداران (اسلاید 16 تا 18):</p>
-<div class="tree" aria-label="درخت تصمیم پستانداران"><ul><li><span class="q">Body Temperature?</span>
+<p>یک اپ سفارش غذا می‌خواهد پیش‌بینی کند سفارش <strong>دیر می‌رسد</strong> یا نه. این درختی است که در بخش 3 خودمان می‌سازیم:</p>
+<div class="tree" aria-label="درخت تصمیم تأخیر سفارش غذا"><ul><li><span class="q">Raining?</span>
   <ul>
-    <li><span class="edge">warm →</span> <span class="q">Gives Birth?</span>
-      <ul><li><span class="edge">yes →</span> <span class="leaf">Mammal</span></li><li><span class="edge">no →</span> <span class="leaf">Non-mammal</span></li></ul></li>
-    <li><span class="edge">cold →</span> <span class="leaf">Non-mammal</span></li>
+    <li><span class="edge">yes →</span> <span class="leaf">Late</span></li>
+    <li><span class="edge">no →</span> <span class="q">Time slot?</span>
+      <ul><li><span class="edge">lunch →</span> <span class="leaf">On time</span></li>
+      <li><span class="edge">afternoon / dinner →</span> <span class="q">Distance ≤ 4.5 km?</span>
+        <ul><li><span class="edge">yes →</span> <span class="leaf">On time</span></li><li><span class="edge">no →</span> <span class="leaf">Late</span></li></ul></li></ul></li>
   </ul></li></ul></div>
-<p><strong>فلامینگو</strong> (خونگرم، زایا نیست): از ریشه شروع کن ← خونگرم ← «زایا؟» ← نه ← <strong>غیرپستاندار</strong>.<sup class="cite"><a href="#s1">1</a></sup></p>
-<p><strong>هر مسیر از ریشه تا برگ یک قاعده است</strong> (اسلاید 19): «اگر خونگرم <em>و</em> زایا، آنگاه پستاندار». برای همین درخت تصمیم مدلی شفاف و قابل توضیح است (درس 3، وظیفهٔ «توصیف»).</p>
+<p><strong>سفارش تازه:</strong> هوا صاف، وقت شام، فاصلهٔ <span class="l">5.5</span> کیلومتر. از ریشه شروع کنید ← باران نمی‌آید ← «وقت؟» ← شام ← «فاصله ≤ 4.5؟» ← نه ← <strong>دیر می‌رسد</strong>.</p>
+<p><strong>هر مسیر از ریشه تا برگ یک قاعده است:</strong> «اگر باران نمی‌آید <em>و</em> سفارش عصر یا شام است <em>و</em> فاصله بیشتر از 4.5 کیلومتر است، آنگاه دیر می‌رسد». برای همین درخت تصمیم مدلی شفاف و قابل توضیح است (درس 3، وظیفهٔ «توصیف»). اسلایدها همین کار را با درختی برای تشخیص پستانداران انجام می‌دهند (دمای بدن، بعد زایا بودن). <span class="sl">اسلاید 16 تا 18</span></p>
 
-<h2><span class="qn">3</span>الگوریتم Hunt: ساختن درخت قدم‌به‌قدم</h2>
-<p>درخت به‌صورت <strong>بازگشتی</strong> رشد می‌کند (اسلاید 22)<sup class="cite"><a href="#s1">1</a></sup>:</p>
+<h2><span class="qn">3</span>الگوریتم Hunt: ساختن درخت قدم‌به‌قدم <span class="sl">اسلاید 22 و 23</span></h2>
+<p>درخت به‌صورت <strong>بازگشتی</strong> رشد می‌کند<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s3">3</a></sup>:</p>
 <ol class="trace">
   <li>همهٔ رکوردهای آموزشی در یک گره (ریشه) هستند.</li>
   <li>اگر همهٔ رکوردهای گره یک کلاس دارند، آن گره <strong>برگ</strong> با همان کلاس است. تمام.</li>
   <li>وگرنه یک پرسش (شرط آزمون روی یک ویژگی) با «معیار شکاف» انتخاب کن (درس 12) و برای هر جواب یک گره فرزند بساز. رکوردها بر اساس جوابشان بین فرزندها تقسیم می‌شوند.</li>
   <li>قدم 2 و 3 را برای هر فرزند تکرار کن، تا همه برگ شوند یا دیگر شکافی ممکن نباشد. در این حالت برچسب برگ کلاس اکثریت است.</li>
 </ol>
-<h3>روی دادهٔ وام (اسلاید 23)</h3>
+<h3>روی 10 سفارش ثبت‌شده</h3>
 <div class="table-wrap"><table>
-  <tr><th class="num">ID</th><th>مالک خانه</th><th>تأهل</th><th class="num">درآمد (هزار)</th><th>نکول کرد؟</th></tr>
-  <tr><td class="num">1</td><td>Yes</td><td>Single</td><td class="num">125</td><td>No</td></tr>
-  <tr><td class="num">2</td><td>No</td><td>Married</td><td class="num">100</td><td>No</td></tr>
-  <tr><td class="num">3</td><td>No</td><td>Single</td><td class="num">70</td><td>No</td></tr>
-  <tr><td class="num">4</td><td>Yes</td><td>Married</td><td class="num">120</td><td>No</td></tr>
-  <tr><td class="num">5</td><td>No</td><td>Divorced</td><td class="num">95</td><td><strong>Yes</strong></td></tr>
-  <tr><td class="num">6</td><td>No</td><td>Single</td><td class="num">60</td><td>No</td></tr>
-  <tr><td class="num">7</td><td>Yes</td><td>Divorced</td><td class="num">220</td><td>No</td></tr>
-  <tr><td class="num">8</td><td>No</td><td>Single</td><td class="num">85</td><td><strong>Yes</strong></td></tr>
-  <tr><td class="num">9</td><td>No</td><td>Married</td><td class="num">75</td><td>No</td></tr>
-  <tr><td class="num">10</td><td>No</td><td>Single</td><td class="num">90</td><td><strong>Yes</strong></td></tr>
+  <tr><th class="num">ID</th><th>باران؟</th><th>وقت سفارش</th><th class="num">فاصله (km)</th><th>دیر رسید؟</th></tr>
+  <tr><td class="num">1</td><td>نه</td><td>ناهار</td><td class="num">2</td><td>نه</td></tr>
+  <tr><td class="num">2</td><td>بله</td><td>شام</td><td class="num">3</td><td><strong>بله</strong></td></tr>
+  <tr><td class="num">3</td><td>نه</td><td>شام</td><td class="num">6</td><td><strong>بله</strong></td></tr>
+  <tr><td class="num">4</td><td>نه</td><td>ناهار</td><td class="num">5</td><td>نه</td></tr>
+  <tr><td class="num">5</td><td>بله</td><td>ناهار</td><td class="num">1.5</td><td><strong>بله</strong></td></tr>
+  <tr><td class="num">6</td><td>نه</td><td>شام</td><td class="num">2.5</td><td>نه</td></tr>
+  <tr><td class="num">7</td><td>نه</td><td>عصر</td><td class="num">7</td><td><strong>بله</strong></td></tr>
+  <tr><td class="num">8</td><td>بله</td><td>عصر</td><td class="num">4</td><td><strong>بله</strong></td></tr>
+  <tr><td class="num">9</td><td>نه</td><td>عصر</td><td class="num">3</td><td>نه</td></tr>
+  <tr><td class="num">10</td><td>نه</td><td>ناهار</td><td class="num">4.5</td><td>نه</td></tr>
 </table></div>
 <ol class="trace">
-  <li><strong>(a)</strong> همه در یک گره: 7 تا No و 3 تا Yes. اگر همین‌جا بایستیم، برگ «No» (کلاس اکثریت) است.</li>
-  <li><strong>(b)</strong> شکاف روی «مالک خانه». شاخهٔ Yes (ID 1، 4، 7) همه No است، پس <em>برگ</em>. شاخهٔ No هنوز مخلوط است (4 تا No، 3 تا Yes).</li>
-  <li><strong>(c)</strong> شاخهٔ No با «تأهل» شکافته می‌شود: Married (ID 2، 9) همه No است (برگ). Single یا Divorced (ID 3، 5، 6، 8، 10): 2 تا No و 3 تا Yes.</li>
-  <li><strong>(d)</strong> آن گره با «درآمد کمتر از 78» شکافته می‌شود: ID 3 و 6 (درآمد 70 و 60) No هستند و ID 5، 8، 10 (درآمد 95، 85، 90) همه Yes. حالا همهٔ برگ‌ها خالص‌اند.</li>
+  <li><strong>(a)</strong> همه در یک گره: 5 تا «دیر» و 5 تا «به‌موقع». کاملاً مخلوط، پس باید شکافت.</li>
+  <li><strong>(b)</strong> شکاف روی «باران؟». شاخهٔ «بله» (ID 2، 5، 8) همه دیر رسیده‌اند، پس <em>برگ</em> «دیر». شاخهٔ «نه» (7 سفارش) هنوز مخلوط است: 2 دیر و 5 به‌موقع.</li>
+  <li><strong>(c)</strong> شاخهٔ «نه» با «وقت سفارش» شکافته می‌شود، به‌صورت دوشاخهٔ <span class="l">{ناهار} | {عصر، شام}</span>. ناهار (ID 1، 4، 10) همه به‌موقع‌اند: برگ. عصر یا شام (ID 3، 6، 7، 9): 2 دیر و 2 به‌موقع.</li>
+  <li><strong>(d)</strong> آن گره با «فاصله ≤ 4.5» شکافته می‌شود. 4.5 وسط 3 و 6 است، یعنی بین بیشترین فاصلهٔ به‌موقع و کمترین فاصلهٔ دیر. ID 6 و 9 (فاصلهٔ 2.5 و 3) به‌موقع‌اند و ID 3 و 7 (فاصلهٔ 6 و 7) دیر. حالا همهٔ برگ‌ها خالص‌اند و درخت بخش 2 کامل شده است.</li>
 </ol>
+<p>چرا اول «باران» و نه «فاصله»؟ اینجا ترتیب را خودمان انتخاب کردیم تا قدم‌ها ساده باشند. در درس 12 یاد می‌گیرید الگوریتم چطور با یک عدد (کاهش ناخالصی) بهترین پرسش هر گره را انتخاب می‌کند. اسلایدها همین چهار قدم را روی جدول 10 رکوردی وام نشان می‌دهند: مالک خانه، بعد وضعیت تأهل، بعد درآمد.</p>
 
-<h2><span class="qn">4</span>هر نوع ویژگی، چه شکافی؟</h2>
+<h2><span class="qn">4</span>هر نوع ویژگی، چه شکافی؟ <span class="sl">اسلاید 24 تا 26</span></h2>
 <div class="table-wrap"><table>
   <tr><th>نوع ویژگی</th><th>مثال</th><th>شکاف‌های مجاز</th></tr>
-  <tr><td><strong>دودویی</strong> <span class="en">binary</span></td><td>دمای بدن: خونگرم / خونسرد</td><td>فقط دو شاخه</td></tr>
-  <tr><td><strong>اسمی</strong> <span class="en">nominal</span></td><td>تأهل: Single / Married / Divorced</td><td>چندشاخه (یک شاخه برای هر مقدار)، یا دوشاخه با هر گروه‌بندی دلخواه. برای k مقدار، <span class="l">2<sup>k−1</sup> − 1</span> گروه‌بندی دوتایی وجود دارد. برای تأهل (k = 3) سه گروه‌بندی (اسلاید 40 و 42).</td></tr>
-  <tr><td><strong>ترتیبی</strong> <span class="en">ordinal</span></td><td>سایز پیراهن: S &lt; M &lt; L &lt; XL</td><td>چندشاخه، یا دوشاخه به شرطی که <strong>ترتیب حفظ شود</strong></td></tr>
-  <tr><td><strong>پیوسته</strong> <span class="en">continuous</span></td><td>درآمد سالانه</td><td>دوشاخه با آستانه (<span class="l">درآمد ≤ t</span>)، یا چندشاخه با بازه‌ها (<span class="l">&lt;10K</span>، <span class="l">10K تا 25K</span>، …)</td></tr>
+  <tr><td><strong>دودویی</strong> <span class="en">binary</span></td><td>باران: بله / نه</td><td>فقط دو شاخه</td></tr>
+  <tr><td><strong>اسمی</strong> <span class="en">nominal</span></td><td>وقت سفارش: ناهار / عصر / شام</td><td>چندشاخه (یک شاخه برای هر مقدار)، یا دوشاخه با هر گروه‌بندی دلخواه. برای k مقدار، <span class="l">2<sup>k−1</sup> − 1</span> گروه‌بندی دوتایی وجود دارد. اینجا (k = 3) سه گروه‌بندی: <span class="l">{ناهار} | {عصر، شام}</span>، <span class="l">{عصر} | {ناهار، شام}</span>، <span class="l">{شام} | {ناهار، عصر}</span>.</td></tr>
+  <tr><td><strong>ترتیبی</strong> <span class="en">ordinal</span></td><td>اندازهٔ سفارش: کوچک &lt; متوسط &lt; بزرگ &lt; خیلی بزرگ</td><td>چندشاخه، یا دوشاخه به شرطی که <strong>ترتیب حفظ شود</strong>: <span class="l">{کوچک، متوسط} | {بزرگ، خیلی بزرگ}</span> مجاز است، <span class="l">{کوچک، بزرگ} | {متوسط، خیلی بزرگ}</span> نه.</td></tr>
+  <tr><td><strong>پیوسته</strong> <span class="en">continuous</span></td><td>فاصله (کیلومتر)</td><td>دوشاخه با آستانه (<span class="l">فاصله ≤ t</span>)، یا چندشاخه با بازه‌ها (<span class="l">&lt; 2</span>، <span class="l">2 تا 5</span>، <span class="l">&gt; 5</span>)</td></tr>
 </table></div>
 <div class="callout warn">
-  <span class="label"><span class="tag fix">اصلاح</span> اسلاید 24 و 25</span>
+  <span class="label"><span class="tag fix">اصلاح</span> <span class="sl">اسلاید 24 و 25</span></span>
   <p><span class="qn">1</span>عنوان اسلاید 24 «Binary Attributes» است ولی متنش دربارهٔ ویژگی‌های <em>ترتیبی</em> است. ویژگی دودویی فقط دو مقدار دارد و فقط دوشاخه می‌شود.</p>
-  <p><span class="qn">2</span>اسلاید 25 گروه‌بندی (c) یعنی <span class="l">{Small, Large} | {Medium, Extra Large}</span> را کنار دو گروه‌بندی دیگر می‌آورد، ولی این گروه‌بندی <strong>مجاز نیست</strong>: ترتیب را می‌شکند، چون Medium بین Small و Large است. اسلایدهای خود Tan صریحاً همین را می‌گویند.<sup class="cite"><a href="#s2">2</a></sup></p>
+  <p><span class="qn">2</span>گروه‌بندی (c) اسلاید 25، یعنی <span class="l">{Small, Large} | {Medium, Extra Large}</span>، <strong>مجاز نیست</strong>، چون ترتیب را می‌شکند. اسلایدهای خود Tan هم همین را می‌گویند.<sup class="cite"><a href="#s2">2</a></sup></p>
 </div>
 
 <h2>تمرین 1: درخت را دنبال کنید</h2>
-<div class="exercise" data-kind="match" data-choices="m:Mammal|n:Non-mammal">
-  <p class="q">با درخت پستانداران بالا، هر جانور به کدام برگ می‌رسد؟</p>
-  <div class="match-row" data-answer="m"><span>نهنگ: خونگرم، زایا</span><p class="why">warm ← yes ← Mammal.</p></div>
-  <div class="match-row" data-answer="n"><span>مار پیتون: خونسرد، زایا نیست</span><p class="why">cold ← بلافاصله برگ.</p></div>
-  <div class="match-row" data-answer="n"><span>پنگوئن: خونگرم، زایا نیست</span><p class="why">warm ← no ← Non-mammal.</p></div>
-  <div class="match-row" data-answer="n"><span>کوسهٔ پلنگی: خونسرد، زایا</span><p class="why">ریشه می‌گوید cold، پس پرسش «زایا» اصلاً پرسیده نمی‌شود.</p></div>
+<div class="exercise" data-kind="match" data-choices="late:دیر می‌رسد|ok:به‌موقع">
+  <p class="q">با درخت سفارش غذای بخش 2، هر سفارش به کدام برگ می‌رسد؟</p>
+  <div class="match-row" data-answer="late"><span>باران، ناهار، 1 کیلومتر</span><p class="why">باران ← بله ← بلافاصله برگ «دیر». فاصله اصلاً پرسیده نمی‌شود.</p></div>
+  <div class="match-row" data-answer="ok"><span>هوا صاف، ناهار، 8 کیلومتر</span><p class="why">باران نه ← ناهار ← برگ «به‌موقع». با اینکه فاصله زیاد است، درخت آن را نمی‌پرسد.</p></div>
+  <div class="match-row" data-answer="ok"><span>هوا صاف، شام، 3 کیلومتر</span><p class="why">باران نه ← شام ← <span class="l">3 ≤ 4.5</span> ← به‌موقع.</p></div>
+  <div class="match-row" data-answer="late"><span>هوا صاف، عصر، 6 کیلومتر</span><p class="why">باران نه ← عصر ← <span class="l">6 &gt; 4.5</span> ← دیر.</p></div>
 </div>
 
 <h2>تمرین 2: شکاف مجاز</h2>
@@ -109,6 +112,7 @@
   <p class="q">شمارش.</p>
   <div class="num-row" data-answer="7"><span>ویژگی اسمی با 4 مقدار چند گروه‌بندی دوتایی دارد؟</span><p class="why"><span class="l">2<sup>3</sup> − 1 = 7</span></p></div>
   <div class="num-row" data-answer="3"><span>ویژگی ترتیبی با 4 مقدار چند شکاف دوتایی مجاز دارد؟</span><p class="why">برش فقط بین دو مقدار کنار هم ممکن است: سه جا.</p></div>
+  <div class="num-row" data-answer="2"><span>در قدم (b) جدول سفارش‌ها، شاخهٔ «باران نمی‌آید» چند سفارش دیر دارد؟</span><p class="why">ID 3 و 7.</p></div>
 </div>
 
 <h2>معیار پایان درس 10</h2>
@@ -120,7 +124,7 @@
 
 <div class="callout">
   <span class="label">منبع اصلی (30 دقیقه)</span>
-  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/slides/chap3_basic_classification.pdf">اسلایدهای فصل 3 کتاب Tan (Basic Classification)</a>. همین دادهٔ وام و الگوریتم Hunt آنجاست، با شکل‌های واضح‌تر.
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/slides/chap3_basic_classification.pdf">اسلایدهای فصل 3 کتاب Tan (Basic Classification)</a>: الگوریتم Hunt و انواع شکاف با شکل‌های واضح. بعد از آن، قدم‌های Hunt را روی جدول وام آنجا خودتان دنبال کنید.
 </div>
 <div class="ask"><strong>سؤال دارید؟</strong> مثلاً «چرا درخت حریصانه رشد می‌کند و بهترین درخت ممکن را پیدا نمی‌کند؟» را در چت بپرسید.</div>
 

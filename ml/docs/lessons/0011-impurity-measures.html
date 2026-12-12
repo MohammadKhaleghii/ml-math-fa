@@ -18,35 +18,35 @@
   این درس <strong>لگاریتم پایه 2</strong> دارد که در درس‌های قبل نبود. اول <a href="../../../math/docs/lessons/0009-proportions-and-weighted-average.html">درس 9 ریاضی (سهم و احتمال)</a> و <a href="../../../math/docs/lessons/0010-logarithm-base-2.html">درس 10 ریاضی (لگاریتم پایه 2)</a> را بخوانید. <a href="../../../math/docs/lessons/0011-impurity-by-hand.html">درس 11 ریاضی</a> همین فرمول‌ها را با تمرین بی‌پایان دارد.
 </div>
 
-<h2><span class="qn">1</span>خالص و ناخالص یعنی چه؟</h2>
-<p>درخت تصمیم می‌خواهد داده را به گروه‌هایی تقسیم کند که تا حد ممکن <strong>خالص</strong> باشند، یعنی همه یا تقریباً همه یک کلاس داشته باشند (اسلاید 19 و 28). گره‌ای که همهٔ رکوردهایش یک کلاس دارند لازم نیست دیگر شکافته شود.<sup class="cite"><a href="#s1">1</a></sup></p>
-<p><strong>ناخالصی</strong> (<span class="en">impurity</span>) عددی است که می‌گوید برچسب‌های یک گره چقدر قاطی‌اند. صفر یعنی کاملاً خالص.</p>
+<h2><span class="qn">1</span>خالص و ناخالص یعنی چه؟ <span class="sl">اسلاید 28</span></h2>
+<p>درخت سفارش غذای درس 10 را به یاد بیاورید. گرهٔ «باران می‌آید» سه سفارش داشت که <em>همه</em> دیر رسیده بودند: این گره <strong>خالص</strong> است و دیگر لازم نیست شکافته شود. گرهٔ «باران نمی‌آید» هفت سفارش داشت، 2 دیر و 5 به‌موقع: قاطی است و هنوز سؤال لازم دارد. درخت تصمیم با هر شکاف می‌خواهد گروه‌هایی بسازد که تا حد ممکن خالص باشند.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p><strong>ناخالصی</strong> (<span class="en">impurity</span>) عددی است که می‌گوید برچسب‌های یک گره چقدر قاطی‌اند. صفر یعنی کاملاً خالص. با این عدد می‌شود گره‌ها را مقایسه کرد و در درس 12 بهترین شکاف را انتخاب کرد.</p>
 
-<h2><span class="qn">2</span>سه فرمول (اسلاید 29)</h2>
+<h2><span class="qn">2</span>سه فرمول <span class="sl">اسلاید 29</span></h2>
 <p><span class="l">p<sub>i</sub></span> سهم رکوردهای کلاس i در گره است: تعداد کلاس i تقسیم بر کل رکوردهای گره. c تعداد کلاس‌هاست.<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s2">2</a></sup></p>
 <div class="f">Entropy = − Σ<sub>i</sub> p<sub>i</sub> · log<sub>2</sub> p<sub>i</sub><small>بی‌نظمی؛ با قرارداد <span class="l">0 · log<sub>2</sub> 0 = 0</span> <span class="tag add">تکمیل</span></small></div>
 <div class="f">Gini = 1 − Σ<sub>i</sub> p<sub>i</sub>²<small>احتمال اینکه یک رکورد تصادفی، اگر برچسبش را تصادفی و به نسبت کلاس‌ها بدهیم، غلط برچسب بخورد</small></div>
 <div class="f">Classification error = 1 − max<sub>i</sub> p<sub>i</sub><small>سهم رکوردهایی که غلط طبقه‌بندی می‌شوند اگر کل گره را کلاس اکثریت بنامیم</small></div>
 <div class="callout warn">
   <span class="label"><span class="tag fix">اصلاح</span> توضیح خطای طبقه‌بندی</span>
-  اسلاید 29 می‌گوید خطای طبقه‌بندی «فراوانی رایج‌ترین کلاس را می‌سنجد». آن فراوانی <span class="l">max p<sub>i</sub></span> است. خطا <em>یک منهای</em> آن است: سهم بقیه.
+  اسلاید می‌گوید خطای طبقه‌بندی «فراوانی رایج‌ترین کلاس را می‌سنجد». آن فراوانی <span class="l">max p<sub>i</sub></span> است. خطا <em>یک منهای</em> آن است: سهم بقیه.
 </div>
 
-<h2><span class="qn">3</span>سه گره، حل‌شده (اسلاید 30)</h2>
+<h2><span class="qn">3</span>سه گره از درخت سفارش غذا، حل‌شده</h2>
 <div class="table-wrap"><table>
-  <tr><th>گره</th><th class="num">کلاس 0 / 1</th><th class="num">Gini</th><th class="num">Entropy</th><th class="num">Error</th></tr>
-  <tr><td>N<sub>1</sub></td><td class="num">0 / 6</td><td class="num">1 − 0² − 1² = 0</td><td class="num">0</td><td class="num">1 − 6/6 = 0</td></tr>
-  <tr><td>N<sub>2</sub></td><td class="num">1 / 5</td><td class="num">1 − (1/6)² − (5/6)² = 0.278</td><td class="num">0.650</td><td class="num">1 − 5/6 = 0.167</td></tr>
-  <tr><td>N<sub>3</sub></td><td class="num">3 / 3</td><td class="num">1 − 0.25 − 0.25 = 0.5</td><td class="num">1</td><td class="num">1 − 3/6 = 0.5</td></tr>
+  <tr><th>گره</th><th class="num">دیر / به‌موقع</th><th class="num">Gini</th><th class="num">Entropy</th><th class="num">Error</th></tr>
+  <tr><td>ناهار، بدون باران</td><td class="num">0 / 3</td><td class="num">1 − 0² − 1² = 0</td><td class="num">0</td><td class="num">1 − 3/3 = 0</td></tr>
+  <tr><td>بدون باران</td><td class="num">2 / 5</td><td class="num">1 − (2/7)² − (5/7)² = 20/49 ≈ 0.408</td><td class="num">0.863</td><td class="num">1 − 5/7 ≈ 0.286</td></tr>
+  <tr><td>ریشه (همهٔ سفارش‌ها)</td><td class="num">5 / 5</td><td class="num">1 − 0.25 − 0.25 = 0.5</td><td class="num">1</td><td class="num">1 − 5/10 = 0.5</td></tr>
 </table></div>
-<h3>Entropy گره N<sub>2</sub>، قدم‌به‌قدم</h3>
+<h3>Entropy گرهٔ «بدون باران» <span class="l">(2, 5)</span>، قدم‌به‌قدم</h3>
 <ol class="trace">
-  <li>سهم‌ها: <span class="l">p<sub>0</sub> = 1/6 ≈ 0.167</span> و <span class="l">p<sub>1</sub> = 5/6 ≈ 0.833</span>.</li>
-  <li>لگاریتم‌ها: <span class="l">log<sub>2</sub>(1/6) ≈ −2.585</span> و <span class="l">log<sub>2</sub>(5/6) ≈ −0.263</span>. لگاریتم عدد کمتر از 1 منفی است (درس 10 ریاضی).</li>
-  <li>جمله‌ها: <span class="l">−0.167 × (−2.585) ≈ 0.431</span> و <span class="l">−0.833 × (−0.263) ≈ 0.219</span>. منفی در منفی مثبت می‌شود؛ برای همین فرمول یک منفی جلوی Σ دارد.</li>
-  <li>جمع: <span class="l">0.431 + 0.219 ≈ 0.650</span>.</li>
+  <li>سهم‌ها: <span class="l">p<sub>دیر</sub> = 2/7 ≈ 0.286</span> و <span class="l">p<sub>به‌موقع</sub> = 5/7 ≈ 0.714</span>. جمعشان 1 است.</li>
+  <li>لگاریتم‌ها: <span class="l">log<sub>2</sub>(2/7) ≈ −1.807</span> و <span class="l">log<sub>2</sub>(5/7) ≈ −0.485</span>. لگاریتم عدد کمتر از 1 منفی است (درس 10 ریاضی).</li>
+  <li>جمله‌ها: <span class="l">−0.286 × (−1.807) ≈ 0.516</span> و <span class="l">−0.714 × (−0.485) ≈ 0.347</span>. منفی در منفی مثبت می‌شود؛ برای همین فرمول یک منفی جلوی Σ دارد.</li>
+  <li>جمع: <span class="l">0.516 + 0.347 ≈ 0.863</span>.</li>
 </ol>
-<p>هر سه معیار یک ترتیب را نشان می‌دهند: N<sub>1</sub> کاملاً خالص است، N<sub>2</sub> نسبتاً خالص، و N<sub>3</sub> کاملاً قاطی.</p>
+<p>هر سه معیار یک ترتیب را نشان می‌دهند: گرهٔ ناهار کاملاً خالص است، «بدون باران» نسبتاً قاطی، و ریشه کاملاً قاطی. اسلایدها همین محاسبه را برای سه گرهٔ <span class="l">(0, 6)</span>، <span class="l">(1, 5)</span> و <span class="l">(3, 3)</span> انجام داده‌اند؛ آن‌ها را در تمرین 2 خودتان حساب کنید. <span class="sl">اسلاید 30</span></p>
 
 <h2><span class="qn">4</span>کمینه و بیشینه</h2>
 <div class="table-wrap"><table>
@@ -55,21 +55,30 @@
   <tr><td>Gini</td><td class="num">0</td><td class="num">1 − 1/c</td><td class="num">0.5</td></tr>
   <tr><td>Error</td><td class="num">0</td><td class="num">1 − 1/c</td><td class="num">0.5</td></tr>
 </table></div>
+<p>مثلاً اگر پیام‌های پشتیبانی سه کلاس داشته باشند (مالی، فنی، شکایت) و از هر کدام 4 پیام در گره باشد، Entropy به بیشینهٔ <span class="l">log<sub>2</sub> 3 ≈ 1.585</span> می‌رسد و Gini به <span class="l">1 − 1/3 ≈ 0.667</span>.</p>
 <div class="callout warn">
-  <span class="label"><span class="tag fix">اصلاح</span> اسلاید 31</span>
-  اسلاید 31 می‌گوید بیشینه <span class="l">(1 − 1/n)</span> است و نمی‌گوید برای کدام معیار. این عدد برای <strong>Gini</strong> و <strong>خطا</strong> درست است (n = تعداد کلاس‌ها). بیشینهٔ <strong>Entropy</strong> برابر <span class="l">log<sub>2</sub> n</span> است، مثلاً 1 برای دو کلاس (همان N<sub>3</sub>).
+  <span class="label"><span class="tag fix">اصلاح</span> بیشینه برای کدام معیار؟ <span class="sl">اسلاید 31</span></span>
+  اسلاید می‌گوید بیشینه <span class="l">(1 − 1/n)</span> است و نمی‌گوید برای کدام معیار. این عدد فقط برای <strong>Gini</strong> و <strong>خطا</strong> درست است (n = تعداد کلاس‌ها). بیشینهٔ <strong>Entropy</strong> برابر <span class="l">log<sub>2</sub> n</span> است، مثلاً 1 برای دو کلاس.
 </div>
 
 <h2><span class="qn">5</span>ماشین‌حساب ناخالصی</h2>
 <p>اول با دست حساب کنید، بعد اینجا چک کنید. می‌توانید بیش از دو کلاس وارد کنید.</p>
-<div class="widget" data-widget="impurity" data-counts="1, 5"></div>
+<div class="widget" data-widget="impurity" data-counts="2, 5"></div>
 
 <h2>تمرین 1: با دست</h2>
 <div class="exercise" data-kind="num">
-  <p class="q">گره با 2 رکورد کلاس 0 و 6 رکورد کلاس 1. تا دو رقم اعشار (برای log<sub>2</sub> ماشین‌حساب مجاز است).</p>
+  <p class="q">در یک کلاس حل‌تمرین، 2 نفر مردود و 6 نفر قبول شده‌اند. تا دو رقم اعشار (برای log<sub>2</sub> ماشین‌حساب مجاز است).</p>
   <div class="num-row" data-answer="0.375" data-tol="0.005"><span>Gini</span><p class="why"><span class="l">1 − (1/4)² − (3/4)² = 1 − 1/16 − 9/16 = 6/16 = 0.375</span></p></div>
   <div class="num-row" data-answer="0.811" data-tol="0.01"><span>Entropy</span><p class="why"><span class="l">−0.25 × (−2) − 0.75 × (−0.415) = 0.5 + 0.311 ≈ 0.811</span></p></div>
   <div class="num-row" data-answer="0.25"><span>Classification error</span><p class="why"><span class="l">1 − 6/8 = 0.25</span></p></div>
+</div>
+<h2>تمرین 2: سه گرهٔ اسلاید</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">Gini و Entropy این سه گره را حساب کنید (کلاس 0 / کلاس 1). تا دو رقم اعشار.</p>
+  <div class="num-row" data-answer="0" data-tol="0.005"><span>Gini گرهٔ <span class="l">(0, 6)</span></span><p class="why">خالص: <span class="l">1 − 0² − 1² = 0</span></p></div>
+  <div class="num-row" data-answer="0.278" data-tol="0.005"><span>Gini گرهٔ <span class="l">(1, 5)</span></span><p class="why"><span class="l">1 − 1/36 − 25/36 = 10/36 ≈ 0.278</span></p></div>
+  <div class="num-row" data-answer="0.65" data-tol="0.01"><span>Entropy گرهٔ <span class="l">(1, 5)</span></span><p class="why"><span class="l">−(1/6)log<sub>2</sub>(1/6) − (5/6)log<sub>2</sub>(5/6) ≈ 0.431 + 0.219 = 0.650</span></p></div>
+  <div class="num-row" data-answer="1" data-tol="0.005"><span>Entropy گرهٔ <span class="l">(3, 3)</span></span><p class="why">نصف‌نصف با دو کلاس: بیشینه، 1.</p></div>
 </div>
 <div class="exercise" data-kind="mcq">
   <p class="q">کدام گره ناخالص‌تر است؟</p>

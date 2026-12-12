@@ -6,6 +6,8 @@
 - Full course written up front (same as the other courses).
 - Mastery rule: 8 correct in a row in the endless practice widget (`assets/drill.js`). This is a course convention, not from a source.
 
+- **Slides set topics, not examples** (user feedback, 2026-12-12). Lessons must teach on their own: every section's main worked example uses original data; slide examples appear only as a short note or exercise. Slide pointers are a small badge `<span class="sl">اسلاید N</span>` (CSS `.sl`), never prose like «طبق اسلاید N». Errata callouts stay, compact. All 25 lessons were rewritten this way; the decision-tree lessons share one dataset of 12 food-delivery orders (root: Distance ≤ 4.25).
+
 ## Teaching approach
 - Assume nothing. Each rule comes with a picture (number line, area) or an everyday example before the symbol.
 - Retrieval: each lesson opens with a short warm-up from earlier lessons (spacing and interleaving).

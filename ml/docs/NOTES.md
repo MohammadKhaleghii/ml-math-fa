@@ -9,6 +9,8 @@
 
 - **Math course:** the user's math foundation is weak (2026-12-09). A separate Persian course, [`math/`](../../math/docs/README.md), covers only the math used here. Lessons 4–14 open with a "پیش‌نیاز ریاضی" box linking to it. Recommended order is in `math/docs/reference/roadmap.html`.
 
+- **Slides set topics, not examples** (user feedback, 2026-12-12). Lessons must teach on their own: every section's main worked example uses original data; slide examples appear only as a short note or exercise. Slide pointers are a small badge `<span class="sl">اسلاید N</span>` (CSS `.sl`), never prose like «طبق اسلاید N». Errata callouts stay, compact. All 25 lessons were rewritten this way; the decision-tree lessons share one dataset of 12 food-delivery orders (root: Distance ≤ 4.25).
+
 ## Terminology conventions (until GLOSSARY.md exists)
 - **Data mining**: «داده‌کاوی». When it means only the middle step of KDD, say «مرحلهٔ کاوش».
 - **Regression** = what Larose and slide 53 call **Estimation**. Always write «رگرسیون».

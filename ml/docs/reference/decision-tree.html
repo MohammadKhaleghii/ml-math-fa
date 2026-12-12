@@ -28,12 +28,11 @@
 </div>
 <div class="table-wrap"><table>
   <tr><th>گره (کلاس 0، کلاس 1)</th><th class="num">Gini</th><th class="num">Entropy</th><th class="num">Error</th></tr>
-  <tr><td class="num">(0, 6)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-  <tr><td class="num">(1, 5)</td><td class="num">0.278</td><td class="num">0.650</td><td class="num">0.167</td></tr>
-  <tr><td class="num">(2, 4)</td><td class="num">0.444</td><td class="num">0.918</td><td class="num">0.333</td></tr>
-  <tr><td class="num">(3, 3)</td><td class="num">0.5</td><td class="num">1</td><td class="num">0.5</td></tr>
+  <tr><td class="num">(0, 3)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">(2, 5)</td><td class="num">0.408</td><td class="num">0.863</td><td class="num">0.286</td></tr>
+  <tr><td class="num">(5, 5)</td><td class="num">0.5</td><td class="num">1</td><td class="num">0.5</td></tr>
 </table></div>
-<div class="widget" data-widget="impurity" data-counts="1, 5"></div>
+<div class="widget" data-widget="impurity" data-counts="2, 5"></div>
 
 <h2>ارزیابی یک شکاف (درس 12)</h2>
 <div class="grid-2">
@@ -43,16 +42,16 @@
   <div class="f">Gain ratio = <span class="fr"><i>Gain</i><i>Split info</i></span><small>C4.5 · جریمهٔ شکاف‌های پرشاخه (مثل شمارهٔ مشتری)</small></div>
 </div>
 <div class="table-wrap"><table>
-  <tr><th>دادهٔ وام (3 Yes، 7 No): شکاف</th><th class="num">Entropy وزنی</th><th class="num">Gain</th><th class="num">Gini وزنی</th></tr>
-  <tr><td>مالک خانه (Yes: 0/3 · No: 3/4)</td><td class="num">0.690</td><td class="num">0.191</td><td class="num">0.343</td></tr>
-  <tr><td>تأهل سه‌شاخه</td><td class="num">0.686</td><td class="num">0.195</td><td class="num">0.340</td></tr>
-  <tr><td><span class="l">{Single, Divorced} | {Married}</span></td><td class="num">—</td><td class="num">—</td><td class="num">0.343</td></tr>
-  <tr><td>درآمد ≤ 97.5</td><td class="num">—</td><td class="num">—</td><td class="num">0.300 ✓ بهترین</td></tr>
+  <tr><th>12 سفارش غذا (5 دیر، 7 به‌موقع): شکاف</th><th class="num">Entropy وزنی</th><th class="num">Gain</th><th class="num">Gini وزنی</th></tr>
+  <tr><td>ساعت شلوغ (Yes: 3/2 · No: 2/5)</td><td class="num">0.908</td><td class="num">0.072</td><td class="num">0.438</td></tr>
+  <tr><td>هوا، سه‌شاخه</td><td class="num">0.730</td><td class="num">0.250</td><td class="num">0.347</td></tr>
+  <tr><td><span class="l">{Snowy} | {Sunny, Rainy}</span></td><td class="num">0.734</td><td class="num">0.245</td><td class="num">0.350</td></tr>
+  <tr><td>فاصله ≤ 4.25</td><td class="num">0.362</td><td class="num">0.617</td><td class="num">0.146 ✓ بهترین</td></tr>
 </table></div>
-<p class="cap">Entropy والد 0.881، Gini والد 0.42. ریشهٔ درخت درس 14: «درآمد ≤ 97.5».</p>
-<div class="widget" data-widget="split" data-children="HomeOwner=Yes: 0 3
-HomeOwner=No: 3 4"></div>
-<div class="widget" data-widget="threshold" data-values="125,100,70,120,95,60,220,85,75,90" data-labels="No,No,No,No,Yes,No,No,Yes,No,Yes"></div>
+<p class="cap">Entropy والد 0.980، Gini والد 0.486. ریشهٔ درخت درس 14: «فاصله ≤ 4.25». همین محاسبه روی دادهٔ وام اسلایدها: «درآمد ≤ 97.5» با Gini وزنی 0.300 <span class="sl">اسلاید 33 تا 43</span></p>
+<div class="widget" data-widget="split" data-children="Snowy: 2 0
+NotSnowy: 3 7"></div>
+<div class="widget" data-widget="threshold" data-values="1.2,2.5,3.0,1.8,4.5,2.0,5.5,6.0,5.0,3.5,2.2,4.0" data-labels="No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,No,No"></div>
 
 <h2>شکاف مجاز برای هر نوع ویژگی (درس 10)</h2>
 <div class="table-wrap"><table>
@@ -78,9 +77,9 @@ HomeOwner=No: 3 4"></div>
   <div class="card"><h3>پس‌هرس</h3><p>کامل بساز، بعد از پایین زیردرخت‌ها را با برگ عوض کن (subtree replacement) یا شاخهٔ پرتکرار را بالا بیاور (subtree raising) اگر خطای تعمیم کم شود. در scikit-learn: <code dir="ltr">ccp_alpha</code>.</p></div>
 </div>
 <div class="table-wrap"><table>
-  <tr><th>اسلاید 72 و 73</th><th class="num">k</th><th class="num">خطای آموزش</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th></tr>
-  <tr><td>TL</td><td class="num">7</td><td class="num">4/24</td><td class="num">0.3125 ✓</td><td class="num">0.458</td></tr>
-  <tr><td>TR</td><td class="num">4</td><td class="num">6/24</td><td class="num">0.333</td><td class="num">0.417 ✓</td></tr>
+  <tr><th>30 دانشجو (درس 13)</th><th class="num">k</th><th class="num">خطای آموزش</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th></tr>
+  <tr><td>درخت بزرگ</td><td class="num">8</td><td class="num">2/30</td><td class="num">0.200 ✓</td><td class="num">0.333</td></tr>
+  <tr><td>درخت کوچک</td><td class="num">3</td><td class="num">5/30</td><td class="num">0.217</td><td class="num">0.267 ✓</td></tr>
 </table></div>
 
 <h2>الگوریتم‌ها</h2>

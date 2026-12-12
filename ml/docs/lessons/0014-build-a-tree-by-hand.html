@@ -19,71 +19,95 @@
 
 <p class="kicker">درس 14 از 14 · پروژهٔ کوچک جلسهٔ «Decision Tree» و مرور ترکیبی · حدود 45 دقیقه</p>
 <h1>یک درخت کامل، با دست</h1>
-<p class="lede">در این درس با Gini روی همان 10 رکورد وام یک درخت کامل می‌سازید: ریشه را انتخاب می‌کنید، فرزند ناخالص را دوباره می‌شکافید، و در آخر می‌بینید درختی که روی دادهٔ آموزشی صددرصد درست است چرا مشکوک است. بعد یک آزمون ترکیبی از درس‌های 9 تا 13 و چند درس قبل.</p>
+<p class="lede">در این درس با Gini روی همان 12 سفارش غذای درس 12 یک درخت کامل می‌سازید: ریشه را انتخاب می‌کنید، فرزند ناخالص را دوباره می‌شکافید، و در آخر می‌بینید درختی که روی دادهٔ آموزشی صددرصد درست است چرا هنوز جای سؤال دارد. بعد یک آزمون ترکیبی از درس‌های 9 تا 13 و چند درس قبل.</p>
 
 <div class="callout">
-  <span class="label">داده (همان درس 10)</span>
-  10 رکورد: 7 تا «No» (وام را پس داده) و 3 تا «Yes» (نکول کرده). ویژگی‌ها: مالک خانه، تأهل، درآمد سالانه (هزار).
+  <span class="label">داده: 12 سفارش غذا (همان درس 12)</span>
+  5 سفارش دیر رسیده (Yes) و 7 تا به‌موقع (No). ویژگی‌ها: ساعت شلوغی (Yes/No)، هوا (Sunny/Rainy/Snowy)، فاصله (km). عددهای هر گره به ترتیب Yes / No نوشته شده‌اند.
 </div>
+<div class="table-wrap"><table>
+  <tr><th class="num">ID</th><th>ساعت شلوغی</th><th>هوا</th><th class="num">فاصله</th><th>دیر؟</th></tr>
+  <tr><td class="num">1</td><td>No</td><td>Sunny</td><td class="num">1.2</td><td>No</td></tr>
+  <tr><td class="num">2</td><td>No</td><td>Sunny</td><td class="num">2.5</td><td>No</td></tr>
+  <tr><td class="num">3</td><td>Yes</td><td>Sunny</td><td class="num">3.0</td><td>No</td></tr>
+  <tr><td class="num">4</td><td>No</td><td>Rainy</td><td class="num">1.8</td><td>No</td></tr>
+  <tr><td class="num">5</td><td>Yes</td><td>Rainy</td><td class="num">4.5</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">6</td><td>Yes</td><td>Snowy</td><td class="num">2.0</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">7</td><td>No</td><td>Snowy</td><td class="num">5.5</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">8</td><td>No</td><td>Sunny</td><td class="num">6.0</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">9</td><td>Yes</td><td>Sunny</td><td class="num">5.0</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">10</td><td>No</td><td>Rainy</td><td class="num">3.5</td><td>No</td></tr>
+  <tr><td class="num">11</td><td>Yes</td><td>Rainy</td><td class="num">2.2</td><td>No</td></tr>
+  <tr><td class="num">12</td><td>No</td><td>Sunny</td><td class="num">4.0</td><td>No</td></tr>
+</table></div>
 
 <h2><span class="qn">1</span>ریشه: کدام ویژگی؟</h2>
-<p>Gini والد: <span class="l">1 − 0.7² − 0.3² = 0.42</span>. سه نامزد را مقایسه کنید (همه را در درس 12 دیدید):</p>
+<p>Gini والد: <span class="l">1 − (5/12)² − (7/12)² = 0.486</span>. بهترین شکاف دوشاخهٔ هر ویژگی را مقایسه کنید (همه را در درس 12 حساب کردید):</p>
 <div class="table-wrap"><table>
-  <tr><th>شکاف</th><th class="num">Gini وزنی</th></tr>
-  <tr><td>مالک خانه (Yes | No)</td><td class="num">0.343</td></tr>
-  <tr><td>تأهل {Single, Divorced} | {Married}</td><td class="num">0.343</td></tr>
-  <tr><td>درآمد ≤ 97.5</td><td class="num"><strong>0.300</strong></td></tr>
+  <tr><th>شکاف</th><th>فرزندها (Yes / No)</th><th class="num">Gini وزنی</th></tr>
+  <tr><td>ساعت شلوغی: Yes | No</td><td class="num">3/2 · 2/5</td><td class="num">0.438</td></tr>
+  <tr><td>هوا: <span class="l">{Snowy} | {Rainy, Sunny}</span></td><td class="num">2/0 · 3/7</td><td class="num">0.350</td></tr>
+  <tr><td>فاصله ≤ 4.25</td><td class="num">1/7 · 4/0</td><td class="num"><strong>0.146</strong></td></tr>
 </table></div>
-<p>کمترین Gini وزنی مال <strong>«درآمد ≤ 97.5»</strong> است، پس ریشه همین می‌شود.</p>
+<p>کمترین Gini وزنی مال <strong>«فاصله ≤ 4.25»</strong> است، پس ریشه همین می‌شود.</p>
 <ul>
-  <li>شاخهٔ «&gt; 97.5»: درآمدهای 100، 120، 125، 220. همه No هستند، پس <strong>برگ No</strong>.</li>
-  <li>شاخهٔ «≤ 97.5»: درآمدهای 60، 70، 75، 85، 90، 95. سه No و سه Yes، کاملاً قاطی (Gini = 0.5). باید شکافته شود.</li>
+  <li>شاخهٔ «&gt; 4.25»: سفارش‌های 5، 7، 8، 9 (فاصله 4.5، 5.5، 6.0، 5.0). همه دیر رسیده‌اند، پس <strong>برگ «دیر»</strong>.</li>
+  <li>شاخهٔ «≤ 4.25»: هشت سفارش، 1 دیر و 7 به‌موقع (<span class="l">Gini = 1 − (1/8)² − (7/8)² = 0.219</span>). هنوز خالص نیست، پس باید شکافته شود.</li>
 </ul>
 
 <h2><span class="qn">2</span>فرزند ناخالص را بشکافید</h2>
-<p>فقط 6 رکورد این گره را در نظر بگیرید:</p>
+<p>فقط 8 سفارش این گره را در نظر بگیرید (مرتب‌شده بر اساس فاصله):</p>
 <div class="table-wrap"><table>
-  <tr><th class="num">ID</th><th>مالک خانه</th><th>تأهل</th><th class="num">درآمد</th><th>کلاس</th></tr>
-  <tr><td class="num">6</td><td>No</td><td>Single</td><td class="num">60</td><td>No</td></tr>
-  <tr><td class="num">3</td><td>No</td><td>Single</td><td class="num">70</td><td>No</td></tr>
-  <tr><td class="num">9</td><td>No</td><td>Married</td><td class="num">75</td><td>No</td></tr>
-  <tr><td class="num">8</td><td>No</td><td>Single</td><td class="num">85</td><td>Yes</td></tr>
-  <tr><td class="num">10</td><td>No</td><td>Single</td><td class="num">90</td><td>Yes</td></tr>
-  <tr><td class="num">5</td><td>No</td><td>Divorced</td><td class="num">95</td><td>Yes</td></tr>
+  <tr><th class="num">ID</th><th>ساعت شلوغی</th><th>هوا</th><th class="num">فاصله</th><th>دیر؟</th></tr>
+  <tr><td class="num">1</td><td>No</td><td>Sunny</td><td class="num">1.2</td><td>No</td></tr>
+  <tr><td class="num">4</td><td>No</td><td>Rainy</td><td class="num">1.8</td><td>No</td></tr>
+  <tr><td class="num">6</td><td>Yes</td><td>Snowy</td><td class="num">2.0</td><td><strong>Yes</strong></td></tr>
+  <tr><td class="num">11</td><td>Yes</td><td>Rainy</td><td class="num">2.2</td><td>No</td></tr>
+  <tr><td class="num">2</td><td>No</td><td>Sunny</td><td class="num">2.5</td><td>No</td></tr>
+  <tr><td class="num">3</td><td>Yes</td><td>Sunny</td><td class="num">3.0</td><td>No</td></tr>
+  <tr><td class="num">10</td><td>No</td><td>Rainy</td><td class="num">3.5</td><td>No</td></tr>
+  <tr><td class="num">12</td><td>No</td><td>Sunny</td><td class="num">4.0</td><td>No</td></tr>
 </table></div>
 <ul>
-  <li><strong>مالک خانه:</strong> همه «No» هستند، پس این ویژگی اینجا هیچ چیزی جدا نمی‌کند.</li>
-  <li><strong>تأهل، سه‌شاخه:</strong> Single <span class="l">(2 No, 2 Yes)</span>، Married <span class="l">(1 No)</span>، Divorced <span class="l">(1 Yes)</span> → Gini وزنی <span class="l">4/6 × 0.5 + 0 + 0 = 0.333</span>. دوشاخهٔ {Married} | {Single, Divorced} بدتر است: <span class="l">(1 No, 0 Yes)</span> و <span class="l">(2 No, 3 Yes)</span> → <span class="l">5/6 × 0.48 = 0.4</span>.</li>
-  <li><strong>درآمد دوباره:</strong> با ماشین‌حساب پایین آستانه‌ها را امتحان کنید.</li>
+  <li><strong>ساعت شلوغی:</strong> Yes <span class="l">(1, 2)</span> و No <span class="l">(0, 5)</span> → Gini وزنی <span class="l">3/8 × 0.444 + 5/8 × 0 = 0.167</span>.</li>
+  <li><strong>هوا، «برفی یا نه»:</strong> Snowy <span class="l">(1, 0)</span> و بقیه <span class="l">(0, 7)</span> → Gini وزنی <strong>0</strong>. هر دو فرزند خالص‌اند.</li>
+  <li><strong>فاصله دوباره:</strong> با ماشین‌حساب پایین آستانه‌ها را امتحان کنید. بهترینش <span class="l">2.1</span> است با Gini وزنی 0.167، همان مقدار ساعت شلوغی.</li>
 </ul>
-<div class="widget" data-widget="threshold" data-values="60,70,75,85,90,95" data-labels="No,No,No,Yes,Yes,Yes"></div>
-<p>آستانهٔ <span class="l">80</span> دو گروه کاملاً خالص می‌سازد (Gini = 0).</p>
+<div class="widget" data-widget="threshold" data-values="1.2,1.8,2,2.2,2.5,3,3.5,4" data-labels="No,No,Yes,No,No,No,No,No"></div>
+<p>شکاف «هوا برفی است؟» برنده است و دو برگ خالص می‌سازد.</p>
 
 <h2><span class="qn">3</span>درخت نهایی</h2>
-<div class="tree"><ul><li><span class="q">Income ≤ 97.5 ?</span>
+<div class="tree"><ul><li><span class="q">Distance ≤ 4.25 ?</span>
   <ul>
-    <li><span class="edge">no →</span> <span class="leaf">Defaulted = No</span></li>
-    <li><span class="edge">yes →</span> <span class="q">Income ≤ 80 ?</span>
-      <ul><li><span class="edge">yes →</span> <span class="leaf">Defaulted = No</span></li><li><span class="edge">no →</span> <span class="leaf">Defaulted = Yes</span></li></ul></li>
+    <li><span class="edge">no →</span> <span class="leaf">Late = Yes</span></li>
+    <li><span class="edge">yes →</span> <span class="q">Weather = Snowy ?</span>
+      <ul><li><span class="edge">yes →</span> <span class="leaf">Late = Yes</span></li><li><span class="edge">no →</span> <span class="leaf">Late = No</span></li></ul></li>
   </ul></li></ul></div>
-<p>قاعده‌ای که درخت می‌گوید: «اگر درآمد بین 80 و 97.5 باشد، نکول می‌کند». خطای آموزش <strong>صفر</strong> است.</p>
+<p>قاعده‌هایی که درخت می‌گوید: «سفارشِ دورتر از 4.25 کیلومتر دیر می‌رسد. سفارش نزدیک فقط وقتی برف می‌بارد دیر می‌رسد.» خطای آموزش <strong>صفر</strong> است.</p>
 <div class="callout bad">
-  <span class="label">ولی آیا این قاعده باورکردنی است؟</span>
-  آیا واقعاً کسی با درآمد 85 نکول می‌کند ولی کسی با 75 یا 100 نه؟ با فقط 10 رکورد، این الگو به احتمال زیاد <strong>تصادفی</strong> است. این همان بیش‌برازش درس 13 است: دادهٔ آموزشی کم (علت دوم) و جست‌وجو بین آستانه‌های زیاد (علت سوم، مقایسه‌های چندگانه). با جریمهٔ پیچیدگی یا پیش‌هرس (مثلاً «حداقل 3 رکورد در هر برگ»)، شاید درخت ساده‌تری انتخاب می‌شد. فقط دادهٔ آزمون می‌تواند بگوید کدام درست است.
+  <span class="label">ولی آیا شاخهٔ «برفی» قابل اعتماد است؟</span>
+  قاعدهٔ «سفارش نزدیک + برف ← دیر» فقط روی <strong>یک</strong> سفارش (ID 6) بنا شده است. شاید برف واقعاً پیک را کند می‌کند؛ شاید آن یک سفارش دلیل دیگری داشته. با 12 رکورد نمی‌شود فهمید. این همان بیش‌برازش درس 13 است: دادهٔ آموزشی کم (علت دوم) و جست‌وجو بین ویژگی‌ها و آستانه‌های زیاد (علت سوم). فقط دادهٔ آزمون یا دادهٔ بیشتر می‌تواند بگوید کدام درست است.
 </div>
+<p>با پیش‌هرس «حداقل 2 رکورد در هر برگ» (<code>min_samples_leaf=2</code>)، آن شکاف زده نمی‌شد و گرهٔ نزدیک یک برگ «به‌موقع» با 1 خطا می‌ماند. جریمهٔ پیچیدگی درس 13 (<span class="l">N = 12</span>) دو درخت را این‌طور مقایسه می‌کند:</p>
+<div class="table-wrap"><table>
+  <tr><th>درخت</th><th class="num">برگ‌ها k</th><th class="num">خطاها e</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th><th class="num">Ω = 2</th></tr>
+  <tr><td>کامل</td><td class="num">3</td><td class="num">0</td><td class="num">1.5/12 = <strong>0.125</strong></td><td class="num">3/12 = 0.25</td><td class="num">6/12 = 0.5</td></tr>
+  <tr><td>هرس‌شده</td><td class="num">2</td><td class="num">1</td><td class="num">2/12 = 0.167</td><td class="num">3/12 = 0.25</td><td class="num">5/12 = <strong>0.417</strong></td></tr>
+</table></div>
+<p>با Ω = 1 دو درخت برابرند و تیغ اوکام درخت ساده‌تر را انتخاب می‌کند. باز هم: انتخاب به Ω بستگی دارد.</p>
 
 <h2><span class="qn">4</span>با ماشین‌حساب چک کنید</h2>
-<div class="widget" data-widget="split" data-children="Income <= 97.5: 3 3
-Income > 97.5: 0 4"></div>
+<div class="widget" data-widget="split" data-children="Distance<=4.25: 1 7
+Distance>4.25: 4 0"></div>
 
 <h2>تمرین 1: اعداد پروژه</h2>
 <div class="exercise" data-kind="num">
   <p class="q">از حفظ یا با دست، بعد چک.</p>
-  <div class="num-row" data-answer="0.42" data-tol="0.005"><span>Gini والد</span><p class="why"><span class="l">1 − 0.49 − 0.09 = 0.42</span></p></div>
-  <div class="num-row" data-answer="0.3" data-tol="0.005"><span>Gini وزنی شکاف «درآمد ≤ 97.5»</span><p class="why"><span class="l">6/10 × 0.5 + 4/10 × 0 = 0.3</span></p></div>
-  <div class="num-row" data-answer="0.12" data-tol="0.005"><span>کاهش Gini این شکاف</span><p class="why"><span class="l">0.42 − 0.3 = 0.12</span></p></div>
-  <div class="num-row" data-answer="0.333" data-tol="0.005"><span>Gini وزنی تأهل (سه‌شاخه) در گرهٔ فرزند</span><p class="why"><span class="l">4/6 × 0.5 + 1/6 × 0 + 1/6 × 0 ≈ 0.333</span></p></div>
-  <div class="num-row" data-answer="80"><span>بهترین آستانهٔ دوم</span><p class="why">بین 75 (آخرین No) و 85 (اولین Yes): <span class="l">(75 + 85)/2 = 80</span></p></div>
+  <div class="num-row" data-answer="0.486" data-tol="0.005"><span>Gini والد</span><p class="why"><span class="l">1 − 25/144 − 49/144 = 70/144 ≈ 0.486</span></p></div>
+  <div class="num-row" data-answer="0.146" data-tol="0.005"><span>Gini وزنی شکاف «فاصله ≤ 4.25»</span><p class="why"><span class="l">8/12 × 0.219 + 4/12 × 0 ≈ 0.146</span></p></div>
+  <div class="num-row" data-answer="0.34" data-tol="0.005"><span>کاهش Gini این شکاف</span><p class="why"><span class="l">0.486 − 0.146 = 0.340</span></p></div>
+  <div class="num-row" data-answer="0.167" data-tol="0.005"><span>Gini وزنی «ساعت شلوغی» در گرهٔ نزدیک</span><p class="why"><span class="l">3/8 × 0.444 + 5/8 × 0 ≈ 0.167</span></p></div>
+  <div class="num-row" data-answer="4.25" data-tol="0.001"><span>بهترین آستانهٔ ریشه</span><p class="why">بین 4.0 (آخرین سفارش به‌موقع) و 4.5: <span class="l">(4.0 + 4.5)/2 = 4.25</span></p></div>
 </div>
 
 <h2><span class="qn">5</span>آزمون ترکیبی</h2>
@@ -109,7 +133,7 @@ Income > 97.5: 0 4"></div>
   <p class="q">کسی برای یک شکاف information gain منفی به دست آورده. چه نتیجه‌ای می‌گیرید؟</p>
   <div class="options">
     <button data-correct data-why="Gain برای Entropy و Gini هرگز منفی نیست؛ پس محاسبه غلط است.">حتماً در محاسبه اشتباهی رخ داده</button>
-    <button data-why="ممکن نیست؛ اسلاید ص 104 همین اشتباه را دارد.">شکاف ناخالصی را بیشتر کرده است</button>
+    <button data-why="ممکن نیست؛ مثال پایانی اسلایدها همین اشتباه را دارد.">شکاف ناخالصی را بیشتر کرده است</button>
     <button data-why="Gini هم سود منفی نمی‌دهد.">باید به‌جای Entropy از Gini استفاده کرد</button>
     <button data-why="Gain ratio هم با سود منفی بی‌معنا می‌شود.">باید از gain ratio استفاده کرد</button>
   </div>
@@ -124,12 +148,12 @@ Income > 97.5: 0 4"></div>
   </div>
 </div>
 <div class="exercise" data-kind="mcq">
-  <p class="q">(مرور درس 7) برای پیدا کردن آستانهٔ درآمد، اول چه کار می‌کنیم؟</p>
+  <p class="q">(مرور درس 7) برای پیدا کردن آستانهٔ فاصله، اول چه کار می‌کنیم؟</p>
   <div class="options">
     <button data-correct data-why="مثل میانه و چارک‌ها: اول مرتب کن، بعد نقطه‌های وسط را امتحان کن.">مقادیر را مرتب می‌کنیم</button>
-    <button data-why="میانگین فقط یک نقطه است؛ همهٔ نقطه‌های وسط امتحان می‌شوند.">میانگین درآمدها را حساب می‌کنیم</button>
+    <button data-why="میانگین فقط یک نقطه است؛ همهٔ نقطه‌های وسط امتحان می‌شوند.">میانگین فاصله‌ها را حساب می‌کنیم</button>
     <button data-why="پرت‌ها حذف نمی‌شوند؛ فقط مرتب می‌کنیم.">داده‌های پرت را حذف می‌کنیم</button>
-    <button data-why="درآمد خودش عدد است.">درآمدها را دسته‌ای می‌کنیم</button>
+    <button data-why="فاصله خودش عدد است.">فاصله‌ها را دسته‌ای می‌کنیم</button>
   </div>
 </div>
 
@@ -145,11 +169,11 @@ Income > 97.5: 0 4"></div>
 </div>
 
 <h2>معیار پایان</h2>
-<p>در <code>ml/work/lesson-14.md</code> همین درخت را برای دادهٔ 10 رکوردی ص 94 (جنسیت، نوع خودرو، سایز پیراهن) با Gini بسازید: Gini وزنی هر سه ویژگی را با دست حساب کنید و ریشه را انتخاب کنید. نکته: سایز پیراهن کمترین Gini را دارد ولی چهار شاخه؛ با gain ratio هم مقایسه کنید. برای بازخورد بفرستید.</p>
+<p>در <code>ml/work/lesson-14.md</code> با همین روش برای دادهٔ تازهٔ 12 دانشجو (حضور، محل مطالعه، ساعت مطالعه در هفته ← پاس شد؟) یک درخت کامل با Gini بسازید، بعد آن را با جریمهٔ پیچیدگی نقد کنید. برای بازخورد بفرستید.</p>
 
 <div class="callout">
   <span class="label">منبع اصلی (30 دقیقه)</span>
-  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">فصل نمونهٔ رایگان کتاب Tan (Classification: Basic Concepts, Decision Trees, and Model Evaluation)</a>. همین دادهٔ وام و ساختن درخت در آن هست.
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">فصل نمونهٔ رایگان کتاب Tan (Classification: Basic Concepts, Decision Trees, and Model Evaluation)</a>. ساختن درخت قدم‌به‌قدم روی دادهٔ دیگری (وام) را آنجا ببینید و با درخت این درس مقایسه کنید.
 </div>
 <div class="ask"><strong>سؤال دارید؟</strong> اگر جایی از ساختن درخت گیر کردید، جدول‌تان را بفرستید تا قدم‌به‌قدم ببینیم.</div>
 

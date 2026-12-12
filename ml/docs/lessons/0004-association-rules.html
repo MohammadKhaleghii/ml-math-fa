@@ -11,7 +11,7 @@
 
 <p class="kicker">درس 4 از 14 · حدود 30 دقیقه · اسلایدهای Introduction، ص 26، 55، 56 و 72</p>
 <h1>قواعد انجمنی:<br>support، confidence و lift با دست</h1>
-<p class="lede">در پایان این درس باید بتوانید از روی یک جدول کوچک تراکنش، سه معیار یک قاعدهٔ «اگر X آنگاه Y» را <strong>با دست</strong> حساب کنید و بگویید قاعده واقعاً ارزشمند است یا فقط به نظر می‌رسد. اسلایدها نام این معیارها را می‌آورند ولی تعریفشان نمی‌کنند.</p>
+<p class="lede">در پایان این درس باید بتوانید از روی یک جدول کوچک تراکنش، سه معیار یک قاعدهٔ «اگر X آنگاه Y» را <strong>با دست</strong> حساب کنید و بگویید قاعده واقعاً ارزشمند است یا فقط به نظر می‌رسد.</p>
 <div class="callout warn">
   <span class="label">پیش‌نیاز ریاضی</span>
   اگر محاسبه‌های این درس سخت است، اول این‌ها را از <a href="../../../math/docs/">دورهٔ ریاضی</a> بخوانید: <a href="../../../math/docs/lessons/0002-fractions-and-percents.html">درس 2: کسر، اعشار و درصد</a> · <a href="../../../math/docs/lessons/0004-reading-formulas.html">درس 4: خواندن فرمول</a>.
@@ -23,16 +23,20 @@
   قواعد انجمنی یک روش <strong>بدون نظارت</strong> است (درس 3): متغیر هدفی نیست و فقط دنبال اقلامی هستیم که با هم می‌آیند. الگوی کار، یعنی تعریف یک معیار، شمردن و سنجیدن در برابر حالت تصادفی، در ارزیابی مدل‌های جلسه‌های بعد هم تکرار می‌شود.
 </div>
 
-<h2><span class="qn">1</span>داده: پنج سبد خرید (اسلاید 56)</h2>
+<h2><span class="qn">1</span>داده: هشت سفارش بوفهٔ دانشکده</h2>
+<p>فرض کنید بوفهٔ دانشکده سفارش‌های یک ساعت را ثبت کرده است. هر سطر یک سفارش (یک «سبد») است: چای (<span class="en">Tea</span>)، کیک (<span class="en">Cake</span>)، ساندویچ (<span class="en">Sandwich</span>)، آب معدنی (<span class="en">Water</span>) و قهوه (<span class="en">Coffee</span>).</p>
 <div class="table-wrap"><table>
-  <tr><th>تراکنش</th><th>اقلام</th></tr>
-  <tr><td>T1</td><td class="num">Bread, Milk</td></tr>
-  <tr><td>T2</td><td class="num">Bread, Diaper, Beer, Eggs</td></tr>
-  <tr><td>T3</td><td class="num">Milk, Diaper, Beer, Coke</td></tr>
-  <tr><td>T4</td><td class="num">Bread, Milk, Diaper, Beer</td></tr>
-  <tr><td>T5</td><td class="num">Bread, Milk, Diaper, Coke</td></tr>
+  <tr><th>سفارش</th><th>اقلام</th></tr>
+  <tr><td>T1</td><td class="num">Tea, Cake</td></tr>
+  <tr><td>T2</td><td class="num">Tea, Cake, Water</td></tr>
+  <tr><td>T3</td><td class="num">Coffee, Cake</td></tr>
+  <tr><td>T4</td><td class="num">Tea, Sandwich, Water</td></tr>
+  <tr><td>T5</td><td class="num">Tea, Cake</td></tr>
+  <tr><td>T6</td><td class="num">Coffee, Sandwich, Water</td></tr>
+  <tr><td>T7</td><td class="num">Tea, Sandwich, Cake</td></tr>
+  <tr><td>T8</td><td class="num">Coffee, Cake, Water</td></tr>
 </table></div>
-<p>یک <strong>قاعدهٔ انجمنی</strong> به شکل <span class="l">X → Y</span> است، یعنی «اگر X در سبد باشد، Y هم هست». X را <strong>مقدم</strong> (<span class="en">antecedent</span>) و Y را <strong>تالی</strong> (<span class="en">consequent</span>) می‌گویند.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>یک <strong>قاعدهٔ انجمنی</strong> به شکل <span class="l">X → Y</span> است، یعنی «اگر X در سبد باشد، Y هم هست». X را <strong>مقدم</strong> (<span class="en">antecedent</span>) و Y را <strong>تالی</strong> (<span class="en">consequent</span>) می‌گویند.<sup class="cite"><a href="#s3">3</a></sup> مدیر بوفه می‌خواهد بداند کدام اقلام را کنار هم بچیند یا با هم تخفیف بدهد.</p>
 
 <h2><span class="qn">2</span>سه معیار</h2>
 <p>تعریف‌ها از مقالهٔ اصلی Apriori و کتاب Tan است.<sup class="cite"><a href="#s2">2</a></sup><sup class="cite"><a href="#s3">3</a></sup> <span class="tag add">تکمیل</span></p>
@@ -45,56 +49,67 @@
   <li><strong>lift کوچک‌تر از 1:</strong> رابطهٔ منفی. X احتمال Y را کمتر می‌کند.</li>
 </ul>
 
-<h2><span class="qn">3</span>حل گام‌به‌گام: <span class="l">{Diaper} → {Beer}</span></h2>
+<h2><span class="qn">3</span>حل گام‌به‌گام: <span class="l">{Sandwich} → {Water}</span></h2>
 <ol class="trace">
-  <li>سبدهای شامل Diaper را بشمارید: T2، T3، T4، T5، یعنی <strong>4</strong>.</li>
-  <li>سبدهای شامل Beer: T2، T3، T4، یعنی <strong>3</strong>.</li>
-  <li>سبدهای شامل هر دو: T2، T3، T4، یعنی <strong>3</strong>.</li>
-  <li><span class="l">support = 3/5 = 0.6</span>: در 60% سبدها هر دو هستند.</li>
-  <li><span class="l">confidence = 3/4 = 0.75</span>: سه‌چهارم خریداران پوشک آبجو هم خریده‌اند.</li>
-  <li><span class="l">support(Beer) = 3/5 = 0.6</span>، پس <span class="l">lift = 0.75 / 0.6 = 1.25</span>. خرید پوشک احتمال خرید آبجو را 1.25 برابر می‌کند: رابطهٔ مثبت.</li>
+  <li>سفارش‌های شامل Sandwich را بشمارید: T4، T6، T7، یعنی <strong>3</strong>.</li>
+  <li>سفارش‌های شامل Water: T2، T4، T6، T8، یعنی <strong>4</strong>.</li>
+  <li>سفارش‌های شامل هر دو: T4، T6، یعنی <strong>2</strong>.</li>
+  <li><span class="l">support = 2/8 = 0.25</span>: در یک‌چهارم سفارش‌ها هر دو هستند.</li>
+  <li><span class="l">confidence = 2/3 ≈ 0.667</span>: دو سوم کسانی که ساندویچ گرفته‌اند آب هم گرفته‌اند.</li>
+  <li><span class="l">support(Water) = 4/8 = 0.5</span>، پس <span class="l">lift = 0.667 / 0.5 ≈ 1.33</span>. ساندویچ احتمال خرید آب را حدود 1.33 برابر می‌کند: رابطهٔ مثبت.</li>
 </ol>
 
 <h2><span class="qn">4</span>نکتهٔ مهم: confidence به‌تنهایی گمراه‌کننده است</h2>
-<p>قاعدهٔ <span class="l">{Bread} → {Milk}</span> را حساب کنید. نان در 4 سبد است و نان و شیر با هم در 3 سبد (T1، T4، T5)، پس <span class="l">confidence = 3/4 = 0.75</span>، به همان خوبی قاعدهٔ قبل. ولی شیر <em>به‌تنهایی</em> در 4 سبد از 5 است (<span class="l">support = 0.8</span>):</p>
-<div class="f">lift = 0.75 / 0.8 ≈ 0.94<small>کمتر از 1: خریداران نان کمی <strong>کمتر</strong> از بقیه شیر می‌خرند!</small></div>
-<p>این قاعده فقط به این دلیل اطمینان بالایی دارد که شیر در همهٔ سبدها زیاد است. به همین دلیل اسلاید 72 می‌گوید قدرت قاعده را با <strong>lift</strong> بسنجید.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>قاعدهٔ <span class="l">{Coffee} → {Cake}</span> را حساب کنید. قهوه در 3 سفارش است و قهوه و کیک با هم در 2 سفارش (T3، T8)، پس <span class="l">confidence = 2/3 ≈ 0.667</span>، دقیقاً به خوبی قاعدهٔ قبل. ولی کیک <em>به‌تنهایی</em> در 6 سفارش از 8 است (<span class="l">support = 0.75</span>):</p>
+<div class="f">lift = 0.667 / 0.75 ≈ 0.89<small>کمتر از 1: قهوه‌خورها کمی <strong>کمتر</strong> از بقیه کیک می‌گیرند!</small></div>
+<p>این قاعده فقط به این دلیل اطمینان بالایی دارد که کیک در بیشتر سفارش‌ها هست. پس قدرت یک قاعده را با <strong>lift</strong> بسنجید، نه فقط confidence. <span class="sl">اسلاید 72</span></p>
 <div class="callout good">
   <span class="label">دو ویژگی که باید بدانید</span>
-  <p><span class="qn">1</span><strong>confidence متقارن نیست:</strong> <span class="l">{Beer} → {Diaper}</span> اطمینان <span class="l">3/3 = 1</span> دارد ولی عکسش 0.75.</p>
-  <p><span class="qn">2</span><strong>lift و support متقارن‌اند:</strong> هر دو جهت قاعده lift برابر دارند (این‌جا 1.25)، چون <span class="l">lift = support(X∪Y) / (support(X)·support(Y))</span>.</p>
+  <p><span class="qn">1</span><strong>confidence متقارن نیست:</strong> <span class="l">{Water} → {Sandwich}</span> اطمینان <span class="l">2/4 = 0.5</span> دارد ولی عکسش 0.667.</p>
+  <p><span class="qn">2</span><strong>lift و support متقارن‌اند:</strong> هر دو جهت قاعده lift برابر دارند (این‌جا 1.33)، چون <span class="l">lift = support(X∪Y) / (support(X)·support(Y))</span>.</p>
 </div>
 
 <h2><span class="qn">5</span>Apriori در یک پاراگراف</h2>
-<p>با چند صد کالا، تعداد قاعده‌های ممکن نجومی است. الگوریتم Apriori (Agrawal و Srikant، 1994) از یک ویژگی ساده استفاده می‌کند: <strong>اگر یک مجموعه پرتکرار باشد، همهٔ زیرمجموعه‌هایش هم پرتکرارند.</strong> برعکسش هم درست است: اگر مجموعه‌ای از حداقل support کمتر باشد، هیچ مجموعهٔ بزرگ‌تری که آن را در بر دارد لازم نیست شمرده شود.<sup class="cite"><a href="#s2">2</a></sup> پس اول مجموعه‌های یک‌عضوی پرتکرار پیدا می‌شوند، بعد دوعضوی‌ها، و همین‌طور ادامه. در آخر فقط قاعده‌هایی نگه داشته می‌شوند که از <strong>حداقل support</strong> و <strong>حداقل confidence</strong> عبور کنند (اسلاید 72).<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>با چند صد کالا، تعداد قاعده‌های ممکن نجومی است. الگوریتم Apriori (Agrawal و Srikant، 1994) از یک ویژگی ساده استفاده می‌کند: <strong>اگر یک مجموعه پرتکرار باشد، همهٔ زیرمجموعه‌هایش هم پرتکرارند.</strong> برعکسش هم درست است: اگر مجموعه‌ای از حداقل support کمتر باشد، هیچ مجموعهٔ بزرگ‌تری که آن را در بر دارد لازم نیست شمرده شود.<sup class="cite"><a href="#s2">2</a></sup> پس اول مجموعه‌های یک‌عضوی پرتکرار پیدا می‌شوند، بعد دوعضوی‌ها، و همین‌طور ادامه. در آخر فقط قاعده‌هایی نگه داشته می‌شوند که از <strong>حداقل support</strong> و <strong>حداقل confidence</strong> عبور کنند. <span class="sl">اسلاید 72</span></p>
 <div class="callout warn">
-  <span class="label"><span class="tag warn">احتیاط</span> داستان پوشک و آبجو (اسلاید 55)</span>
-  این مثال معروف بیشتر افسانه است: ریشه‌ای واقعی دارد ولی جزئیاتش بعدها بزرگ‌تر از واقعیت تعریف شد.<sup class="cite"><a href="#s4">4</a></sup> مهم‌تر اینکه قاعدهٔ انجمنی فقط <strong>هم‌رخدادی</strong> را نشان می‌دهد، نه علت را (باور غلط 5، درس 2).
+  <span class="label"><span class="tag warn">احتیاط</span> داستان پوشک و آبجو <span class="sl">اسلاید 55</span></span>
+  مثال معروف کتاب‌ها، یعنی «مردهایی که عصرها پوشک بچه می‌خرند آبجو هم می‌خرند»، بیشتر افسانه است: ریشه‌ای واقعی دارد ولی جزئیاتش بعدها بزرگ‌تر از واقعیت تعریف شد.<sup class="cite"><a href="#s4">4</a></sup> مهم‌تر اینکه قاعدهٔ انجمنی فقط <strong>هم‌رخدادی</strong> را نشان می‌دهد، نه علت را (باور غلط 5، درس 2).
 </div>
 
 <h2><span class="qn">6</span>ماشین‌حساب: جواب‌هایتان را چک کنید</h2>
 <p>اول هر تمرین را با دست حل کنید، بعد اینجا چک کنید. می‌توانید تراکنش‌ها را عوض کنید یا سبدهای خودتان را بنویسید.</p>
-<div class="widget" data-widget="assoc" data-x="Diaper" data-y="Beer" data-tx="Bread, Milk
-Bread, Diaper, Beer, Eggs
-Milk, Diaper, Beer, Coke
-Bread, Milk, Diaper, Beer
-Bread, Milk, Diaper, Coke"></div>
+<div class="widget" data-widget="assoc" data-x="Sandwich" data-y="Water" data-tx="Tea, Cake
+Tea, Cake, Water
+Coffee, Cake
+Tea, Sandwich, Water
+Tea, Cake
+Coffee, Sandwich, Water
+Tea, Sandwich, Cake
+Coffee, Cake, Water"></div>
 
 <h2>تمرین 1: با دست حساب کنید</h2>
 <div class="exercise" data-kind="num">
-  <p class="q">قاعدهٔ <span class="l">{Milk} → {Coke}</span> روی همان پنج سبد. اعشاری یا کسری بنویسید (مثلاً 0.4 یا <span class="l">2/5</span>).</p>
-  <div class="num-row" data-answer="0.4"><span>support</span><p class="why">Milk و Coke با هم در T3 و T5 هستند: <span class="l">2/5 = 0.4</span>.</p></div>
-  <div class="num-row" data-answer="0.5"><span>confidence</span><p class="why">Milk در T1، T3، T4، T5 است، یعنی 4 سبد: <span class="l">2/4 = 0.5</span>.</p></div>
-  <div class="num-row" data-answer="1.25"><span>lift</span><p class="why">Coke در 2 سبد از 5 است، پس <span class="l">support(Coke) = 0.4</span> و <span class="l">lift = 0.5/0.4 = 1.25</span>.</p></div>
+  <p class="q">قاعدهٔ <span class="l">{Tea} → {Cake}</span> روی همان هشت سفارش. اعشاری یا کسری بنویسید (مثلاً 0.5 یا <span class="l">4/8</span>).</p>
+  <div class="num-row" data-answer="0.5"><span>support</span><p class="why">Tea و Cake با هم در T1، T2، T5، T7 هستند: <span class="l">4/8 = 0.5</span>.</p></div>
+  <div class="num-row" data-answer="0.8"><span>confidence</span><p class="why">Tea در T1، T2، T4، T5، T7 است، یعنی 5 سفارش: <span class="l">4/5 = 0.8</span>.</p></div>
+  <div class="num-row" data-answer="1.067" data-tol="0.01"><span>lift</span><p class="why">Cake در 6 سفارش از 8 است، پس <span class="l">support(Cake) = 0.75</span> و <span class="l">lift = 0.8/0.75 ≈ 1.067</span>: confidence بالا، ولی رابطه فقط کمی مثبت است.</p></div>
 </div>
 <div class="exercise" data-kind="num">
-  <p class="q">قاعدهٔ دوقلمی <span class="l">{Diaper, Beer} → {Milk}</span>. حالا X دو قلم دارد.</p>
-  <div class="num-row" data-answer="0.4"><span>support</span><p class="why">هر سه با هم در T3 و T4 هستند: <span class="l">2/5 = 0.4</span>.</p></div>
-  <div class="num-row" data-answer="0.667" data-tol="0.01"><span>confidence</span><p class="why">Diaper و Beer با هم در T2، T3، T4 هستند، یعنی 3 سبد: <span class="l">2/3 ≈ 0.667</span>.</p></div>
-  <div class="num-row" data-answer="0.833" data-tol="0.01"><span>lift</span><p class="why"><span class="l">support(Milk) = 4/5 = 0.8</span>، پس <span class="l">lift ≈ 0.667/0.8 ≈ 0.833</span>: رابطهٔ منفی.</p></div>
+  <p class="q">قاعدهٔ دوقلمی <span class="l">{Tea, Cake} → {Water}</span>. حالا X دو قلم دارد.</p>
+  <div class="num-row" data-answer="0.125" data-tol="0.005"><span>support</span><p class="why">هر سه با هم فقط در T2 هستند: <span class="l">1/8 = 0.125</span>.</p></div>
+  <div class="num-row" data-answer="0.25"><span>confidence</span><p class="why">Tea و Cake با هم در T1، T2، T5، T7 هستند، یعنی 4 سفارش: <span class="l">1/4 = 0.25</span>.</p></div>
+  <div class="num-row" data-answer="0.5"><span>lift</span><p class="why"><span class="l">support(Water) = 4/8 = 0.5</span>، پس <span class="l">lift = 0.25/0.5 = 0.5</span>: رابطهٔ منفی.</p></div>
 </div>
 
-<h2>تمرین 2: تفسیر</h2>
+<h2>تمرین 3: پنج سبد معروف کتاب‌ها <span class="sl">اسلاید 56</span></h2>
+<div class="exercise" data-kind="num">
+  <p class="q">سبدها: <span class="l">{Bread, Milk}</span>، <span class="l">{Bread, Diaper, Beer, Eggs}</span>، <span class="l">{Milk, Diaper, Beer, Coke}</span>، <span class="l">{Bread, Milk, Diaper, Beer}</span>، <span class="l">{Bread, Milk, Diaper, Coke}</span>. قاعدهٔ <span class="l">{Diaper} → {Beer}</span> را حساب کنید. (می‌توانید این سبدها را در ماشین‌حساب بالا جای‌گذاری کنید.)</p>
+  <div class="num-row" data-answer="0.6"><span>support</span><p class="why">Diaper و Beer با هم در سبدهای 2، 3، 4: <span class="l">3/5 = 0.6</span>.</p></div>
+  <div class="num-row" data-answer="0.75"><span>confidence</span><p class="why">Diaper در 4 سبد است: <span class="l">3/4 = 0.75</span>.</p></div>
+  <div class="num-row" data-answer="1.25"><span>lift</span><p class="why">Beer در 3 سبد از 5: <span class="l">0.75/0.6 = 1.25</span>.</p></div>
+</div>
+
+<h2>تمرین 4: تفسیر</h2>
 <div class="exercise" data-kind="mcq">
   <p class="q">قاعده‌ای confidence برابر 0.9 و lift برابر 0.95 دارد. چه نتیجه‌ای درست است؟</p>
   <div class="options">
@@ -123,7 +138,7 @@ Bread, Milk, Diaper, Coke"></div>
 
 <div class="callout">
   <span class="label">منبع اصلی (20 دقیقه)</span>
-  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">اسلایدهای فصل «Association Analysis: Basic Concepts and Algorithms» کتاب Tan</a> (PDF رایگان در همین صفحه). همین پنج تراکنش آنجاست؛ تعریف support و confidence و ایدهٔ Apriori را دنبال کنید.
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">اسلایدهای فصل «Association Analysis: Basic Concepts and Algorithms» کتاب Tan</a> (PDF رایگان در همین صفحه). پنج سبد تمرین 3 آنجاست؛ تعریف support و confidence و ایدهٔ Apriori را دنبال کنید.
 </div>
 
 <div class="ask">
