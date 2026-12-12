@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعداد منفی و ترتیب عملیات</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .nl { direction: ltr; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); margin: 1.2rem 0 .4rem; border-top: 2px solid var(--ink); }
+  .nl span { text-align: center; font-size: .9rem; padding-top: .2rem; position: relative; font-variant-numeric: tabular-nums; }
+  .nl span::before { content: ""; position: absolute; top: -8px; left: 50%; height: 12px; border-left: 2px solid var(--ink); }
+  .nl .neg { color: var(--bad); } .nl .pos { color: var(--good); } .nl .on { font-weight: 800; background: var(--accent-soft); border-radius: 6px; }
+  .rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .rule div { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .6rem .8rem; }
+  .rule b { display: block; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 1 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>اعداد منفی و ترتیب عملیات</h1>
+<p class="lede">در پایان این درس باید بتوانید هر عبارتی مثل <span class="l">70 − 80</span>، <span class="l">(−4) × (−6)</span> یا <span class="l">5 − 12 ÷ 3</span> را بدون اشتباه حساب کنید. معیار تسلط: <strong>8 جواب درست پشت سر هم</strong> در تمرین بی‌پایان پایین صفحه.</p>
+
+<p class="used">درس 5 دورهٔ ml: فاصلهٔ هر داده از میانگین، <span class="l">x − μ</span>، برای نصف داده‌ها منفی است (مثلاً <span class="l">70 − 80 = −10</span>). درس 8: ستون <span class="l">x − μ</span> در جدول واریانس.</p>
+
+<h2><span class="qn">1</span>محور اعداد</h2>
+<p>اعداد منفی را مثل <strong>دمای زیر صفر</strong> یا <strong>بدهی</strong> تصور کنید. روی محور، هرچه به راست برویم عدد بزرگ‌تر می‌شود و هرچه به چپ، کوچک‌تر.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="nl" aria-label="محور اعداد از منفی 5 تا 5">
+  <span class="neg">−5</span><span class="neg">−4</span><span class="neg">−3</span><span class="neg">−2</span><span class="neg">−1</span><span>0</span><span class="pos">1</span><span class="pos">2</span><span class="pos">3</span><span class="pos">4</span><span class="pos">5</span>
+</div>
+<p class="cap"><span class="l">−3</span> از <span class="l">−1</span> <strong>کوچک‌تر</strong> است، چون سمت چپ‌تر است. 3 درجه زیر صفر سردتر از 1 درجه زیر صفر است.</p>
+
+<h2><span class="qn">2</span>جمع و تفریق</h2>
+<ul>
+  <li><strong>اضافه کردن</strong> عدد مثبت یعنی رفتن به راست. <strong>کم کردن</strong> عدد مثبت یعنی رفتن به چپ.</li>
+  <li><span class="l">3 − 10</span>: از 3، ده قدم به چپ می‌رویم و به <span class="l">−7</span> می‌رسیم. میان‌بر: وقتی عدد دوم بزرگ‌تر است، بزرگ‌تر منهای کوچک‌تر را حساب کنید (<span class="l">10 − 3 = 7</span>) و یک منفی جلویش بگذارید.</li>
+</ul>
+<div class="rule">
+  <div><b>اضافه کردنِ منفی = کم کردن</b><span class="l">5 + (−3) = 5 − 3 = 2</span></div>
+  <div><b>کم کردنِ منفی = اضافه کردن</b><span class="l">5 − (−3) = 5 + 3 = 8</span><br><span class="cap">پس دادن یک بدهی یعنی پول بیشتر.</span></div>
+  <div><b>علامت‌های مختلف</b>بزرگ‌تر منهای کوچک‌تر، با علامتِ بزرگ‌تر: <span class="l">(−9) + 4 = −5</span></div>
+  <div><b>هر دو منفی</b>جمع کن و منفی بگذار: <span class="l">(−4) + (−6) = −10</span></div>
+</div>
+
+<h2><span class="qn">3</span>ضرب و تقسیم: فقط علامت‌ها را بشمارید</h2>
+<div class="table-wrap"><table>
+  <tr><th>علامت‌ها</th><th>نتیجه</th><th>مثال</th></tr>
+  <tr><td>مثبت و مثبت</td><td>مثبت</td><td class="num">3 × 4 = 12</td></tr>
+  <tr><td>منفی و منفی</td><td><strong>مثبت</strong></td><td class="num">(−3) × (−4) = 12</td></tr>
+  <tr><td>منفی و مثبت (به هر ترتیب)</td><td>منفی</td><td class="num">(−3) × 4 = −12</td></tr>
+  <tr><td>تقسیم: همان قاعده</td><td></td><td class="num">(−12) ÷ (−4) = 3 · 12 ÷ (−4) = −3</td></tr>
+</table></div>
+<p><strong>یادآور:</strong> علامت‌های یکسان ← مثبت؛ علامت‌های مختلف ← منفی. اول عددها را بدون علامت ضرب کنید، بعد علامت را بگذارید.</p>
+
+<h2><span class="qn">4</span>ترتیب عملیات</h2>
+<p>وقتی چند عمل در یک عبارت هست، ترتیب مهم است: <span class="l">2 + 3 × 4</span> برابر 14 است، نه 20. ترتیب استاندارد:<sup class="cite"><a href="#s1">1</a></sup></p>
+<ol class="trace">
+  <li><strong>پرانتز</strong>: هرچه داخل پرانتز است، اول.</li>
+  <li><strong>توان</strong> (مثل <span class="l">²</span>، درس 3).</li>
+  <li><strong>ضرب و تقسیم</strong>، از چپ به راست.</li>
+  <li><strong>جمع و تفریق</strong>، از چپ به راست.</li>
+</ol>
+<div class="callout">
+  <span class="label">مثال حل‌شده</span>
+  <span class="l">20 − 3 × (2 + 4)</span><br>
+  پرانتز: <span class="l">2 + 4 = 6</span> ← <span class="l">20 − 3 × 6</span><br>
+  ضرب: <span class="l">3 × 6 = 18</span> ← <span class="l">20 − 18</span><br>
+  تفریق: <span class="l">2</span>
+</div>
+<div class="callout good">
+  <span class="label">همین الان در دورهٔ ml</span>
+  نمره‌های <span class="l">70, 75, 80, 85, 90</span> با میانگین 80. فاصله‌ها: <span class="l">−10, −5, 0, 5, 10</span>. جمعشان: <span class="l">(−10) + (−5) + 0 + 5 + 10 = 0</span>. جمع فاصله‌ها از میانگین <strong>همیشه صفر</strong> است، و برای همین در واریانس آن‌ها را به توان دو می‌رسانیم (درس 3).
+</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="l">(−2) × (−5)</span> چند است؟</p>
+  <div class="options">
+    <button data-correct data-why="علامت‌ها یکسان‌اند، پس مثبت: 2 × 5 = 10.">ده، چون دو علامت یکسان‌اند</button>
+    <button data-why="منفی ضرب در منفی مثبت می‌شود.">منفی ده، چون هر دو منفی‌اند</button>
+    <button data-why="این جمع است، نه ضرب.">منفی هفت، چون جمعشان است</button>
+    <button data-why="این تفاضل است، نه ضرب.">سه، چون فاصلهٔ بینشان است</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="l">10 − 2 × 3</span> چند است؟</p>
+  <div class="options">
+    <button data-correct data-why="اول ضرب (6)، بعد تفریق: 10 − 6 = 4.">چهار، چون اول ضرب انجام می‌شود</button>
+    <button data-why="این یعنی (10 − 2) × 3؛ بدون پرانتز ضرب مقدم است.">بیست‌وچهار، چون از چپ شروع می‌کنیم</button>
+    <button data-why="ضرب را جا انداخته‌اید.">هشت، چون فقط دو کم می‌شود</button>
+    <button data-why="هیچ ترتیبی این را نمی‌دهد.">شانزده، چون همه با هم جمع می‌شوند</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<p>جواب را بنویسید و Enter بزنید. بعد از هر جواب، درست یا غلط، راه‌حل قدم‌به‌قدم را می‌بینید. منفی را با <code>-</code> بنویسید.</p>
+<div class="drill" data-types="neg,order" data-goal="8"></div>
+
+<h2>معیار پایان درس 1</h2>
+<details class="recall">
+  <summary>قاعده‌ها را از حفظ بنویسید، بعد باز کنید</summary>
+  <p>کم کردنِ منفی = اضافه کردن. علامت‌های مختلف در جمع: بزرگ‌تر منهای کوچک‌تر، با علامت بزرگ‌تر. ضرب و تقسیم: علامت‌های یکسان مثبت، مختلف منفی. ترتیب: پرانتز ← توان ← ضرب و تقسیم ← جمع و تفریق.</p>
+</details>
+<p>8 جواب درست پشت سر هم در تمرین بالا، و برگهٔ <code>math/work/lesson-01.md</code> با دست. برای بازخورد در چت بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>، فصل 3 «Integers» (جمع، تفریق، ضرب و تقسیم اعداد صحیح) و بخش ترتیب عملیات در فصل 2. هر بخش مثال‌های حل‌شده و تمرین با جواب دارد.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> مثلاً «چرا منفی ضرب در منفی مثبت است؟» را در چت بپرسید تا با یک مثال روزمره توضیح بدهم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e، فصل‌های 2 و 3</a></li>
+</ol>
+<nav class="footer-nav">
+  <span>مرجع: <a href="../reference/symbols.html">برگهٔ نمادها</a> · <a href="../reference/placement.html">آزمون تعیین سطح</a></span>
+  <span><a href="0002-fractions-and-percents.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

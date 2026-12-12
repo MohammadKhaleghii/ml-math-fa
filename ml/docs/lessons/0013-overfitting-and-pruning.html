@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بیش‌برازش، انتخاب مدل و هرس</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .curve { direction: ltr; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; }
+  .curve div { border-radius: 10px; padding: .7rem .8rem; font-size: .9rem; direction: rtl; }
+  .curve .u { background: var(--warn-soft); } .curve .g { background: var(--good-soft); } .curve .o { background: var(--bad-soft); }
+  @media (max-width: 560px) { .curve { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 13 از 14 · جلسهٔ «Decision Tree»، ص 51 تا 93 · حدود 40 دقیقه</p>
+<h1>بیش‌برازش، انتخاب مدل و هرس درخت</h1>
+<p class="lede">در پایان این درس باید بتوانید سه علت بیش‌برازش درخت را بگویید، با فرمول «خطای آموزش + جریمهٔ پیچیدگی» بین دو درخت انتخاب کنید، و فرق پیش‌هرس و پس‌هرس را توضیح دهید. ادامهٔ بیش‌برازش درس 3 است، این بار دقیق و با عدد.</p>
+
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  <a href="../../../math/docs/lessons/0002-fractions-and-percents.html">درس 2 ریاضی (کسر)</a> و <a href="../../../math/docs/lessons/0001-negatives-and-order.html">درس 1 ریاضی (ترتیب عملیات)</a>.
+</div>
+
+<h2><span class="qn">1</span>کم‌برازش، تعادل، بیش‌برازش (اسلاید 52 تا 54)</h2>
+<div class="curve">
+  <div class="u"><strong>درخت خیلی کوچک</strong><br>خطای آموزش <em>و</em> آزمون هر دو زیاد. مدل الگو را نگرفته: <strong>کم‌برازش</strong>.</div>
+  <div class="g"><strong>اندازهٔ مناسب</strong><br>خطای آزمون در کمترین مقدارش.</div>
+  <div class="o"><strong>درخت خیلی بزرگ</strong><br>خطای آموزش نزدیک صفر، خطای آزمون بالا می‌رود: <strong>بیش‌برازش</strong>.</div>
+</div>
+<p>نمودار ص 53: با بزرگ شدن درخت تا حدود 150 برگ، خطای آموزش به سمت صفر می‌رود ولی خطای آزمون بعد از یک کمینه دوباره زیاد می‌شود.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>سه علت بیش‌برازش</h2>
+<div class="table-wrap"><table>
+  <tr><th>علت</th><th>یعنی</th><th>مثال اسلاید</th></tr>
+  <tr><td><strong>پیچیدگی زیاد مدل</strong></td><td>درخت با برگ‌های زیاد الگوهای خاص دادهٔ آموزشی (و نویزش) را حفظ می‌کند. هر شرط آزمون یک «پارامتر» است که از داده یاد گرفته می‌شود.</td><td>ص 52، 55 و 56: درخت 5 برگی در برابر 50 برگی</td></tr>
+  <tr><td><strong>دادهٔ آموزشی کم</strong></td><td>تعداد محدود رکورد نمی‌تواند الگوی واقعی کل داده را نشان دهد. با دادهٔ بیشتر، فاصلهٔ خطای آموزش و آزمون کم می‌شود.</td><td>ص 57 تا 59: آموزش با 10٪ در برابر 20٪ داده</td></tr>
+  <tr><td><strong>مقایسه‌های چندگانه</strong></td><td>وقتی الگوریتم بین تعداد زیادی ویژگی جست‌وجو می‌کند، بعضی ویژگی‌های بی‌ربط <em>تصادفاً</em> روی دادهٔ آموزشی خوب به نظر می‌رسند.</td><td>ص 60 تا 63: با اضافه کردن 100 ویژگی بی‌ربط، خطای آزمون حدود 0.5 ماند در حالی که خطای آموزش به صفر رسید</td></tr>
+</table></div>
+
+<h2><span class="qn">3</span>انتخاب مدل: کدام درخت؟</h2>
+<p>هدف کمترین <strong>خطای تعمیم</strong> (<span class="en">generalization error</span>) است، یعنی خطا روی دادهٔ دیده‌نشده. خطای آموزش به‌تنهایی معیار مناسبی نیست (اسلاید 65).<sup class="cite"><a href="#s1">1</a></sup> دو روش:</p>
+<h3>روش اول: مجموعهٔ اعتبارسنجی</h3>
+<p>دادهٔ آموزشی را تقسیم کنید: مثلاً دو‌سوم برای آموزش (<span class="l">D<sub>tr</sub></span>) و یک‌سوم برای اعتبارسنجی (<span class="l">D<sub>val</sub></span>). هر مدل را روی <span class="l">D<sub>tr</sub></span> بسازید، روی <span class="l">D<sub>val</sub></span> بسنجید، و مدلی با کمترین خطای اعتبارسنجی را انتخاب کنید (اسلاید 66). ضعفش این است که به اندازهٔ دو بخش حساس است.</p>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> اعتبارسنجی متقابل k‌تایی</span>
+  اسلاید 67 فقط نامش را می‌آورد. داده را به k بخش برابر تقسیم کنید، مثلاً 5 بخش. هر بار یک بخش را اعتبارسنجی و بقیه را آموزش بگیرید و این کار را k بار تکرار کنید. میانگین k خطا تخمین پایدارتری است و همهٔ داده‌ها یک بار در اعتبارسنجی شرکت می‌کنند.<sup class="cite"><a href="#s4">4</a></sup>
+</div>
+
+<h3>روش دوم: جریمهٔ پیچیدگی</h3>
+<p><strong>تیغ اوکام</strong> (اصل صرفه‌جویی): از بین دو مدل با خطای برابر، ساده‌تر را انتخاب کنید (اسلاید 68). برای درخت:</p>
+<div class="f">err<sub>gen</sub>(T) = err(T) + Ω × <span class="fr"><i>k</i><i>N<sub>train</sub></i></span><small>err(T): خطای آموزش · k: تعداد برگ‌ها · Ω: جریمهٔ هر برگ (هایپرپارامتر)</small></div>
+<h3>مثال اسلاید 71 تا 73: دو درخت روی 24 رکورد</h3>
+<div class="table-wrap"><table>
+  <tr><th>درخت</th><th class="num">برگ‌ها k</th><th class="num">خطای آموزش</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th></tr>
+  <tr><td>T<sub>L</sub> (بزرگ)</td><td class="num">7</td><td class="num">4/24 = 0.167</td><td class="num">(4 + 3.5)/24 = <strong>0.3125</strong></td><td class="num">(4 + 7)/24 = 0.458</td></tr>
+  <tr><td>T<sub>R</sub> (کوچک)</td><td class="num">4</td><td class="num">6/24 = 0.25</td><td class="num">(6 + 2)/24 = 0.333</td><td class="num">(6 + 4)/24 = <strong>0.417</strong></td></tr>
+</table></div>
+<p>با جریمهٔ کم (Ω = 0.5) درخت بزرگ‌تر برنده است و با جریمهٔ بیشتر (Ω = 1) درخت کوچک‌تر. <strong>انتخاب به Ω بستگی دارد.</strong> این عددها درست‌اند و با کد چک شده‌اند.</p>
+<div class="callout bad">
+  <span class="label"><span class="tag fix">اصلاح</span> مثال‌های ص 70، 90 تا 93</span>
+  <ul>
+    <li><strong>ص 70</strong> بدون دادن N و Ω می‌گوید «<span class="l">err<sub>gen</sub>(Tree 1) &lt; err<sub>gen</sub>(Tree 2)</span>». بدون این دو عدد چنین نتیجه‌ای نمی‌شود گرفت.</li>
+    <li><strong>ص 90 و 91</strong> با N = 1000 حساب می‌کند: درخت 1 → 0.2025 و درخت 2 → 0.11 (برای Ω = 0.5)، و 0.205 و 0.12 (برای Ω = 1). یعنی در هر دو حالت <strong>درخت 2 (بزرگ‌تر) بهتر است</strong>. ولی نتیجه‌گیری اسلاید برعکس است. وقتی N بزرگ است، جریمهٔ <span class="l">k/N</span> خیلی کوچک می‌شود.</li>
+    <li><strong>ص 92 و 93</strong> با N = 500: برای Ω = 0.5 درخت 2 بهتر است (0.16 در برابر 0.205)، برای Ω = 1 درخت 1 (0.21 در برابر 0.22). جملهٔ نتیجه‌گیری اسلاید درهم است. نتیجهٔ درست: <em>جواب به Ω بستگی دارد</em>.</li>
+  </ul>
+</div>
+
+<h2><span class="qn">4</span>هرس (اسلاید 74 تا 83)</h2>
+<div class="grid-2">
+  <div class="card"><h3>پیش‌هرس (توقف زودهنگام)</h3>
+    <p>رشد درخت را <em>قبل</em> از اینکه خیلی پیچیده شود متوقف کن:</p>
+    <ul><li>اگر رکوردهای گره خیلی کم است، شکاف نزن و گره را برگ کن.</li><li>اگر گره به اندازهٔ کافی خالص است (سهم یک کلاس از یک آستانه بیشتر است)، شکاف نزن.</li><li><span class="tag add">تکمیل</span> رایج‌ها در نرم‌افزار: بیشینهٔ عمق، کمینهٔ رکورد در هر برگ، کمینهٔ کاهش ناخالصی.<sup class="cite"><a href="#s3">3</a></sup></li></ul>
+    <p class="cap">مزیت: محاسبهٔ کمتر. عیب: ممکن است شکافی را که بعداً مفید می‌شد زود قطع کند.</p></div>
+  <div class="card"><h3>پس‌هرس</h3>
+    <p>درخت را <em>کامل</em> رشد بده، بعد قسمت‌های بی‌فایده را حذف کن:</p>
+    <ul><li><strong>جایگزینی زیردرخت:</strong> یک زیردرخت کامل با یک برگ عوض می‌شود. برچسب برگ کلاس اکثریت رکوردهای آن زیردرخت است.</li><li><strong>بالا بردن زیردرخت:</strong> یک گره حذف می‌شود و پرکاربردترین شاخه‌اش جای آن را می‌گیرد. رکوردها دوباره پخش می‌شوند. کندتر از جایگزینی است.</li></ul>
+    <p class="cap">مزیت: تعادل بهتر، چون کل درخت دیده شده. عیب: محاسبهٔ بیشتر.</p></div>
+</div>
+<h3>الگوریتم جایگزینی زیردرخت با مجموعهٔ اعتبارسنجی (اسلاید 80)</h3>
+<ol class="trace">
+  <li>داده را به آموزش و اعتبارسنجی تقسیم کن و درخت را روی آموزش بساز.</li>
+  <li>برای هر گره، اثر هرس کردنش را روی دقت اعتبارسنجی حساب کن.</li>
+  <li>گره‌ای را هرس کن که حذفش دقت اعتبارسنجی را <em>بیشتر از همه</em> بالا می‌برد.</li>
+  <li>تکرار کن تا هرس بیشتر دقت را پایین بیاورد.</li>
+</ol>
+<p class="cap"><span class="tag add">تکمیل</span> در scikit-learn، پیش‌هرس با <code>max_depth</code>، <code>min_samples_leaf</code> و مشابه‌ها انجام می‌شود و پس‌هرس با <code>ccp_alpha</code> (هرس هزینه-پیچیدگی). در مثال رسمی scikit-learn، درخت بدون هرس دقت آموزش 100٪ و دقت آزمون 88٪ داشت.<sup class="cite"><a href="#s3">3</a></sup><sup class="cite"><a href="#s5">5</a></sup></p>
+
+<h2><span class="qn">5</span>الگوریتم‌های معروف (اسلاید 84 تا 88)</h2>
+<div class="table-wrap"><table>
+  <tr><th>الگوریتم</th><th>معیار شکاف</th><th>نوع شکاف</th><th>نکته</th></tr>
+  <tr><td><strong>ID3</strong> (Quinlan)</td><td>Information gain</td><td>چندشاخه</td><td>از قدیمی‌ترین‌ها؛ حریصانه</td></tr>
+  <tr><td><strong>C4.5</strong> (Quinlan)</td><td>Gain ratio</td><td>چندشاخه</td><td>ویژگی‌های پیوسته را هم می‌پذیرد؛ پس‌هرس دارد</td></tr>
+  <tr><td><strong>CART</strong> (Breiman و همکاران)</td><td>Gini (یا خطای مربعی برای رگرسیون)</td><td><strong>فقط دوشاخه</strong></td><td>هم طبقه‌بندی و هم رگرسیون؛ پایهٔ درخت scikit-learn</td></tr>
+  <tr><td><strong>CHAID</strong></td><td>آزمون آماری کای‌دو</td><td>چندشاخه</td><td>مناسب ویژگی‌های دسته‌ای؛ رایج در پیمایش و بازاریابی</td></tr>
+  <tr><td><strong>MARS</strong></td><td>—</td><td>—</td><td><span class="tag warn">احتیاط</span> در اصل یک روش رگرسیون (خط‌های تکه‌ای) است که از ایدهٔ شکاف درخت الهام گرفته، نه یک درخت تصمیم معمولی</td></tr>
+</table></div>
+
+<h2>تمرین 1: جریمهٔ پیچیدگی</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">درخت A: 6 برگ، خطای آموزش 0.1. درخت B: 2 برگ، خطای آموزش 0.2. N = 40 رکورد آموزشی.</p>
+  <div class="num-row" data-answer="0.175" data-tol="0.001"><span><span class="l">err<sub>gen</sub>(A)</span> با Ω = 0.5</span><p class="why"><span class="l">0.1 + 0.5 × 6/40 = 0.1 + 0.075 = 0.175</span></p></div>
+  <div class="num-row" data-answer="0.225" data-tol="0.001"><span><span class="l">err<sub>gen</sub>(B)</span> با Ω = 0.5</span><p class="why"><span class="l">0.2 + 0.5 × 2/40 = 0.225</span>. پس A بهتر است.</p></div>
+  <div class="num-row" data-answer="0.4" data-tol="0.001"><span><span class="l">err<sub>gen</sub>(A)</span> با Ω = 2</span><p class="why"><span class="l">0.1 + 2 × 0.15 = 0.4</span>؛ B: <span class="l">0.2 + 2 × 0.05 = 0.3</span>. حالا B بهتر است.</p></div>
+</div>
+<div class="exercise" data-kind="match" data-choices="pre:پیش‌هرس|post:پس‌هرس|sel:انتخاب مدل">
+  <p class="q">هر کار را دسته‌بندی کنید.</p>
+  <div class="match-row" data-answer="pre"><span>اگر گره کمتر از 5 رکورد دارد، شکافش نزن</span><p class="why">توقف زودهنگام.</p></div>
+  <div class="match-row" data-answer="post"><span>درخت کامل را بساز، بعد زیردرختی را که دقت اعتبارسنجی را بالا نمی‌برد با یک برگ عوض کن</span><p class="why">جایگزینی زیردرخت.</p></div>
+  <div class="match-row" data-answer="sel"><span>بین درخت 5 برگی و 20 برگی، آن را انتخاب کن که خطای اعتبارسنجی کمتری دارد</span><p class="why">انتخاب مدل با مجموعهٔ اعتبارسنجی.</p></div>
+  <div class="match-row" data-answer="pre"><span>عمق درخت را به 4 محدود کن</span><p class="why"><code>max_depth</code>: پیش‌هرس.</p></div>
+</div>
+
+<h2>معیار پایان درس 13</h2>
+<details class="recall">
+  <summary>سه علت بیش‌برازش، فرمول جریمهٔ پیچیدگی و دو نوع پس‌هرس را از حفظ بنویسید. بعد باز کنید</summary>
+  <p>پیچیدگی زیاد، دادهٔ کم، مقایسه‌های چندگانه. <span class="l">err<sub>gen</sub> = err + Ω·k/N</span>؛ انتخاب به Ω بستگی دارد. پس‌هرس: جایگزینی زیردرخت با برگ اکثریت، و بالا بردن زیردرخت. پیش‌هرس: توقف زودهنگام.</p>
+</details>
+<p>برگهٔ <code>ml/work/lesson-13.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (25 دقیقه)</span>
+  <a href="https://scikit-learn.org/stable/auto_examples/tree/plot_cost_complexity_pruning.html">scikit-learn — Post pruning decision trees with cost complexity pruning</a>. نمودار دقت آموزش و آزمون در برابر مقدار هرس را ببینید؛ همان شکل ص 53 است، روی دادهٔ واقعی.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> مثلاً «Ω را چطور انتخاب کنیم؟» (جواب کوتاه: با اعتبارسنجی) را در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Decision Tree (فقط در اختیار دانشجویان درس)، ص 51 تا 93</li>
+  <li id="s2"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/slides/chap3_basic_classification.pdf">Tan et al. — Chapter 3 (Model overfitting، Model selection)</a></li>
+  <li id="s3"><a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html">scikit-learn — DecisionTreeClassifier (max_depth، min_samples_leaf، ccp_alpha)</a></li>
+  <li id="s4"><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google MLCC — Dividing the original dataset</a></li>
+  <li id="s5"><a href="https://scikit-learn.org/stable/auto_examples/tree/plot_cost_complexity_pruning.html">scikit-learn — Cost complexity pruning example</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0012-choosing-the-best-split.html">→ درس قبل</a> · مرجع: <a href="../reference/decision-tree.html">برگهٔ درخت تصمیم</a></span>
+  <span><a href="0014-build-a-tree-by-hand.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرکز و پراکندگی داده</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 5 از 14 · حدود 35 دقیقه · اسلایدهای Fundamental Statistical Concepts، ص 3 و 4، 9 تا 13</p>
+<h1>مرکز و پراکندگی:<br>میانگین، میانه، واریانس، انحراف معیار</h1>
+<p class="lede">در پایان این درس باید بتوانید میانگین، میانه، مُد، واریانس و انحراف معیار یک مجموعهٔ کوچک داده را <strong>با دست</strong> حساب کنید، فرق نسخهٔ «جامعه» و «نمونه» را بدانید، و بگویید کی میانه بهتر از میانگین است.</p>
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  اگر محاسبه‌های این درس سخت است، اول این‌ها را از <a href="../../../math/docs/">دورهٔ ریاضی</a> بخوانید: <a href="../../../math/docs/lessons/0001-negatives-and-order.html">درس 1: اعداد منفی و ترتیب عملیات</a> · <a href="../../../math/docs/lessons/0003-squares-and-roots.html">درس 3: توان دو و جذر</a> · <a href="../../../math/docs/lessons/0004-reading-formulas.html">درس 4: خواندن فرمول</a> · <a href="../../../math/docs/lessons/0005-sigma.html">درس 5: نماد Σ</a> · <a href="../../../math/docs/lessons/0006-mean-and-median.html">درس 6: میانگین، میانه و شمارش مکان</a>.
+</div>
+
+
+<div class="callout">
+  <span class="label">برای یادگیری ماشین</span>
+  این‌ها اولین کارهای مرحلهٔ «درک داده» در CRISP-DM هستند (درس 2). در جلسه‌های بعد هم مستقیم به کار می‌آیند: نرمال‌سازی ویژگی‌ها با <span class="l">(x − μ)/σ</span> (درس 6)، پر کردن مقادیر گمشده با میانگین یا میانه، و تابع خطای رگرسیون (میانگین مربع خطاها) که همان ایدهٔ واریانس است.
+</div>
+
+<h2><span class="qn">1</span>مرکز داده</h2>
+<h3>میانگین <span class="en">mean</span> (اسلاید 3)</h3>
+<div class="f">μ = <span class="fr"><i>1</i><i>n</i></span> Σ<sub>i=1</sub><sup>n</sup> x<sub>i</sub><small>مجموع داده‌ها تقسیم بر تعدادشان</small></div>
+<p>نمره‌های اسلاید 9: <span class="l">70, 75, 80, 85, 90</span> ← <span class="l">μ = 400/5 = 80</span>.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h3>میانه <span class="en">median</span> <span class="tag add">تکمیل</span></h3>
+<p>اسلایدها از میانه زیاد استفاده می‌کنند (نمودار جعبه‌ای کاملاً بر پایهٔ آن است) ولی هیچ‌جا تعریفش نکرده‌اند. <strong>میانه</strong> عدد وسط داده‌های مرتب است: نصف داده‌ها از آن کوچک‌ترند و نصف بزرگ‌تر.<sup class="cite"><a href="#s3">3</a></sup></p>
+<ol class="trace">
+  <li>داده‌ها را <strong>مرتب</strong> کنید. این قدم را هیچ‌وقت جا نیندازید.</li>
+  <li>اگر n فرد است، میانه عدد شمارهٔ <span class="l">(n+1)/2</span> است. در <span class="l">70, 75, 80, 85, 90</span> عدد سوم: <span class="l">80</span>.</li>
+  <li>اگر n زوج است، میانه میانگین دو عدد وسط است. در <span class="l">3, 8, 10, 15</span>: <span class="l">(8+10)/2 = 9</span>.</li>
+</ol>
+
+<h3>مُد <span class="en">mode</span> <span class="tag add">تکمیل</span></h3>
+<p>پرتکرارترین مقدار. ممکن است نباشد (اگر همه یک بار آمده باشند) یا چندتا باشد. برای داده‌های دسته‌ای، مثل رنگ یا شهر، تنها معیار مرکز است که معنا دارد.</p>
+
+<h3>کی میانگین و کی میانه؟</h3>
+<p>فرض کنید در همان نمره‌ها، 90 به اشتباه 300 ثبت شود:</p>
+<div class="table-wrap"><table>
+  <tr><th>داده</th><th class="num">میانگین</th><th class="num">میانه</th></tr>
+  <tr><td class="num">70, 75, 80, 85, 90</td><td class="num">80</td><td class="num">80</td></tr>
+  <tr><td class="num">70, 75, 80, 85, 300</td><td class="num">122</td><td class="num">80</td></tr>
+</table></div>
+<p>یک دادهٔ پرت میانگین را 42 واحد جابه‌جا کرد، ولی میانه تکان نخورد. میانه در برابر داده‌های پرت <strong>مقاوم</strong> (<span class="en">robust</span>) است.<sup class="cite"><a href="#s3">3</a></sup> برای داده‌های چوله، مثل درآمد یا قیمت، معمولاً میانه گزارش می‌شود.</p>
+
+<h2><span class="qn">2</span>پراکندگی داده</h2>
+<p>دو کلاس می‌توانند میانگین یکسان 15 داشته باشند: در یکی همه 14 تا 16 گرفته‌اند، در دیگری از 5 تا 20. معیار پراکندگی این فرق را نشان می‌دهد.</p>
+<h3>واریانس <span class="en">variance</span> (اسلاید 3 و 4)</h3>
+<p>میانگینِ <em>مربع</em> فاصلهٔ داده‌ها از میانگین. مربع می‌کنیم چون فاصله‌های مثبت و منفی جمعشان همیشه صفر است (ستون دوم جدول پایین).<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="grid-2">
+  <div class="f">σ<sup>2</sup> = <span class="fr"><i>1</i><i>n</i></span> Σ (x<sub>i</sub> − μ)<sup>2</sup><small>واریانس <strong>جامعه</strong> (فرمول اسلاید)</small></div>
+  <div class="f">s<sup>2</sup> = <span class="fr"><i>1</i><i>n − 1</i></span> Σ (x<sub>i</sub> − x̄)<sup>2</sup><small>واریانس <strong>نمونه</strong> <span class="tag add">تکمیل</span></small></div>
+</div>
+<h3>انحراف معیار <span class="en">standard deviation</span></h3>
+<p>جذر واریانس: <span class="l">σ = √σ²</span>. هم‌واحد با خود داده است (نمره، نه نمره به توان دو)، برای همین معمولاً آن را گزارش می‌کنند (اسلاید 4).<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h3>حل گام‌به‌گام برای نمره‌ها (اسلاید 10 و 11)</h3>
+<div class="table-wrap"><table>
+  <tr><th class="num">x</th><th class="num">x − μ</th><th class="num">(x − μ)²</th></tr>
+  <tr><td class="num">70</td><td class="num">−10</td><td class="num">100</td></tr>
+  <tr><td class="num">75</td><td class="num">−5</td><td class="num">25</td></tr>
+  <tr><td class="num">80</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">85</td><td class="num">5</td><td class="num">25</td></tr>
+  <tr><td class="num">90</td><td class="num">10</td><td class="num">100</td></tr>
+  <tr><td class="num"><strong>جمع</strong></td><td class="num">0</td><td class="num"><strong>250</strong></td></tr>
+</table></div>
+<div class="table-wrap"><table>
+  <tr><th></th><th class="num">جامعه: ÷ n = 5</th><th class="num">نمونه: ÷ (n−1) = 4</th></tr>
+  <tr><td>واریانس</td><td class="num">250/5 = 50</td><td class="num">250/4 = 62.5</td></tr>
+  <tr><td>انحراف معیار</td><td class="num">√50 ≈ 7.07</td><td class="num">√62.5 ≈ 7.91</td></tr>
+</table></div>
+
+<div class="callout warn">
+  <span class="label"><span class="tag fix">اصلاح</span> جامعه یا نمونه؟</span>
+  اسلایدها فقط فرمول جامعه (تقسیم بر n) را آورده‌اند. اگر داده‌ها <strong>همهٔ</strong> اعضا باشند (مثلاً نمرهٔ همهٔ 5 نفر کلاس)، بر n تقسیم کنید. اگر <strong>نمونه‌ای</strong> از جامعهٔ بزرگ‌تر باشند، که در یادگیری ماشین تقریباً همیشه همین است، بر n−1 تقسیم کنید.<sup class="cite"><a href="#s2">2</a></sup> نرم‌افزارها پیش‌فرض متفاوت دارند: <code>numpy.var</code> بر n تقسیم می‌کند، <code>pandas .var()</code> بر n−1. در امتحان بنویسید کدام را حساب کرده‌اید.
+</div>
+<div class="callout warn">
+  <span class="label"><span class="tag fix">اصلاح</span> انحراف معیار «میانگین فاصله» نیست</span>
+  اسلاید 4 و 11 انحراف معیار را «میانگین فاصلهٔ داده‌ها از میانگین» می‌نامند. میانگین واقعی فاصله‌ها در همین مثال <span class="l">(10+5+0+5+10)/5 = 6</span> است، نه 7.07. انحراف معیار <strong>جذر میانگین مربع فاصله‌هاست</strong>. همیشه بزرگ‌تر یا مساوی میانگین فاصله‌هاست، چون مربع کردن فاصله‌های بزرگ را پررنگ‌تر می‌کند. تعبیر درست: «اندازهٔ معمول فاصله از میانگین».
+</div>
+<p><strong>تفسیر (اسلاید 12):</strong> انحراف معیار کم یعنی داده‌ها نزدیک میانگین و یکدست‌اند. انحراف معیار زیاد یعنی پراکنده‌اند.<sup class="cite"><a href="#s1">1</a></sup> انحراف معیار هم مثل میانگین به داده‌های پرت حساس است.<sup class="cite"><a href="#s2">2</a></sup> معیار مقاوم پراکندگی، IQR، در درس 7 می‌آید.</p>
+
+<h2><span class="qn">3</span>ماشین‌حساب: فقط برای چک کردن</h2>
+<div class="widget" data-widget="stats" data-values="70, 75, 80, 85, 90" data-presets="نمره‌های اسلاید 9:70 75 80 85 90|با دادهٔ پرت:70 75 80 85 300|تمرین 1:2 4 4 5 7 9"></div>
+
+<h2>تمرین 1: با دست حساب کنید</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">داده‌ها: <span class="l">2, 4, 4, 5, 7, 9</span>. هر عدد را تا دو رقم اعشار بنویسید. اول روی کاغذ جدول x − μ و مربعش را بکشید.</p>
+  <div class="num-row" data-answer="5.1667" data-tol="0.01"><span>میانگین</span><p class="why"><span class="l">31/6 ≈ 5.17</span></p></div>
+  <div class="num-row" data-answer="4.5"><span>میانه</span><p class="why">n = 6 زوج است؛ دو عدد وسط 4 و 5: <span class="l">(4+5)/2 = 4.5</span></p></div>
+  <div class="num-row" data-answer="4"><span>مُد</span><p class="why">4 دو بار آمده است.</p></div>
+  <div class="num-row" data-answer="5.1389" data-tol="0.01"><span>واریانس جامعه σ²</span><p class="why">مجموع مربع انحراف‌ها ≈ 30.83 است؛ <span class="l">30.83/6 ≈ 5.14</span>.</p></div>
+  <div class="num-row" data-answer="6.1667" data-tol="0.01"><span>واریانس نمونه s²</span><p class="why"><span class="l">30.83/5 ≈ 6.17</span></p></div>
+  <div class="num-row" data-answer="2.2669" data-tol="0.01"><span>انحراف معیار جامعه σ</span><p class="why"><span class="l">√5.14 ≈ 2.27</span></p></div>
+</div>
+
+<h2>تمرین 2: انتخاب درست</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">می‌خواهید «درآمد معمول» خانوارهای یک شهر را گزارش کنید. چند خانوار درآمد بسیار بالایی دارند. کدام بهتر است؟</p>
+  <div class="options">
+    <button data-correct data-why="چند درآمد خیلی بالا میانگین را بالا می‌کشند؛ میانه مقاوم است.">میانه، چون داده‌های پرت جابه‌جایش نمی‌کنند</button>
+    <button data-why="میانگین به همین داده‌های پرت حساس است.">میانگین، چون همهٔ داده‌ها را در نظر می‌گیرد</button>
+    <button data-why="مُد برای عدد پیوستهٔ درآمد معمولاً بی‌معناست.">مُد، چون رایج‌ترین درآمد را نشان می‌دهد</button>
+    <button data-why="واریانس پراکندگی را می‌سنجد، نه مرکز را.">واریانس، چون تفاوت خانوارها را نشان می‌دهد</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">از 10 هزار مشتری، 200 نفر را تصادفی انتخاب کرده‌اید و می‌خواهید پراکندگی خریدشان را برآورد کنید. بر چه تقسیم کنید؟</p>
+  <div class="options">
+    <button data-correct data-why="این 200 نفر نمونه‌اند؛ برای برآورد واریانس کل مشتری‌ها از n−1 استفاده می‌کنیم.">بر n − 1، چون داده‌ها نمونه‌اند</button>
+    <button data-why="n برای وقتی است که همهٔ جامعه را داریم.">بر n، چون فرمول اسلاید همین است</button>
+    <button data-why="اندازهٔ جامعه در فرمول واریانس نمونه نمی‌آید.">بر 10 هزار، چون جامعه این‌قدر است</button>
+    <button data-why="تعداد مهم است؛ واریانس میانگین است، نه مجموع.">بر هیچ چیز، فقط جمع مربع‌ها کافی است</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 5</h2>
+<details class="recall">
+  <summary>مراحل حساب واریانس را از حفظ بنویسید؛ بعد باز کنید</summary>
+  <p><span class="qn">1</span>میانگین را حساب کن. 2. از هر داده میانگین را کم کن (جمع این‌ها همیشه صفر است). 3. هر فاصله را به توان دو برسان. 4. جمع بزن. 5. بر n (جامعه) یا n−1 (نمونه) تقسیم کن ← واریانس. 6. جذر بگیر ← انحراف معیار. میانه: اول مرتب کن، بعد وسط را بردار (برای n زوج میانگین دو وسطی).</p>
+</details>
+<p>در <code>ml/work/lesson-05.md</code> نمره‌های خودتان در هشت درس (یا هر هشت عدد واقعی) را بنویسید و همهٔ معیارها را <strong>با جدول</strong> و با دست حساب کنید. بعد با ماشین‌حساب چک کنید و برای من بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openintro.org/book/os/">OpenIntro Statistics</a> (رایگان)، فصل 2 «Summarizing data»: بخش میانگین، واریانس و انحراف معیار، و بخش «Robust statistics». مثال‌ها خوش‌خوان‌اند.
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> «چرا n−1 و نه n؟» سؤال رایج و خوبی است. اگر توضیح بالا قانعتان نکرد، در چت بپرسید تا با یک مثال کوچک نشانتان بدهم.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Fundamental Statistical Concepts (فقط در اختیار دانشجویان درس)، ص 3 و 4، 9 تا 13</li>
+  <li id="s2"><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm">NIST/SEMATECH e-Handbook — Measures of Scale</a></li>
+  <li id="s3"><a href="https://openintro.org/book/os/">OpenIntro Statistics, 4th ed., فصل 2</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span><a href="0004-association-rules.html">→ درس قبل</a> · مرجع: <a href="../reference/statistics.html">برگهٔ فرمول‌های آمار</a></span>
+  <span><a href="0006-normal-and-z.html">درس بعد ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/stats.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

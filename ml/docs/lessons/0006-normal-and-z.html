@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توزیع نرمال و نمرهٔ z</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 6 از 14 · حدود 25 دقیقه · اسلایدهای Fundamental Statistical Concepts، ص 5 تا 8 · Introduction ص 71</p>
+<h1>توزیع نرمال و نمرهٔ z:<br>این داده عادی است یا عجیب؟</h1>
+<p class="lede">در پایان این درس باید بتوانید با قاعدهٔ <span class="l">68–95–99.7</span> و نمرهٔ z بگویید یک داده چقدر از میانگین دور است و چه سهمی از داده‌ها در یک بازه‌اند. همچنین باید بدانید <strong>کی نباید</strong> این قاعده را به کار ببرید.</p>
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  اگر محاسبه‌های این درس سخت است، اول این‌ها را از <a href="../../../math/docs/">دورهٔ ریاضی</a> بخوانید: <a href="../../../math/docs/lessons/0002-fractions-and-percents.html">درس 2: کسر، اعشار و درصد</a> · <a href="../../../math/docs/lessons/0004-reading-formulas.html">درس 4: خواندن فرمول</a> · <a href="../../../math/docs/lessons/0007-number-line.html">درس 7: قدر مطلق، نامساوی و درون‌یابی</a>.
+</div>
+
+
+<div class="callout">
+  <span class="label">برای یادگیری ماشین</span>
+  نمرهٔ z همان <strong>استانداردسازی</strong> (<span class="en">standardization</span>) است، یکی از رایج‌ترین کارهای پیش‌پردازش. وقتی ویژگی‌ها مقیاس‌های خیلی متفاوت دارند (سن 20 تا 60، درآمد میلیون‌ها)، هر ستون را به <span class="l">(x − μ)/σ</span> تبدیل می‌کنند تا هم‌مقیاس شوند. قاعدهٔ 3σ هم ساده‌ترین روش تشخیص ناهنجاری است (درس 3).
+</div>
+
+<h2><span class="qn">1</span>منحنی نرمال</h2>
+<p>توزیع نرمال منحنی زنگی‌شکل و متقارنی است که بیشتر داده‌هایش نزدیک میانگین‌اند. هرچه از میانگین دورتر شویم، مقادیر کم‌یاب‌تر می‌شوند (اسلاید 7 و 8). دو عدد شکلش را کامل مشخص می‌کنند: <strong>μ</strong> جای مرکز را تعیین می‌کند و <strong>σ</strong> پهنا را.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="fig" data-fig="normal" style="height:330px" role="img" aria-label="منحنی نرمال با سهم هر بازه"></div>
+<p class="cap">درصدهای هر نوار همان عددهای شکل اسلاید 8 است: 34.13، 13.59، 2.14 و 0.13 درصد در هر طرف.</p>
+<div class="table-wrap"><table>
+  <tr><th>بازه</th><th class="num">اسلاید 7</th><th class="num">دقیق</th><th>بیرون از بازه</th></tr>
+  <tr><td class="num">μ ± 1σ</td><td class="num">68%</td><td class="num">68.27%</td><td>حدود 32%، یعنی 16% در هر طرف</td></tr>
+  <tr><td class="num">μ ± 2σ</td><td class="num">95%</td><td class="num">95.45%</td><td>حدود 5%، یعنی 2.5% در هر طرف</td></tr>
+  <tr><td class="num">μ ± 3σ</td><td class="num">99.7%</td><td class="num">99.73%</td><td>حدود 0.3%، یعنی 3 در هزار</td></tr>
+</table></div>
+<p class="cap">مقادیر دقیق از Penn State STAT 500.<sup class="cite"><a href="#s2">2</a></sup></p>
+
+<h3>شکل اسلاید 5: مقایسهٔ منحنی‌ها</h3>
+<ul>
+  <li><strong>میانگین متفاوت، σ یکسان:</strong> دو منحنی هم‌شکل‌اند، فقط جابه‌جا شده‌اند.</li>
+  <li><strong>میانگین یکسان، σ متفاوت:</strong> هر دو یک مرکز دارند. σ کوچک منحنی باریک و بلند می‌دهد و σ بزرگ منحنی پهن و کوتاه. مساحت زیر هر دو برابر 1 است، پس هرچه پهن‌تر، کوتاه‌تر.</li>
+  <li><strong>هر دو متفاوت:</strong> هم جابه‌جا شده‌اند و هم پهنایشان فرق دارد.</li>
+</ul>
+
+<h2><span class="qn">2</span>نمرهٔ z <span class="tag add">تکمیل</span></h2>
+<div class="f">z = <span class="fr"><i>x − μ</i><i>σ</i></span><small>داده چند انحراف معیار از میانگین فاصله دارد؟ مثبت یعنی بالاتر، منفی یعنی پایین‌تر</small></div>
+<p>مثال اسلاید: میانگین نمره‌ها 80 و <span class="l">σ ≈ 7.07</span> است. نمرهٔ 90 دارد <span class="l">z = 10/7.07 ≈ 1.41</span>، یعنی کمی بیشتر از یک انحراف معیار بالاتر از میانگین.</p>
+<p>z مقایسه بین مقیاس‌های مختلف را ممکن می‌کند. 18 در درسی با <span class="l">μ = 14, σ = 2</span> (یعنی <span class="l">z = 2</span>) از 18 در درسی با <span class="l">μ = 16, σ = 4</span> (یعنی <span class="l">z = 0.5</span>) خیلی چشمگیرتر است.</p>
+<div class="widget" data-widget="z" data-mean="80" data-sd="7.07" data-x="90"></div>
+
+<h2><span class="qn">3</span>قاعدهٔ 3σ برای داده‌های پرت، و محدودیتش</h2>
+<p>مثال بانکی اسلاید 71: میانگین و انحراف معیار مبلغ تراکنش‌ها را حساب کنید و هر مقداری را که بیش از 3 انحراف معیار از میانگین دور است پرت بدانید. یعنی <span class="l">|z| &gt; 3</span>.<sup class="cite"><a href="#s3">3</a></sup></p>
+<div class="callout warn">
+  <span class="label"><span class="tag warn">احتیاط</span> دو ضعف که اسلاید نگفته</span>
+  <p><span class="qn">1</span><strong>این قاعده فقط برای داده‌های تقریباً نرمال است.</strong> مبلغ تراکنش، درآمد و قیمت معمولاً <em>چوله به راست</em>‌اند، نه زنگی.</p>
+  <p><span class="qn">2</span><strong>داده‌های پرت خودشان μ و σ را بالا می‌کشند.</strong> چند تراکنش خیلی بزرگ σ را آن‌قدر بزرگ می‌کنند که دیگر از 3σ رد نشوند. به این پدیده <em>پوشاندن</em> (<span class="en">masking</span>) می‌گویند. در درس 8 این را با عدد می‌بینید و روش مقاوم‌تر، IQR، را در درس 7 یاد می‌گیرید.</p>
+</div>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> وقتی داده نرمال نیست: قضیهٔ چبیشف</span>
+  برای <em>هر</em> توزیعی، دست‌کم <span class="l">1 − 1/k²</span> داده‌ها درون <span class="l">μ ± kσ</span> هستند. یعنی دست‌کم 75% درون 2σ و دست‌کم 88.9% درون 3σ. این تضمینی ضعیف‌تر ولی همیشگی است.
+</div>
+
+<h2>تمرین 1: با دست، بدون ماشین‌حساب</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">نمره‌های یک کلاس بزرگ تقریباً نرمال‌اند، با <span class="l">μ = 70</span> و <span class="l">σ = 5</span>. درصدها را با قاعدهٔ <span class="l">68–95–99.7</span> بدهید (عدد بدون علامت %).</p>
+  <div class="num-row" data-answer="68" data-tol="1"><span>چند درصد بین 65 و 75؟</span><p class="why">65 و 75 همان μ ± 1σ هستند: حدود 68%.</p></div>
+  <div class="num-row" data-answer="95" data-tol="1"><span>چند درصد بین 60 و 80؟</span><p class="why">μ ± 2σ: حدود 95%.</p></div>
+  <div class="num-row" data-answer="16" data-tol="1"><span>چند درصد بالای 75؟</span><p class="why">32% بیرون از ±1σ است و نصفش، 16%، بالای آن.</p></div>
+  <div class="num-row" data-answer="2.5" data-tol="0.5"><span>چند درصد بالای 80؟</span><p class="why">5% بیرون از ±2σ است و نصفش، 2.5%، بالای آن.</p></div>
+  <div class="num-row" data-answer="2.4" data-tol="0.01"><span>z نمرهٔ 82</span><p class="why"><span class="l">(82 − 70)/5 = 2.4</span></p></div>
+</div>
+
+<h2>تمرین 2: قضاوت</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">مبلغ تراکنش‌های یک بانک به‌شدت چوله به راست است. برای یافتن تراکنش‌های مشکوک، کدام کار درست‌تر است؟</p>
+  <div class="options">
+    <button data-correct data-why="IQR بر پایهٔ چارک‌هاست و داده‌های پرت تکانش نمی‌دهند (درس 7).">روشی مقاوم مثل IQR به‌جای 3σ</button>
+    <button data-why="3σ برای دادهٔ نرمال طراحی شده و پرت‌ها σ را بالا می‌کشند.">همان قاعدهٔ 3σ، چون ساده‌تر است</button>
+    <button data-why="عوض کردن 3 به 2 مشکل چولگی را حل نمی‌کند.">قاعدهٔ 2σ، چون سخت‌گیرانه‌تر است</button>
+    <button data-why="میانگین به همین داده‌های پرت حساس است.">مقایسهٔ هر تراکنش فقط با میانگین</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">اگر دربارهٔ شکل توزیع هیچ نمی‌دانیم، دست‌کم چند درصد داده‌ها درون μ ± 2σ هستند؟</p>
+  <div class="options">
+    <button data-correct data-why="چبیشف: 1 − 1/2² = 0.75 برای هر توزیعی.">دست‌کم 75 درصد، طبق قضیهٔ چبیشف</button>
+    <button data-why="95% فقط برای توزیع نرمال است.">دست‌کم 95 درصد، طبق قاعدهٔ تجربی</button>
+    <button data-why="68% مال ±1σ در نرمال است.">دست‌کم 68 درصد، طبق قاعدهٔ تجربی</button>
+    <button data-why="چبیشف همیشه یک حداقل تضمین می‌کند.">هیچ حداقلی را نمی‌شود تضمین کرد</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 6</h2>
+<details class="recall">
+  <summary>سه عدد قاعده، فرمول z و دو ضعف 3σ را از حفظ بنویسید؛ بعد باز کنید</summary>
+  <p>68% درون ±1σ، 95% درون ±2σ، 99.7% درون ±3σ (فقط برای داده‌های تقریباً نرمال). <span class="l">z = (x − μ)/σ</span>. ضعف‌های 3σ: فرض نرمال بودن، و پوشاندن (پرت‌ها σ را بزرگ می‌کنند). برای هر توزیعی، چبیشف: دست‌کم 75% درون ±2σ.</p>
+</details>
+<p>در <code>ml/work/lesson-06.md</code> نمره‌های درس 5 خودتان را بردارید، z هر نمره را حساب کنید، و بگویید کدام درس «نسبت به خودتان» غیرعادی است. بعد توضیح دهید چرا با هشت داده نمی‌شود دربارهٔ نرمال بودن مطمئن بود.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://online.stat.psu.edu/stat500/book/export/html/507">Penn State STAT 500 — The Empirical Rule</a>، و برای عمق بیشتر بخش 4.1 کتاب <a href="https://openintro.org/book/os/">OpenIntro Statistics</a> (Normal distribution و Z-score).
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> مثلاً اینکه چطور بفهمیم داده‌ها «تقریباً نرمال»اند، یا استانداردسازی دقیقاً در پیش‌پردازش چه می‌کند، در چت بپرسید.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Fundamental Statistical Concepts (فقط در اختیار دانشجویان درس)، ص 5 تا 8</li>
+  <li id="s2"><a href="https://online.stat.psu.edu/stat500/book/export/html/507">Penn State STAT 500 — 3.3.4 The Empirical Rule</a></li>
+  <li id="s3">اسلایدهای درس: Introduction (فقط در اختیار دانشجویان درس)، ص 71 (مثال بانکی)</li>
+  <li id="s4"><a href="https://openintro.org/book/os/">OpenIntro Statistics, 4th ed., بخش 4.1</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span><a href="0005-center-and-spread.html">→ درس قبل</a> · مرجع: <a href="../reference/statistics.html">برگهٔ فرمول‌های آمار</a></span>
+  <span><a href="0007-quartiles-and-boxplots.html">درس بعد ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/stats.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

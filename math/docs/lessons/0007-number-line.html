@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محور اعداد، قدر مطلق و درون‌یابی</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .nl { direction: ltr; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin: 1.2rem 0 .4rem; border-top: 2px solid var(--ink); }
+  .nl span { text-align: center; font-size: .88rem; padding: .2rem 0; position: relative; font-variant-numeric: tabular-nums; }
+  .nl span::before { content: ""; position: absolute; top: -8px; left: 50%; height: 12px; border-left: 2px solid var(--ink); }
+  .nl .out { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+  .nl .in { background: var(--good-soft); }
+  .walk { direction: ltr; position: relative; height: 3.6rem; margin: 1.2rem .5rem .4rem; }
+  .walk .line { position: absolute; top: 1.2rem; left: 0; right: 0; border-top: 2px solid var(--ink); }
+  .walk .seg { position: absolute; top: calc(1.2rem - 3px); left: 0; width: 25%; border-top: 6px solid var(--accent); border-radius: 3px; }
+  .walk b { position: absolute; top: 1.6rem; transform: translateX(-50%); font-size: .85rem; font-weight: 500; white-space: nowrap; }
+  .walk b.e { color: var(--accent); font-weight: 800; top: -.3rem; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 7 از 11 · حدود 30 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>محور اعداد:<br>قدر مطلق، نامساوی و درون‌یابی</h1>
+<p class="lede">در پایان این درس باید بتوانید <span class="l">|−6|</span> و <span class="l">|z| &gt; 3</span> را بخوانید و حساب کنید، بگویید یک عدد «بیرون از مرزها» هست یا نه، و عددی را که «یک‌چهارم راه بین 30 و 45» است پیدا کنید.</p>
+
+<p class="used">درس 6 دورهٔ ml (<span class="l">|z| &gt; 3</span> یعنی پرت؛ «درون ±2σ») و درس 7 (داده‌های بیرون از <span class="l">Q1 − 1.5·IQR</span> و <span class="l">Q3 + 1.5·IQR</span>؛ چارک با روش درون‌یابی).</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ.</p>
+  <div class="num-row" data-answer="9"><span>میانهٔ <span class="l">11, 2, 9, 6, 14</span></span><p class="why">مرتب: <span class="l">2, 6, 9, 11, 14</span>؛ عدد سوم.</p></div>
+  <div class="num-row" data-answer="-0.5"><span><span class="l">(x − μ)/σ</span> با <span class="l">x=78, μ=80, σ=4</span></span><p class="why"><span class="l">−2/4 = −0.5</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>قدر مطلق: فاصله تا صفر</h2>
+<p><span class="l">|a|</span> (بخوانید «قدر مطلق a») یعنی فاصلهٔ a تا صفر روی محور. فاصله هیچ‌وقت منفی نیست، پس فقط علامت را برمی‌داریم: <span class="l">|−6| = 6</span> و <span class="l">|6| = 6</span>.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p><span class="l">|a − b|</span> یعنی <strong>فاصلهٔ a تا b</strong>. مثلاً <span class="l">|70 − 80| = |−10| = 10</span>: نمرهٔ 70، ده واحد با میانگین فاصله دارد. «میانگین قدر مطلق فاصله» در درس 5 دورهٔ ml (که برای نمره‌ها 6 شد) همین است.</p>
+
+<h2><span class="qn">2</span>نامساوی‌ها</h2>
+<div class="table-wrap"><table>
+  <tr><th class="num">نماد</th><th>بخوانید</th><th>مثال درست</th></tr>
+  <tr><td class="num">a &lt; b</td><td>a کوچک‌تر از b</td><td class="num">−5 &lt; 2</td></tr>
+  <tr><td class="num">a &gt; b</td><td>a بزرگ‌تر از b</td><td class="num">3.4 &gt; 3</td></tr>
+  <tr><td class="num">a ≤ b</td><td>a کوچک‌تر یا مساوی b</td><td class="num">3 ≤ 3</td></tr>
+  <tr><td class="num">a ≥ b</td><td>a بزرگ‌تر یا مساوی b</td><td class="num">0 ≥ −1</td></tr>
+</table></div>
+<p class="cap">یادآور: دهانهٔ باز علامت به سمت عدد بزرگ‌تر است. روی محور، عدد کوچک‌تر سمت چپ است، حتی وقتی هر دو منفی‌اند: <span class="l">−5 &lt; −2</span>.</p>
+
+<h3><span class="l">|z| &gt; 3</span> یعنی «خیلی دور از وسط، از هر طرف»</h3>
+<p>اگر فاصلهٔ z تا صفر بیشتر از 3 باشد، z یا بیشتر از 3 است <strong>یا</strong> کمتر از <span class="l">−3</span>:</p>
+<div class="nl" aria-label="محور از منفی 4 تا 4؛ بیرون از منفی 3 تا 3 قرمز است">
+  <span class="out">−4</span><span class="in">−3</span><span class="in">−2</span><span class="in">−1</span><span class="in">0</span><span class="in">1</span><span class="in">2</span><span class="in">3</span><span class="out">4</span>
+</div>
+<p class="cap">سبز: <span class="l">−3 ≤ z ≤ 3</span> (عادی). قرمز: <span class="l">|z| &gt; 3</span> (پرت طبق قاعدهٔ 3σ).</p>
+<p>به همین شکل، در نمودار جعبه‌ای «بیرون از مرزها» یعنی <span class="l">x &lt; مرز پایین</span> <strong>یا</strong> <span class="l">x &gt; مرز بالا</span>. خود عددی که درست روی مرز است بیرون حساب نمی‌شود.</p>
+
+<h2><span class="qn">3</span>درون‌یابی: «چند راه بین دو عدد»</h2>
+<p>فرض کنید از 30 به 45 پیاده می‌روید. <strong>یک‌چهارم راه</strong> کجاست؟</p>
+<div class="walk" aria-label="از 30 تا 45، یک‌چهارم راه در 33.75">
+  <div class="line"></div><div class="seg"></div>
+  <b style="left:0">30</b><b style="left:100%">45</b><b class="e" style="left:25%">33.75</b>
+</div>
+<ol class="trace">
+  <li>طول کل راه: <span class="l">45 − 30 = 15</span></li>
+  <li>یک‌چهارمش: <span class="l">0.25 × 15 = 3.75</span></li>
+  <li>به نقطهٔ شروع اضافه کن: <span class="l">30 + 3.75 = 33.75</span></li>
+</ol>
+<div class="f">a + f × (b − a)<small>f کسری از راه است: 0 یعنی خود a، 0.5 یعنی وسط، 1 یعنی خود b</small></div>
+
+<h3>چارک با روش درون‌یابی (روش ب درس 7 دورهٔ ml)</h3>
+<p>داده‌های مرتب اسلاید 20: <span class="l">5, 20, 30, 45, 60, 80, 100, 140, 150, 200, 240</span> با <span class="l">n = 11</span>.</p>
+<ol class="trace">
+  <li>مکان (شمارش از صفر، درس 6): <span class="l">h = (n − 1) × 0.25 = 10 × 0.25 = 2.5</span></li>
+  <li>قسمت صحیح 2 است، پس بین <span class="l">x[2] = 30</span> و <span class="l">x[3] = 45</span> هستیم. قسمت اعشاری 0.5 است، یعنی نصف راه.</li>
+  <li><span class="l">30 + 0.5 × (45 − 30) = 37.5</span>. این همان <span class="l">Q1</span> روش ب است.</li>
+</ol>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">کدام مقدار z طبق قاعدهٔ <span class="l">|z| &gt; 3</span> پرت است؟</p>
+  <div class="options">
+    <button data-correct data-why="|−3.4| = 3.4 و 3.4 > 3.">منفی سه و چهار دهم (−3.4)</button>
+    <button data-why="|2.9| = 2.9 کمتر از 3 است.">دو و نه دهم (2.9)</button>
+    <button data-why="|−3| = 3 و 3 بزرگ‌تر از 3 نیست.">منفی سه دقیق (−3.0)</button>
+    <button data-why="|−1.5| = 1.5.">منفی یک و نیم (−1.5)</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">مرزهای پرت 12 و 88 هستند. کدام داده پرت است؟</p>
+  <div class="options">
+    <button data-correct data-why="90 > 88، پس بیرون از مرز بالاست.">نود، چون از مرز بالا بیشتر است</button>
+    <button data-why="عددی که روی مرز است بیرون نیست.">دوازده، چون روی مرز پایین است</button>
+    <button data-why="50 بین 12 و 88 است.">پنجاه، چون از میانگین دور است</button>
+    <button data-why="13 > 12، پس درون مرزهاست.">سیزده، چون نزدیک مرز پایین است</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="abs,interp" data-goal="8"></div>
+
+<h2>معیار پایان درس 7</h2>
+<details class="recall">
+  <summary>از حفظ: معنای <span class="l">|a − b|</span>، معنای <span class="l">|z| &gt; 3</span>، فرمول درون‌یابی و مکان h. بعد باز کنید</summary>
+  <p><span class="l">|a − b|</span> = فاصلهٔ a و b. <span class="l">|z| &gt; 3</span> یعنی <span class="l">z &gt; 3</span> یا <span class="l">z &lt; −3</span>. درون‌یابی: <span class="l">a + f(b − a)</span>. مکان چارک روش ب: <span class="l">h = (n − 1)p</span> از صفر؛ قسمت صحیح می‌گوید بین کدام دو داده، قسمت اعشاری می‌گوید چه کسری از راه.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-07.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>، فصل 3، بخش «Introduction to Integers» (محور اعداد، قدر مطلق، مقایسه). برای فرمول درون‌یابی صدک: <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm">NIST Percentiles</a>.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر قسمت صحیح و اعشاری h گیجتان کرد، یک فهرست بفرستید تا با هم قدم‌به‌قدم حساب کنیم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e، فصل 3</a></li>
+  <li id="s2"><a href="https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm">NIST/SEMATECH e-Handbook — Percentiles</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0006-mean-and-median.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0008-whole-formulas.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

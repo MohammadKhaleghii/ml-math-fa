@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ درخت تصمیم</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · درس‌های 9 تا 14 · جلسهٔ «Decision Tree»</p>
+<h1>برگهٔ درخت تصمیم</h1>
+
+<h2>ارزیابی طبقه‌بندی (درس 9)</h2>
+<div class="grid-2">
+  <div class="f">Accuracy = <span class="fr"><i>TP + TN</i><i>TP + TN + FP + FN</i></span><small>Error rate = 1 − Accuracy</small></div>
+  <div class="f">Precision = <span class="fr"><i>TP</i><i>TP + FP</i></span> · Recall = <span class="fr"><i>TP</i><i>TP + FN</i></span></div>
+  <div class="f">F1 = <span class="fr"><i>2 · Precision · Recall</i><i>Precision + Recall</i></span><small>تکمیل؛ در اسلاید نیست</small></div>
+  <div class="card"><h3>ماتریس درهم‌ریختگی</h3><p>سطر = کلاس واقعی، ستون = پیش‌بینی. TP و TN درست‌ها، FP «هشدار اشتباه»، FN «جا افتاده». مثال اسپم با <span class="l">TP = 8, FN = 2, FP = 4, TN = 86</span>: Accuracy برابر 0.94، Precision برابر 0.67 و Recall برابر 0.8.</p></div>
+</div>
+
+<h2>ناخالصی یک گره (درس 11)</h2>
+<div class="grid-2">
+  <div class="f">Entropy = −Σ p<sub>i</sub> log<sub>2</sub> p<sub>i</sub><small>قرارداد <span class="l">0 · log<sub>2</sub> 0 = 0</span> · بیشینه <span class="l">log<sub>2</sub> c</span></small></div>
+  <div class="f">Gini = 1 − Σ p<sub>i</sub>²<small>بیشینه <span class="l">1 − 1/c</span> · دو کلاس: <span class="l">2p(1 − p)</span></small></div>
+  <div class="f">Error = 1 − max p<sub>i</sub><small>بیشینه <span class="l">1 − 1/c</span></small></div>
+  <div class="card"><h3>همیشه</h3><p>گرهٔ خالص: هر سه 0. با 2 کلاس، بیشینه در گرهٔ نصف‌نصف است: Entropy برابر 1، و Gini و Error برابر 0.5. هیچ‌کدام منفی نمی‌شوند. c یعنی تعداد کلاس‌ها.</p></div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>گره (کلاس 0، کلاس 1)</th><th class="num">Gini</th><th class="num">Entropy</th><th class="num">Error</th></tr>
+  <tr><td class="num">(0, 6)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">(1, 5)</td><td class="num">0.278</td><td class="num">0.650</td><td class="num">0.167</td></tr>
+  <tr><td class="num">(2, 4)</td><td class="num">0.444</td><td class="num">0.918</td><td class="num">0.333</td></tr>
+  <tr><td class="num">(3, 3)</td><td class="num">0.5</td><td class="num">1</td><td class="num">0.5</td></tr>
+</table></div>
+<div class="widget" data-widget="impurity" data-counts="1, 5"></div>
+
+<h2>ارزیابی یک شکاف (درس 12)</h2>
+<div class="grid-2">
+  <div class="f">I<sub>children</sub> = Σ<sub>j</sub> <span class="fr"><i>N<sub>j</sub></i><i>N</i></span> I(j)<small>میانگین وزنی ناخالصی فرزندها</small></div>
+  <div class="f">Gain = I(parent) − I<sub>children</sub><small>با Entropy: Information gain · هرگز منفی نیست</small></div>
+  <div class="f">Split info = −Σ<sub>j</sub> <span class="fr"><i>N<sub>j</sub></i><i>N</i></span> log<sub>2</sub> <span class="fr"><i>N<sub>j</sub></i><i>N</i></span><small>Entropy خودِ اندازهٔ شاخه‌ها</small></div>
+  <div class="f">Gain ratio = <span class="fr"><i>Gain</i><i>Split info</i></span><small>C4.5 · جریمهٔ شکاف‌های پرشاخه (مثل شمارهٔ مشتری)</small></div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>دادهٔ وام (3 Yes، 7 No): شکاف</th><th class="num">Entropy وزنی</th><th class="num">Gain</th><th class="num">Gini وزنی</th></tr>
+  <tr><td>مالک خانه (Yes: 0/3 · No: 3/4)</td><td class="num">0.690</td><td class="num">0.191</td><td class="num">0.343</td></tr>
+  <tr><td>تأهل سه‌شاخه</td><td class="num">0.686</td><td class="num">0.195</td><td class="num">0.340</td></tr>
+  <tr><td><span class="l">{Single, Divorced} | {Married}</span></td><td class="num">—</td><td class="num">—</td><td class="num">0.343</td></tr>
+  <tr><td>درآمد ≤ 97.5</td><td class="num">—</td><td class="num">—</td><td class="num">0.300 ✓ بهترین</td></tr>
+</table></div>
+<p class="cap">Entropy والد 0.881، Gini والد 0.42. ریشهٔ درخت درس 14: «درآمد ≤ 97.5».</p>
+<div class="widget" data-widget="split" data-children="HomeOwner=Yes: 0 3
+HomeOwner=No: 3 4"></div>
+<div class="widget" data-widget="threshold" data-values="125,100,70,120,95,60,220,85,75,90" data-labels="No,No,No,No,Yes,No,No,Yes,No,Yes"></div>
+
+<h2>شکاف مجاز برای هر نوع ویژگی (درس 10)</h2>
+<div class="table-wrap"><table>
+  <tr><th>نوع</th><th>دوشاخه</th><th>چندشاخه</th></tr>
+  <tr><td>دودویی</td><td>همان دو مقدار</td><td>—</td></tr>
+  <tr><td>اسمی (k مقدار)</td><td>هر گروه‌بندی؛ <span class="l">2<sup>k−1</sup> − 1</span> حالت</td><td>یک شاخه برای هر مقدار</td></tr>
+  <tr><td>ترتیبی</td><td>فقط گروه‌بندی‌هایی که ترتیب را حفظ کنند: <span class="l">{S, M} | {L, XL}</span> مجاز، <span class="l">{S, L} | {M, XL}</span> <strong>غیرمجاز</strong></td><td>یک شاخه برای هر مقدار</td></tr>
+  <tr><td>پیوسته</td><td><span class="l">A ≤ t</span>؛ t وسط دو مقدار متوالی مرتب‌شده</td><td>بازه‌ها (گسسته‌سازی)</td></tr>
+</table></div>
+
+<h2>الگوریتم هانت (درس 10)</h2>
+<ol class="trace">
+  <li>اگر همهٔ رکوردهای گره یک کلاس دارند: برگ با همان کلاس.</li>
+  <li>وگرنه: بهترین شکاف را انتخاب کن (کمترین ناخالصی وزنی)، رکوردها را بین فرزندها پخش کن.</li>
+  <li>برای هر فرزند از قدم 1 تکرار کن. فرزند خالی: برگ با کلاس اکثریت والد. رکوردهای یکسان با کلاس‌های متفاوت: برگ با کلاس اکثریت.</li>
+</ol>
+
+<h2>بیش‌برازش و هرس (درس 13)</h2>
+<div class="grid-2">
+  <div class="f">err<sub>gen</sub> = <span class="fr"><i>e + Ω · k</i><i>N</i></span><small>e خطاهای آموزش، k تعداد برگ، Ω جریمهٔ هر برگ</small></div>
+  <div class="card"><h3>نشانهٔ بیش‌برازش</h3><p>خطای آموزش پایین می‌رود ولی خطای آزمون/اعتبارسنجی بالا می‌رود. علت‌ها: مدل پیچیده، دادهٔ کم، مقایسه‌های چندگانه.</p></div>
+  <div class="card"><h3>پیش‌هرس</h3><p>زودتر بایست: عمق بیشینه، کمینهٔ رکورد در گره، کمینهٔ Gain. در scikit-learn: <code dir="ltr">max_depth</code>، <code dir="ltr">min_samples_leaf</code>، <code dir="ltr">min_impurity_decrease</code>.</p></div>
+  <div class="card"><h3>پس‌هرس</h3><p>کامل بساز، بعد از پایین زیردرخت‌ها را با برگ عوض کن (subtree replacement) یا شاخهٔ پرتکرار را بالا بیاور (subtree raising) اگر خطای تعمیم کم شود. در scikit-learn: <code dir="ltr">ccp_alpha</code>.</p></div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>اسلاید 72 و 73</th><th class="num">k</th><th class="num">خطای آموزش</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th></tr>
+  <tr><td>TL</td><td class="num">7</td><td class="num">4/24</td><td class="num">0.3125 ✓</td><td class="num">0.458</td></tr>
+  <tr><td>TR</td><td class="num">4</td><td class="num">6/24</td><td class="num">0.333</td><td class="num">0.417 ✓</td></tr>
+</table></div>
+
+<h2>الگوریتم‌ها</h2>
+<div class="table-wrap"><table>
+  <tr><th>الگوریتم</th><th>معیار</th><th>شکاف</th></tr>
+  <tr><td>ID3</td><td>Information gain</td><td>چندشاخه</td></tr>
+  <tr><td>C4.5</td><td>Gain ratio</td><td>چندشاخه، با ویژگی پیوسته و پس‌هرس</td></tr>
+  <tr><td>CART</td><td>Gini</td><td>فقط دوشاخه؛ پایهٔ scikit-learn</td></tr>
+  <tr><td>CHAID</td><td>آزمون کای‌دو</td><td>چندشاخه</td></tr>
+</table></div>
+<p class="cap">اصلاحات اسلایدها: <a href="errata.html">فهرست اصلاحات</a>. درس‌ها: <a href="../lessons/0009-classification-and-evaluation.html">0009</a> · <a href="../lessons/0010-decision-tree-structure.html">0010</a> · <a href="../lessons/0011-impurity-measures.html">0011</a> · <a href="../lessons/0012-choosing-the-best-split.html">0012</a> · <a href="../lessons/0013-overfitting-and-pruning.html">0013</a> · <a href="../lessons/0014-build-a-tree-by-hand.html">0014</a>. ریاضی: <a href="../../../math/docs/lessons/0011-impurity-by-hand.html">درس 11 دورهٔ ریاضی</a></p>
+</main>
+<script src="../assets/tree.js"></script>
+</body>
+</html>

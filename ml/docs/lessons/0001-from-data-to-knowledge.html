@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>از داده تا دانش</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: 1.2rem 0; }
+  .pipe div { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .8rem; font-size: .9rem; line-height: 1.8; }
+  .pipe div b { display: block; color: var(--accent); font-size: 1rem; }
+  .pyr { display: grid; gap: .35rem; justify-items: center; margin: 1.2rem 0; }
+  .pyr div { background: var(--accent-soft); border-radius: 8px; padding: .5rem 1rem; text-align: center; font-size: .92rem; }
+  .pyr div:nth-child(1) { width: 40%; background: var(--accent); color: var(--bg); }
+  .pyr div:nth-child(2) { width: 70%; }
+  .pyr div:nth-child(3) { width: 100%; background: var(--code-bg); }
+  @media (max-width: 520px) { .pyr div:nth-child(1) { width: 70%; } .pyr div:nth-child(2) { width: 85%; } }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 1 از 14 · حدود 25 دقیقه · اسلایدهای Introduction، ص 10 تا 22 و 68</p>
+<h1>از داده تا دانش:<br>چه چیزی داده‌کاوی است؟</h1>
+<p class="lede">در پایان این درس باید بتوانید هر فعالیتی را ببینید و بگویید <strong>داده‌کاوی هست یا نه</strong>، و هر چیزی را در یکی از سه سطح «داده، اطلاعات، دانش» بگذارید. این معیار پایان درس 1 است.</p>
+
+<div class="callout">
+  <span class="label">این درس در کلاس یادگیری ماشین چه می‌کند؟</span>
+  اسلایدهای جلسهٔ اول عنوان «Data Mining» دارند. دلیلش این است که یادگیری ماشین یکی از سه پایهٔ داده‌کاوی است (بخش 3 همین درس) و بیشتر کارهایی که در ادامهٔ ترم می‌کنید، مثل طبقه‌بندی، رگرسیون و خوشه‌بندی، همان وظایف داده‌کاوی‌اند (درس 3). همهٔ درس‌های این دوره ابزارهایی برای یک کارند: بالا بردن داده از «عدد خام» به «دانشی که با آن تصمیم می‌گیریم».
+</div>
+
+<h2><span class="qn">1</span>مشکلی که داده‌کاوی حلش می‌کند</h2>
+<p>در اواخر قرن بیستم حجم داده‌ها نمایی زیاد شد. ذخیره، پردازش و تحلیل همهٔ آن‌ها برای شرکت‌ها و پژوهشگرها سخت شد.<sup class="cite"><a href="#s1">1</a></sup> نمودار اسلاید 13 نشان می‌دهد که مجموع دیسک‌های جدید از 1995 تا 1999 از حدود 100 هزار ترابایت به حدود 3.4 میلیون ترابایت رسید، ولی تعداد تحلیلگرها تقریباً ثابت ماند. به فاصلهٔ این دو <strong>شکاف داده</strong> (<span class="en">data gap</span>) می‌گویند.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>برای پر کردن این شکاف دو راه هست: ابزارهای خودکارتر (یادگیری ماشین و هوش مصنوعی) و تربیت تحلیلگر بیشتر.<sup class="cite"><a href="#s1">1</a></sup> جان نِیسبیت همین وضعیت را در یک جمله گفته است: «در اطلاعات غرق شده‌ایم ولی تشنهٔ دانشیم.»</p>
+<div class="callout warn">
+  <span class="label"><span class="tag fix">اصلاح</span> سال انتشار</span>
+  اسلاید 15 کتاب <em>Megatrends</em> را مال 1984 می‌داند، ولی کتاب در <strong>1982</strong> منتشر شده است.<sup class="cite"><a href="#s5">5</a></sup>
+</div>
+
+<h2><span class="qn">2</span>داده، اطلاعات، دانش</h2>
+<div class="pyr" aria-label="هرم داده، اطلاعات، دانش">
+  <div><strong>دانش</strong> · ارزش بیشتر، حجم کمتر</div>
+  <div><strong>اطلاعات</strong> · داده + زمینه</div>
+  <div><strong>داده</strong> · حجم زیاد، ارزش کم</div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>سطح</th><th>تعریف (اسلاید 17)<sup class="cite"><a href="#s1">1</a></sup></th><th>مثال</th></tr>
+  <tr><td><strong>داده</strong> <span class="en">data</span></td><td>واقعیت، عدد، نماد یا سیگنال خام که به‌تنهایی معنایی ندارد.</td><td><span class="l">38.9</span></td></tr>
+  <tr><td><strong>اطلاعات</strong> <span class="en">information</span></td><td>داده‌ای که پردازش و مرتب شده و <em>زمینه</em> گرفته است. به «چه کسی، چه چیزی، کجا، کی» پاسخ می‌دهد.</td><td>دمای بیمار شمارهٔ 12 در ساعت 8 صبح 38.9 درجه بوده است.</td></tr>
+  <tr><td><strong>دانش</strong> <span class="en">knowledge</span></td><td>اطلاعاتی که تحلیل و تفسیر شده و به <em>تصمیم یا پیش‌بینی</em> کمک می‌کند.</td><td>بیمارانی که چنین الگوی تبی دارند معمولاً عفونت دارند، پس باید آزمایش داده شود.</td></tr>
+</table></div>
+<p><strong>آزمون ساده:</strong> آیا با آن می‌شود تصمیم گرفت؟ اگر بله، دانش است. آیا فقط یک واقعیت با زمینه است؟ اطلاعات است. آیا بدون زمینه نمی‌دانید یعنی چه؟ داده است.</p>
+
+<h2><span class="qn">3</span>داده‌کاوی دقیقاً چیست؟</h2>
+<p>دو تعریف معتبر وجود دارد:</p>
+<ul>
+  <li><strong>Berry و Linoff</strong> (اسلاید 35): کاوش و تحلیل حجم زیادی از داده با روش‌های <strong>خودکار یا نیمه‌خودکار</strong> برای کشف الگوها و قواعد معنادار.<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s4">4</a></sup></li>
+  <li><strong>Han و همکاران</strong> (کتاب اصلی درس): فرایند کشف الگوها و دانشِ <em>جالب</em> از حجم زیادی از داده.<sup class="cite"><a href="#s2">2</a></sup></li>
+</ul>
+<p>هدف‌های اسلاید 19: <strong>کشف دانش</strong> تازه و قابل استفاده، <strong>استفادهٔ بهتر از داده‌های موجود</strong>، و <strong>پشتیبانی تصمیم</strong>.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h3>فرایند KDD: کشف دانش از پایگاه داده</h3>
+<p>اسلاید 20 (شکل کتاب Tan) این فرایند را سه مرحله نشان می‌دهد:<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s3">3</a></sup></p>
+<div class="pipe">
+  <div><b>دادهٔ ورودی</b>دادهٔ خام از منابع مختلف</div>
+  <div><b>پیش‌پردازش</b>انتخاب ویژگی، کاهش ابعاد، نرمال‌سازی، انتخاب زیرمجموعه</div>
+  <div><b>کاوش</b>اجرای الگوریتم برای یافتن الگو</div>
+  <div><b>پس‌پردازش</b>فیلتر الگوها، مصورسازی، تفسیر</div>
+  <div><b>اطلاعات</b>نتیجهٔ قابل استفاده</div>
+</div>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> دو معنای «داده‌کاوی»</span>
+  کتاب Han همین فرایند را هفت مرحله می‌شمارد: پاک‌سازی، یکپارچه‌سازی، انتخاب، تبدیل داده، <strong>داده‌کاوی</strong>، ارزیابی الگو، و ارائهٔ دانش.<sup class="cite"><a href="#s2">2</a></sup> چهار مرحلهٔ اول همان «پیش‌پردازش» Tan است و دو مرحلهٔ آخر همان «پس‌پردازش». پس واژهٔ «داده‌کاوی» گاهی فقط <em>مرحلهٔ وسط</em> را می‌گوید و گاهی <em>کل فرایند</em> را. اسلایدها هر دو معنا را به کار برده‌اند.
+</div>
+
+<h3>سه پایه</h3>
+<p>اسلاید 21 و 22: داده‌کاوی در محل تلاقی <strong>آمار</strong> (پایهٔ ریاضی، خلاصه‌سازی، آزمون فرض)، <strong>یادگیری ماشین</strong> (الگوریتم‌هایی که از داده یاد می‌گیرند) و <strong>هوش مصنوعی</strong> (کشف خودکار الگو و تصمیم‌گیری) است.<sup class="cite"><a href="#s1">1</a></sup> <span class="tag add">تکمیل</span> کتاب Han یک پایهٔ چهارم هم می‌آورد: <strong>پایگاه داده</strong>، یعنی ذخیره و پرس‌وجوی کارآمد داده‌های حجیم.<sup class="cite"><a href="#s2">2</a></sup></p>
+<div class="callout good">
+  <span class="label">برای یادگیری ماشین</span>
+  در فرایند KDD، یادگیری ماشین بیشتر در مرحلهٔ <strong>کاوش</strong> کار می‌کند: الگوریتمی که از داده الگو <em>یاد می‌گیرد</em>. ولی کیفیت مدل به همان اندازه به پیش‌پردازش (درس 2) و فهم آماری داده (درس‌های 5 تا 7) بستگی دارد. برای همین این دو جلسه پیش از الگوریتم‌ها آمده‌اند.
+</div>
+
+<h2><span class="qn">4</span>داده‌کاوی هست یا نیست؟</h2>
+<div class="grid-2">
+  <div class="card"><h3>نیست (اسلاید 68)</h3><ul><li>پیدا کردن یک شماره در دفتر تلفن</li><li>جست‌وجوی «Amazon» در موتور جست‌وجو</li></ul></div>
+  <div class="card"><h3>هست (اسلاید 68)</h3><ul><li>کشف اینکه برخی نام‌خانوادگی‌ها در منطقه‌ای خاص بیشترند (مثلاً O’Brien در اطراف بوستون)</li><li>گروه‌بندی صفحه‌های مشابه وب</li></ul></div>
+</div>
+<div class="callout">
+  <span class="label">قاعدهٔ سرانگشتی</span>
+  اگر جواب از قبل در داده <strong>ثبت شده</strong> و فقط <em>بازیابی</em> می‌شود، داده‌کاوی نیست؛ این پرس‌وجو (<span class="en">query</span>) است. اگر الگویی <strong>کشف</strong> می‌شود که هیچ‌جا صریحاً نوشته نشده، داده‌کاوی است.
+</div>
+
+<h2>تمرین 1: کدام سطح؟</h2>
+<div class="exercise" data-kind="match" data-choices="d:داده|i:اطلاعات|k:دانش">
+  <p class="q">هر مورد را در سطح درست بگذارید.</p>
+  <div class="match-row" data-answer="d"><span><span class="l">17, 14, 19, 12</span></span><p class="why">چهار عدد بدون زمینه. نمی‌دانیم نمره‌اند، دما یا سن.</p></div>
+  <div class="match-row" data-answer="i"><span>نمرهٔ میان‌ترم دانشجوی شمارهٔ 4021 در درس داده‌کاوی 17 است.</span><p class="why">همان عدد، با زمینه: چه کسی، چه چیزی، کجا.</p></div>
+  <div class="match-row" data-answer="k"><span>دانشجوهایی که دو جلسهٔ اول را غایب بوده‌اند معمولاً در میان‌ترم زیر 10 می‌گیرند، پس باید زودتر به آن‌ها هشدار داد.</span><p class="why">الگویی که از تحلیل به دست آمده و به یک تصمیم منجر می‌شود.</p></div>
+  <div class="match-row" data-answer="i"><span>در فروشگاه شعبهٔ 3، دیروز 240 نان فروخته شد.</span><p class="why">یک واقعیت با زمینه (کجا، کی، چه چیزی)، ولی هنوز الگو یا تصمیمی در آن نیست.</p></div>
+  <div class="match-row" data-answer="k"><span>فروش نان در روزهای بارانی 30% کمتر است، پس روزهای بارانی کمتر سفارش بده.</span><p class="why">الگوی کشف‌شده از داده‌های چند ماه، به‌اضافهٔ یک تصمیم.</p></div>
+  <div class="match-row" data-answer="d"><span><span class="l">0x4F 0x2A 0x11</span></span><p class="why">سیگنال یا نماد خام.</p></div>
+</div>
+
+<h2>تمرین 2: داده‌کاوی هست یا نه؟</h2>
+<div class="exercise" data-kind="match" data-choices="yes:داده‌کاوی است|no:داده‌کاوی نیست">
+  <p class="q">قاعدهٔ «بازیابی یا کشف؟» را به کار ببرید.</p>
+  <div class="match-row" data-answer="no"><span>پیدا کردن معدل یک دانشجو در سامانهٔ آموزش</span><p class="why">معدل از قبل ثبت شده؛ فقط بازیابی می‌شود.</p></div>
+  <div class="match-row" data-answer="yes"><span>پیدا کردن گروه‌هایی از دانشجوها که الگوی غیبت مشابهی دارند</span><p class="why">این گروه‌ها جایی ثبت نشده‌اند و کشف می‌شوند (خوشه‌بندی، درس 3).</p></div>
+  <div class="match-row" data-answer="no"><span>فهرست همهٔ تراکنش‌های بالای 10 میلیون تومان در ماه گذشته</span><p class="why">یک پرس‌وجو با شرط مشخص؛ جوابش مستقیم در داده است.</p></div>
+  <div class="match-row" data-answer="yes"><span>کشف اینکه چه کالاهایی معمولاً با هم خریده می‌شوند</span><p class="why">این الگو هیچ‌جا نوشته نشده (قواعد انجمنی، درس 4).</p></div>
+  <div class="match-row" data-answer="yes"><span>ساختن مدلی که از روی سابقهٔ مشتری حدس بزند وام را پس می‌دهد یا نه</span><p class="why">مدل از داده‌های گذشته الگو یاد می‌گیرد (طبقه‌بندی، درس 3).</p></div>
+  <div class="match-row" data-answer="no"><span>مرتب کردن دانشجوها بر اساس نام‌خانوادگی</span><p class="why">فقط ترتیب عوض می‌شود؛ چیزی کشف نمی‌شود.</p></div>
+</div>
+
+<h2>تمرین 3: کدام مرحلهٔ KDD؟</h2>
+<div class="exercise" data-kind="match" data-choices="pre:پیش‌پردازش|mine:کاوش|post:پس‌پردازش">
+  <p class="q">هر کار را در مرحلهٔ درست فرایند KDD (اسلاید 20) بگذارید.</p>
+  <div class="match-row" data-answer="pre"><span>هم‌مقیاس کردن ستون‌های سن و درآمد (نرمال‌سازی)</span><p class="why">نرمال‌سازی صریحاً جزو پیش‌پردازش آمده است.</p></div>
+  <div class="match-row" data-answer="mine"><span>اجرای الگوریتم خوشه‌بندی روی دادهٔ آماده</span><p class="why">خود جست‌وجوی الگو همان مرحلهٔ کاوش است.</p></div>
+  <div class="match-row" data-answer="post"><span>کشیدن نمودار از خوشه‌ها برای مدیر</span><p class="why">مصورسازی جزو پس‌پردازش است.</p></div>
+  <div class="match-row" data-answer="pre"><span>کنار گذاشتن ستون‌هایی که به مسئله ربطی ندارند</span><p class="why">انتخاب ویژگی (<span class="en">feature selection</span>) پیش‌پردازش است.</p></div>
+  <div class="match-row" data-answer="post"><span>دور ریختن الگوهای بدیهی مثل «هر کس بلیت خریده مسافر است»</span><p class="why">فیلتر کردن الگوهای بی‌ارزش جزو پس‌پردازش است.</p></div>
+</div>
+
+<h2>تمرین 4: یادآوری</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">«شکاف داده» دقیقاً فاصلهٔ بین کدام دو چیز است؟</p>
+  <div class="options">
+    <button data-correct data-why="اسلاید 13 و 14: داده خیلی سریع‌تر از تعداد تحلیلگرها زیاد شد.">رشد داده و رشد تعداد تحلیلگرها</button>
+    <button data-why="شکاف داده دربارهٔ توان تحلیل است، نه کیفیت.">دادهٔ تمیز و دادهٔ کثیف موجود</button>
+    <button data-why="این فاصله را «پیش‌پردازش» پر می‌کند، نه اسمش شکاف داده است.">دادهٔ خام و دادهٔ آماده برای مدل</button>
+    <button data-why="هزینه در چالش‌ها مطرح است (درس 3)، نه در تعریف شکاف.">هزینهٔ ذخیره و هزینهٔ پردازش داده</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">در تعریف Berry و Linoff، داده‌کاوی با چه روش‌هایی انجام می‌شود؟</p>
+  <div class="options">
+    <button data-correct data-why="«automatic or semi-automatic»؛ انسان هنوز در حلقه است (درس 2).">روش‌های خودکار یا نیمه‌خودکار</button>
+    <button data-why="اگر فقط دستی بود، شکاف داده پر نمی‌شد.">روش‌های کاملاً دستی و انسانی</button>
+    <button data-why="تعریف «نیمه‌خودکار» را هم می‌آورد؛ و درس 2 نشان می‌دهد خودکار کامل یک باور غلط است.">فقط روش‌های کاملاً خودکار</button>
+    <button data-why="پرس‌وجو بازیابی است، نه کشف.">فقط پرس‌وجو از پایگاه داده</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 1</h2>
+<details class="recall">
+  <summary>بدون نگاه به بالا، قاعدهٔ «هست یا نیست» و سه سطح را بنویسید؛ بعد این را باز کنید</summary>
+  <p>داده = خام و بی‌زمینه؛ اطلاعات = داده + زمینه (چه کسی، چه، کجا، کی)؛ دانش = الگوی تحلیل‌شده که به تصمیم یا پیش‌بینی کمک می‌کند. داده‌کاوی = <em>کشف</em> الگویی که صریحاً ثبت نشده؛ بازیابی چیزی که ثبت شده داده‌کاوی نیست.</p>
+</details>
+<p>در فایل <code>ml/work/lesson-01.md</code> سه مثال از زندگی یا رشتهٔ خودتان برای هر سطح بنویسید و چهار فعالیت را «هست/نیست» کنید، با دلیل. بعد برای من در چت بفرستید تا بازخورد بدهم. تا این برگه کامل و درست نشده، سراغ درس 2 نرویم.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://hanj.cs.illinois.edu/bk3/bk3_slidesindex.htm">اسلایدهای فصل 1 کتاب Han</a>، بخش‌های «Why Data Mining?» و «What Is Data Mining?». شکل هفت‌مرحله‌ای KDD را پیدا کنید و هر مرحله را به یکی از سه مرحلهٔ اسلاید 20 وصل کنید.
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> من معلم شما هستم. هر جا مبهم بود، مثلاً فرق «اطلاعات» و «دانش» در یک مثال خاص، یا اینکه یک کار مشخص داده‌کاوی حساب می‌شود یا نه، در چت بپرسید.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Introduction (فقط در اختیار دانشجویان درس)، ص 11 تا 22، 35 و 68</li>
+  <li id="s2"><a href="https://hanj.cs.illinois.edu/bk3/">Han, Kamber, Pei — Data Mining: Concepts and Techniques, 3rd ed., فصل 1</a></li>
+  <li id="s3"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">Tan, Steinbach, Karpatne, Kumar — Introduction to Data Mining, 2nd ed., فصل 1</a></li>
+  <li id="s4"><a href="https://www.oreilly.com/library/view/discovering-knowledge-in/9781118873571/c01.xhtml">Larose & Larose — Discovering Knowledge in Data, 2nd ed., فصل 1</a></li>
+  <li id="s5"><a href="https://www.electronicdesign.com/blog/drowning-information-starved-knowledge">Electronic Design — “Drowning in Information But Starved for Knowledge” (Megatrends, 1982)</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span>مرجع: <a href="../reference/terms.html">واژه‌نامه</a> · <a href="../reference/roadmap.html">نقشهٔ دوره</a> · <a href="../reference/booklet.html">جزوهٔ کامل</a></span>
+  <span><a href="0002-crisp-dm.html">درس بعد ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

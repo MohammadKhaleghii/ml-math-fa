@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساختن یک درخت با دست</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .tree { direction: ltr; font-size: .92rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 2; }
+  .tree ul { list-style: none; margin: 0; padding-left: 1.4rem; border-left: 1px dashed var(--muted); }
+  .tree > ul { border: 0; padding-left: 0; }
+  .tree .q { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: .05rem .6rem; font-weight: 700; }
+  .tree .leaf { background: var(--good-soft); color: var(--good); border-radius: 4px; padding: .05rem .5rem; font-weight: 700; }
+  .tree .edge { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 14 از 14 · پروژهٔ کوچک جلسهٔ «Decision Tree» و مرور ترکیبی · حدود 45 دقیقه</p>
+<h1>یک درخت کامل، با دست</h1>
+<p class="lede">در این درس با Gini روی همان 10 رکورد وام یک درخت کامل می‌سازید: ریشه را انتخاب می‌کنید، فرزند ناخالص را دوباره می‌شکافید، و در آخر می‌بینید درختی که روی دادهٔ آموزشی صددرصد درست است چرا مشکوک است. بعد یک آزمون ترکیبی از درس‌های 9 تا 13 و چند درس قبل.</p>
+
+<div class="callout">
+  <span class="label">داده (همان درس 10)</span>
+  10 رکورد: 7 تا «No» (وام را پس داده) و 3 تا «Yes» (نکول کرده). ویژگی‌ها: مالک خانه، تأهل، درآمد سالانه (هزار).
+</div>
+
+<h2><span class="qn">1</span>ریشه: کدام ویژگی؟</h2>
+<p>Gini والد: <span class="l">1 − 0.7² − 0.3² = 0.42</span>. سه نامزد را مقایسه کنید (همه را در درس 12 دیدید):</p>
+<div class="table-wrap"><table>
+  <tr><th>شکاف</th><th class="num">Gini وزنی</th></tr>
+  <tr><td>مالک خانه (Yes | No)</td><td class="num">0.343</td></tr>
+  <tr><td>تأهل {Single, Divorced} | {Married}</td><td class="num">0.343</td></tr>
+  <tr><td>درآمد ≤ 97.5</td><td class="num"><strong>0.300</strong></td></tr>
+</table></div>
+<p>کمترین Gini وزنی مال <strong>«درآمد ≤ 97.5»</strong> است، پس ریشه همین می‌شود.</p>
+<ul>
+  <li>شاخهٔ «&gt; 97.5»: درآمدهای 100، 120، 125، 220. همه No هستند، پس <strong>برگ No</strong>.</li>
+  <li>شاخهٔ «≤ 97.5»: درآمدهای 60، 70، 75، 85، 90، 95. سه No و سه Yes، کاملاً قاطی (Gini = 0.5). باید شکافته شود.</li>
+</ul>
+
+<h2><span class="qn">2</span>فرزند ناخالص را بشکافید</h2>
+<p>فقط 6 رکورد این گره را در نظر بگیرید:</p>
+<div class="table-wrap"><table>
+  <tr><th class="num">ID</th><th>مالک خانه</th><th>تأهل</th><th class="num">درآمد</th><th>کلاس</th></tr>
+  <tr><td class="num">6</td><td>No</td><td>Single</td><td class="num">60</td><td>No</td></tr>
+  <tr><td class="num">3</td><td>No</td><td>Single</td><td class="num">70</td><td>No</td></tr>
+  <tr><td class="num">9</td><td>No</td><td>Married</td><td class="num">75</td><td>No</td></tr>
+  <tr><td class="num">8</td><td>No</td><td>Single</td><td class="num">85</td><td>Yes</td></tr>
+  <tr><td class="num">10</td><td>No</td><td>Single</td><td class="num">90</td><td>Yes</td></tr>
+  <tr><td class="num">5</td><td>No</td><td>Divorced</td><td class="num">95</td><td>Yes</td></tr>
+</table></div>
+<ul>
+  <li><strong>مالک خانه:</strong> همه «No» هستند، پس این ویژگی اینجا هیچ چیزی جدا نمی‌کند.</li>
+  <li><strong>تأهل، سه‌شاخه:</strong> Single <span class="l">(2 No, 2 Yes)</span>، Married <span class="l">(1 No)</span>، Divorced <span class="l">(1 Yes)</span> → Gini وزنی <span class="l">4/6 × 0.5 + 0 + 0 = 0.333</span>. دوشاخهٔ {Married} | {Single, Divorced} بدتر است: <span class="l">(1 No, 0 Yes)</span> و <span class="l">(2 No, 3 Yes)</span> → <span class="l">5/6 × 0.48 = 0.4</span>.</li>
+  <li><strong>درآمد دوباره:</strong> با ماشین‌حساب پایین آستانه‌ها را امتحان کنید.</li>
+</ul>
+<div class="widget" data-widget="threshold" data-values="60,70,75,85,90,95" data-labels="No,No,No,Yes,Yes,Yes"></div>
+<p>آستانهٔ <span class="l">80</span> دو گروه کاملاً خالص می‌سازد (Gini = 0).</p>
+
+<h2><span class="qn">3</span>درخت نهایی</h2>
+<div class="tree"><ul><li><span class="q">Income ≤ 97.5 ?</span>
+  <ul>
+    <li><span class="edge">no →</span> <span class="leaf">Defaulted = No</span></li>
+    <li><span class="edge">yes →</span> <span class="q">Income ≤ 80 ?</span>
+      <ul><li><span class="edge">yes →</span> <span class="leaf">Defaulted = No</span></li><li><span class="edge">no →</span> <span class="leaf">Defaulted = Yes</span></li></ul></li>
+  </ul></li></ul></div>
+<p>قاعده‌ای که درخت می‌گوید: «اگر درآمد بین 80 و 97.5 باشد، نکول می‌کند». خطای آموزش <strong>صفر</strong> است.</p>
+<div class="callout bad">
+  <span class="label">ولی آیا این قاعده باورکردنی است؟</span>
+  آیا واقعاً کسی با درآمد 85 نکول می‌کند ولی کسی با 75 یا 100 نه؟ با فقط 10 رکورد، این الگو به احتمال زیاد <strong>تصادفی</strong> است. این همان بیش‌برازش درس 13 است: دادهٔ آموزشی کم (علت دوم) و جست‌وجو بین آستانه‌های زیاد (علت سوم، مقایسه‌های چندگانه). با جریمهٔ پیچیدگی یا پیش‌هرس (مثلاً «حداقل 3 رکورد در هر برگ»)، شاید درخت ساده‌تری انتخاب می‌شد. فقط دادهٔ آزمون می‌تواند بگوید کدام درست است.
+</div>
+
+<h2><span class="qn">4</span>با ماشین‌حساب چک کنید</h2>
+<div class="widget" data-widget="split" data-children="Income <= 97.5: 3 3
+Income > 97.5: 0 4"></div>
+
+<h2>تمرین 1: اعداد پروژه</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ یا با دست، بعد چک.</p>
+  <div class="num-row" data-answer="0.42" data-tol="0.005"><span>Gini والد</span><p class="why"><span class="l">1 − 0.49 − 0.09 = 0.42</span></p></div>
+  <div class="num-row" data-answer="0.3" data-tol="0.005"><span>Gini وزنی شکاف «درآمد ≤ 97.5»</span><p class="why"><span class="l">6/10 × 0.5 + 4/10 × 0 = 0.3</span></p></div>
+  <div class="num-row" data-answer="0.12" data-tol="0.005"><span>کاهش Gini این شکاف</span><p class="why"><span class="l">0.42 − 0.3 = 0.12</span></p></div>
+  <div class="num-row" data-answer="0.333" data-tol="0.005"><span>Gini وزنی تأهل (سه‌شاخه) در گرهٔ فرزند</span><p class="why"><span class="l">4/6 × 0.5 + 1/6 × 0 + 1/6 × 0 ≈ 0.333</span></p></div>
+  <div class="num-row" data-answer="80"><span>بهترین آستانهٔ دوم</span><p class="why">بین 75 (آخرین No) و 85 (اولین Yes): <span class="l">(75 + 85)/2 = 80</span></p></div>
+</div>
+
+<h2><span class="qn">5</span>آزمون ترکیبی</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">مدلی روی 1000 تراکنش با 10 تقلب، همه را «سالم» پیش‌بینی می‌کند. Accuracy و Recall آن؟</p>
+  <div class="options">
+    <button data-correct data-why="990/1000 درست است، ولی هیچ تقلبی پیدا نشد: TP = 0.">accuracy برابر 0.99 و recall برابر 0</button>
+    <button data-why="Recall = TP/(TP+FN) = 0/10.">accuracy برابر 0.99 و recall برابر 1</button>
+    <button data-why="990 پیش‌بینی درست است.">accuracy برابر 0.01 و recall برابر 0</button>
+    <button data-why="Accuracy به 990 پیش‌بینی درست وابسته است.">accuracy برابر 0.5 و recall برابر 0.5</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">گرهی با 5 رکورد کلاس A و 5 رکورد کلاس B. Entropy آن؟</p>
+  <div class="options">
+    <button data-correct data-why="کاملاً قاطی با دو کلاس: بیشینهٔ Entropy یعنی 1.">یک، بیشترین مقدار ممکن</button>
+    <button data-why="0.5 بیشینهٔ Gini است، نه Entropy.">نیم، بیشترین مقدار ممکن</button>
+    <button data-why="صفر یعنی کاملاً خالص.">صفر، چون تعدادها برابرند</button>
+    <button data-why="Entropy دو کلاس از 1 بیشتر نمی‌شود.">دو، چون دو کلاس دارد</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">کسی برای یک شکاف information gain منفی به دست آورده. چه نتیجه‌ای می‌گیرید؟</p>
+  <div class="options">
+    <button data-correct data-why="Gain برای Entropy و Gini هرگز منفی نیست؛ پس محاسبه غلط است.">حتماً در محاسبه اشتباهی رخ داده</button>
+    <button data-why="ممکن نیست؛ اسلاید ص 104 همین اشتباه را دارد.">شکاف ناخالصی را بیشتر کرده است</button>
+    <button data-why="Gini هم سود منفی نمی‌دهد.">باید به‌جای Entropy از Gini استفاده کرد</button>
+    <button data-why="Gain ratio هم با سود منفی بی‌معنا می‌شود.">باید از gain ratio استفاده کرد</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">(مرور درس 3) درخت شما روی آموزش 100٪ و روی آزمون 70٪ درست است. بهترین قدم بعدی؟</p>
+  <div class="options">
+    <button data-correct data-why="فاصلهٔ زیاد آموزش و آزمون یعنی بیش‌برازش؛ ساده‌تر کردن درخت درمان آن است.">هرس درخت، یا محدود کردن عمق آن</button>
+    <button data-why="درخت بزرگ‌تر بیش‌برازش را بدتر می‌کند.">بزرگ‌تر کردن درخت برای دقت بیشتر</button>
+    <button data-why="ویژگی‌های بی‌ربط علت سوم بیش‌برازش‌اند.">اضافه کردن ویژگی‌های بیشتر به داده</button>
+    <button data-why="آزمون همان چیزی است که در دنیای واقعی می‌بینیم.">بی‌توجهی به دقت آزمون و استقرار</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">(مرور درس 7) برای پیدا کردن آستانهٔ درآمد، اول چه کار می‌کنیم؟</p>
+  <div class="options">
+    <button data-correct data-why="مثل میانه و چارک‌ها: اول مرتب کن، بعد نقطه‌های وسط را امتحان کن.">مقادیر را مرتب می‌کنیم</button>
+    <button data-why="میانگین فقط یک نقطه است؛ همهٔ نقطه‌های وسط امتحان می‌شوند.">میانگین درآمدها را حساب می‌کنیم</button>
+    <button data-why="پرت‌ها حذف نمی‌شوند؛ فقط مرتب می‌کنیم.">داده‌های پرت را حذف می‌کنیم</button>
+    <button data-why="درآمد خودش عدد است.">درآمدها را دسته‌ای می‌کنیم</button>
+  </div>
+</div>
+
+<h2><span class="qn">6</span>شکار اشتباه اسلایدهای Decision Tree</h2>
+<div class="exercise" data-kind="match" data-choices="ok:درست است|bad:اشتباه است">
+  <p class="q">هر جمله را ارزیابی کنید. جزئیات در <a href="../reference/errata.html">فهرست اصلاحات</a> هست.</p>
+  <div class="match-row" data-answer="bad"><span>«Information Gain (B) = −0.228»</span><p class="why">سود هرگز منفی نیست.</p></div>
+  <div class="match-row" data-answer="ok"><span>«Gain ratio نوع خودرو 0.41 و شمارهٔ مشتری 0.23»</span><p class="why">با کد چک شده.</p></div>
+  <div class="match-row" data-answer="bad"><span>«Gini وزنی جنسیت و نوع خودرو برابر است (0.48)»</span><p class="why">نوع خودرو سه شاخه دارد و Gini وزنی‌اش 0.467 است.</p></div>
+  <div class="match-row" data-answer="ok"><span>«بیشینهٔ Gini برای n کلاس <span class="l">1 − 1/n</span> است»</span><p class="why">برای Gini درست است (ولی برای Entropy نه).</p></div>
+  <div class="match-row" data-answer="bad"><span>«با N = 1000، درخت کوچک‌تر خطای تعمیم کمتری دارد»</span><p class="why">عددهای خود اسلاید (0.2025 در برابر 0.11) برعکس را نشان می‌دهند.</p></div>
+  <div class="match-row" data-answer="bad"><span>«گروه‌بندی {Small, Large} | {Medium, XL} برای سایز پیراهن مجاز است»</span><p class="why">ترتیب را می‌شکند.</p></div>
+</div>
+
+<h2>معیار پایان</h2>
+<p>در <code>ml/work/lesson-14.md</code> همین درخت را برای دادهٔ 10 رکوردی ص 94 (جنسیت، نوع خودرو، سایز پیراهن) با Gini بسازید: Gini وزنی هر سه ویژگی را با دست حساب کنید و ریشه را انتخاب کنید. نکته: سایز پیراهن کمترین Gini را دارد ولی چهار شاخه؛ با gain ratio هم مقایسه کنید. برای بازخورد بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (30 دقیقه)</span>
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">فصل نمونهٔ رایگان کتاب Tan (Classification: Basic Concepts, Decision Trees, and Model Evaluation)</a>. همین دادهٔ وام و ساختن درخت در آن هست.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر جایی از ساختن درخت گیر کردید، جدول‌تان را بفرستید تا قدم‌به‌قدم ببینیم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Decision Tree (فقط در اختیار دانشجویان درس)</li>
+  <li id="s2"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">Tan et al. — sample chapter 4 (1st ed.)</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0013-overfitting-and-pruning.html">→ درس قبل</a> · مرجع: <a href="../reference/decision-tree.html">برگهٔ درخت تصمیم</a> · <a href="../reference/errata.html">فهرست اصلاحات</a></span>
+  <span><a href="../reference/roadmap.html">نقشهٔ دوره ←</a></span>
+</nav>
+</main>
+<script src="../assets/tree.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

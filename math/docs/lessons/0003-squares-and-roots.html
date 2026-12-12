@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توان دو و جذر</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .sqgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .3rem; direction: ltr; margin: 1rem 0; }
+  .sqgrid span { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; text-align: center; padding: .25rem; font-variant-numeric: tabular-nums; font-size: .92rem; }
+  .boxes { direction: ltr; display: grid; grid-template-columns: repeat(3, 1.6rem); gap: 2px; margin: .6rem auto; width: max-content; }
+  .boxes i { width: 1.6rem; height: 1.6rem; background: var(--accent-soft); border: 1px solid var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 3 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>توان دو و جذر</h1>
+<p class="lede">در پایان این درس باید بتوانید <span class="l">(−10)²</span>، <span class="l">(85 − 80)²</span> و <span class="l">√64</span> را بی‌اشتباه حساب کنید و جذر عددهایی مثل <span class="l">√50</span> را تخمین بزنید.</p>
+
+<p class="used">درس 5 دورهٔ ml: واریانس یعنی میانگینِ <em>توان دوی</em> فاصله‌ها، <span class="l">(x − μ)²</span>. انحراف معیار یعنی <em>جذر</em> واریانس، <span class="l">√50 ≈ 7.07</span>.</p>
+
+<h2>گرم کردن (درس 1 و 2)</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ و بدون ماشین‌حساب.</p>
+  <div class="num-row" data-answer="-5"><span class="l">75 − 80</span><p class="why">80 بزرگ‌تر است: <span class="l">80 − 75 = 5</span>، پس <span class="l">−5</span>.</p></div>
+  <div class="num-row" data-answer="0.75"><span><span class="l">3/4</span> به اعشار</span><p class="why"><span class="l">3 ÷ 4 = 0.75</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>توان دو: عدد ضرب در خودش</h2>
+<p><span class="l">3²</span> (بخوانید «سه به توان دو» یا «سه به مجذور») یعنی <span class="l">3 × 3 = 9</span>. اسم انگلیسی‌اش <span class="en">square</span> (مربع) است، چون مساحت مربعی با ضلع 3 برابر 9 خانه است:<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="boxes" aria-label="مربع 3 در 3 با 9 خانه"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sqgrid" aria-label="جدول توان دوی 1 تا 15">
+  <span>1² = 1</span><span>2² = 4</span><span>3² = 9</span><span>4² = 16</span><span>5² = 25</span><span>6² = 36</span><span>7² = 49</span><span>8² = 64</span><span>9² = 81</span><span>10² = 100</span><span>11² = 121</span><span>12² = 144</span><span>13² = 169</span><span>14² = 196</span><span>15² = 225</span>
+</div>
+<p class="cap">تا 12 را حفظ کنید. در دورهٔ ml بیشتر همین‌ها می‌آیند.</p>
+
+<h2><span class="qn">2</span>توان دوی عدد منفی همیشه مثبت است</h2>
+<p><span class="l">(−5)² = (−5) × (−5) = 25</span>، چون منفی ضرب در منفی مثبت است (درس 1). پس <strong>هیچ توان دویی منفی نیست</strong>. این همان دلیلی است که در واریانس از توان دو استفاده می‌کنیم: فاصله‌های منفی و مثبت دیگر هم‌دیگر را خنثی نمی‌کنند.</p>
+<div class="callout warn">
+  <span class="label">دام نوشتاری</span>
+  <span class="l">(−5)² = 25</span> ولی <span class="l">−5² = −25</span>، چون در دومی توان فقط روی 5 است و منفی بعداً می‌آید (ترتیب عملیات: توان قبل از هر چیز دیگر). در فرمول‌های دورهٔ ml همیشه پرانتز هست، <span class="l">(x − μ)²</span>، پس اول داخل پرانتز را حساب کنید و <em>بعد</em> توان دو.
+</div>
+<div class="callout good">
+  <span class="label">مثال دورهٔ ml</span>
+  <span class="l">(70 − 80)²</span>: اول داخل پرانتز، <span class="l">70 − 80 = −10</span>. بعد توان دو، <span class="l">(−10)² = 100</span>. ستون سوم جدول واریانس اسلاید 10 دقیقاً همین است: <span class="l">100, 25, 0, 25, 100</span>.
+</div>
+
+<h2><span class="qn">3</span>جذر: برعکس توان دو</h2>
+<p><span class="l">√49</span> (بخوانید «رادیکال 49» یا «جذر 49») می‌پرسد: <strong>کدام عدد مثبت ضرب در خودش 49 می‌شود؟</strong> جواب 7، چون <span class="l">7 × 7 = 49</span>. با جدول بالا، جذر همهٔ «مربع‌های کامل» را بلدید.</p>
+<p>جذر عدد منفی در این دوره تعریف نمی‌شود. لازم هم نیست، چون واریانس هیچ‌وقت منفی نیست.</p>
+
+<h3>تخمین جذر عددهای غیرکامل</h3>
+<ol class="trace">
+  <li>دو مربع کامل دو طرف عدد را پیدا کنید: <span class="l">49 &lt; 50 &lt; 64</span>.</li>
+  <li>پس جذر بین آن دو است: <span class="l">7 &lt; √50 &lt; 8</span>.</li>
+  <li>50 خیلی نزدیک 49 است، پس جواب کمی بیشتر از 7 است. امتحان کنید: <span class="l">7.1² = 50.41</span> زیاد است؛ <span class="l">7.07² ≈ 49.98</span> نزدیک است.</li>
+  <li>جواب: <span class="l">√50 ≈ 7.07</span>. با ماشین‌حساب هم همین می‌شود.</li>
+</ol>
+<p><strong>واحد:</strong> اگر داده‌ها «نمره» باشند، واریانس «نمره به توان دو» است که معنای روشنی ندارد. جذر گرفتن واحد را برمی‌گرداند به «نمره». برای همین انحراف معیار را گزارش می‌کنیم.</p>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="l">(85 − 80)²</span> چند است؟</p>
+  <div class="options">
+    <button data-correct data-why="اول داخل پرانتز: 5. بعد 5² = 25.">بیست‌وپنج</button>
+    <button data-why="این 5 × 2 است، نه 5 × 5.">ده</button>
+    <button data-why="باید اول داخل پرانتز را حساب کرد.">صد و پنجاه</button>
+    <button data-why="توان دو منفی نمی‌شود.">منفی بیست‌وپنج</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="l">√62.5</span> بین کدام دو عدد صحیح است؟</p>
+  <div class="options">
+    <button data-correct data-why="49 < 62.5 < 64، پس 7 < √62.5 < 8 (در واقع حدود 7.91).">بین هفت و هشت</button>
+    <button data-why="8² = 64 از 62.5 بزرگ‌تر است.">بین هشت و نه</button>
+    <button data-why="6² = 36 خیلی کوچک‌تر است.">بین شش و هفت</button>
+    <button data-why="جذر خیلی کوچک‌تر از خود عدد است.">بین شصت و شصت‌وپنج</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<p>برای جذر غیرکامل تا دو رقم اعشار بنویسید (ماشین‌حساب مجاز است). خطای 0.01 قبول است.</p>
+<div class="drill" data-types="sq,sqrt" data-goal="8"></div>
+
+<h2>معیار پایان درس 3</h2>
+<details class="recall">
+  <summary>از حفظ: توان دوی منفی، دام <span class="l">−5²</span>، روش تخمین جذر. بعد باز کنید</summary>
+  <p>توان دو = ضرب در خود؛ همیشه مثبت یا صفر. <span class="l">(−5)² = 25</span> ولی <span class="l">−5² = −25</span>. در <span class="l">(x − μ)²</span> اول پرانتز. جذر = کدام عدد مثبت ضرب در خودش این می‌شود؛ برای تخمین، دو مربع کامل دو طرف را پیدا کن.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-03.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>، فصل 5، بخش «Simplify and Use Square Roots» (مربع کامل، تخمین جذر).
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا واریانس از توان دو استفاده می‌کند و نه از قدر مطلق، در چت بپرسید. سؤال خوبی است و به درس 7 هم ربط دارد.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e، فصل 5</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0002-fractions-and-percents.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0004-reading-formulas.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انتخاب بهترین شکاف</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 12 از 14 · جلسهٔ «Decision Tree»، ص 32 تا 50 و 94 تا 114 · حدود 40 دقیقه</p>
+<h1>انتخاب بهترین شکاف:<br>Gain، Gini و Gain ratio</h1>
+<p class="lede">در پایان این درس باید بتوانید برای چند شکاف ممکن، ناخالصی وزنی فرزندها و «سود» (gain) هر کدام را حساب کنید و بهترین را انتخاب کنید. همچنین باید بدانید چرا ویژگی‌ای مثل «شمارهٔ مشتری» فریبنده است و gain ratio چطور جلویش را می‌گیرد.</p>
+
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  <a href="../../../math/docs/lessons/0009-proportions-and-weighted-average.html">درس 9 ریاضی: میانگین وزنی</a> و <a href="../../../math/docs/lessons/0011-impurity-by-hand.html">درس 11 ریاضی: ناخالصی با دست</a>.
+</div>
+
+<h2><span class="qn">1</span>ناخالصی فرزندها، به‌صورت میانگین وزنی</h2>
+<p>یک شکاف، N رکورد والد را بین k فرزند تقسیم می‌کند. ناخالصی کل فرزندها <strong>میانگین وزنی</strong> ناخالصی آن‌هاست: هر فرزند به اندازهٔ سهمش از رکوردها وزن دارد (اسلاید 32).<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="f">I(children) = Σ<sub>j</sub> <span class="fr"><i>N(v<sub>j</sub>)</i><i>N</i></span> · I(v<sub>j</sub>)</div>
+<div class="f">Δ = I(parent) − I(children)<small>سود (gain): ناخالصی چقدر کم شد؟ هرچه بزرگ‌تر، شکاف بهتر. اگر I همان Entropy باشد، به Δ «information gain» می‌گویند.</small></div>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> سود هیچ‌وقت منفی نیست</span>
+  برای Entropy و Gini، میانگین وزنی ناخالصی فرزندها هرگز از ناخالصی والد بیشتر نمی‌شود. پس Δ همیشه صفر یا مثبت است.<sup class="cite"><a href="#s2">2</a></sup> اگر در محاسبه‌ای سود منفی درآمد، حتماً اشتباهی رخ داده است (بخش 6).
+</div>
+
+<h2><span class="qn">2</span>دادهٔ وام با Entropy (اسلاید 33، 34 و 39)</h2>
+<p>والد: 3 Yes و 7 No، پس <span class="l">I(parent) = −0.3·log<sub>2</sub>0.3 − 0.7·log<sub>2</sub>0.7 = 0.881</span>.</p>
+<div class="table-wrap"><table>
+  <tr><th>شکاف</th><th>فرزندها (Yes / No)</th><th class="num">Entropy وزنی</th><th class="num">Information gain</th></tr>
+  <tr><td>مالک خانه</td><td class="num">Yes: 0/3 · No: 3/4</td><td class="num">3/10×0 + 7/10×0.985 = 0.690</td><td class="num">0.881 − 0.690 = 0.191</td></tr>
+  <tr><td>تأهل (سه‌شاخه)</td><td class="num">Single: 2/3 · Married: 0/3 · Divorced: 1/1</td><td class="num">5/10×0.971 + 3/10×0 + 2/10×1 = 0.686</td><td class="num">0.881 − 0.686 = <strong>0.195</strong></td></tr>
+</table></div>
+<p>با information gain، تأهل کمی بهتر است.</p>
+
+<h2><span class="qn">3</span>همان داده با Gini و فقط شکاف دوشاخه (اسلاید 40 تا 42)</h2>
+<p>والد: <span class="l">Gini = 1 − 0.3² − 0.7² = 0.420</span>. تأهل سه مقدار دارد، پس سه گروه‌بندی دوتایی ممکن است (درس 10):</p>
+<div class="table-wrap"><table>
+  <tr><th>شکاف</th><th>N1 (No / Yes)</th><th>N2 (No / Yes)</th><th class="num">Gini وزنی</th><th class="num">کاهش</th></tr>
+  <tr><td>مالک خانه</td><td class="num">3 / 0</td><td class="num">4 / 3</td><td class="num">3/10×0 + 7/10×0.490 = <strong>0.343</strong></td><td class="num">0.077</td></tr>
+  <tr><td>{Single} | {Married, Divorced}</td><td class="num">3 / 2</td><td class="num">4 / 1</td><td class="num">0.400</td><td class="num">0.020</td></tr>
+  <tr><td>{Single, Married} | {Divorced}</td><td class="num">6 / 2</td><td class="num">1 / 1</td><td class="num">0.400</td><td class="num">0.020</td></tr>
+  <tr><td>{Single, Divorced} | {Married}</td><td class="num">4 / 3</td><td class="num">3 / 0</td><td class="num"><strong>0.343</strong></td><td class="num">0.077</td></tr>
+</table></div>
+<p>مالک خانه و گروه‌بندی آخر تأهل بهترین‌اند (اسلاید 42). <span class="tag add">تکمیل</span> شکاف سه‌شاخهٔ تأهل با Gini به <span class="l">0.340</span> می‌رسد که کمی بهتر است. شکاف چندشاخه معمولاً ناخالصی کمتری دارد، و این ما را به بخش 5 می‌رساند.</p>
+
+<h2><span class="qn">4</span>ویژگی پیوسته: بهترین آستانه (اسلاید 43)</h2>
+<p>برای «درآمد ≤ t»، مقادیر را مرتب کنید و نقطهٔ وسط هر دو مقدار کنار هم را امتحان کنید. برای هر آستانه، Gini وزنی دو طرف را حساب کنید:</p>
+<div class="widget" data-widget="threshold" data-values="125,100,70,120,95,60,220,85,75,90" data-labels="No,No,No,No,Yes,No,No,Yes,No,Yes"></div>
+<p>بهترین آستانه <span class="l">t = 97.5</span> است با Gini وزنی <span class="l">0.300</span>. این از هر شکافی روی مالک خانه یا تأهل (0.343) بهتر است.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">5</span>دام «شمارهٔ مشتری» و gain ratio (اسلاید 44 تا 49)</h2>
+<p>اگر روی «شمارهٔ مشتری» شکاف بزنیم، هر فرزند یک رکورد دارد و کاملاً خالص است: ناخالصی فرزندها صفر و gain بیشینه. ولی این شکاف برای رکورد تازه هیچ کاری نمی‌کند، چون مشتری تازه شمارهٔ تازه دارد. Entropy و Gini به ویژگی‌هایی که مقدارهای زیادی دارند تمایل دارند.<sup class="cite"><a href="#s1">1</a></sup></p>
+<p>الگوریتم C4.5 سود را بر «اطلاعات شکاف» تقسیم می‌کند. اطلاعات شکاف همان Entropy <em>اندازهٔ</em> فرزندهاست و برای شکاف‌های پرشاخه بزرگ است:</p>
+<div class="f">Gain ratio = <span class="fr"><i>Δinfo</i><i>Split info</i></span> , &nbsp; Split info = − Σ<sub>j</sub> <span class="fr"><i>N(v<sub>j</sub>)</i><i>N</i></span> log<sub>2</sub> <span class="fr"><i>N(v<sub>j</sub>)</i><i>N</i></span></div>
+<div class="table-wrap"><table>
+  <tr><th>ویژگی (دادهٔ 20 رکوردی ص 47)</th><th class="num">Entropy وزنی</th><th class="num">Gain</th><th class="num">Split info</th><th class="num">Gain ratio</th></tr>
+  <tr><td>جنسیت (10 / 10)</td><td class="num">0.971</td><td class="num">0.029</td><td class="num">1</td><td class="num">0.029</td></tr>
+  <tr><td>نوع خودرو (4 / 8 / 8)</td><td class="num">0.380</td><td class="num">0.620</td><td class="num">1.52</td><td class="num"><strong>0.41</strong></td></tr>
+  <tr><td>شمارهٔ مشتری (20 تا 1)</td><td class="num">0</td><td class="num"><strong>1</strong></td><td class="num">4.32</td><td class="num">0.23</td></tr>
+</table></div>
+<p>شمارهٔ مشتری بیشترین gain را دارد، ولی با gain ratio نوع خودرو برنده است. این محاسبه‌ها را با کد چک کردم و درست‌اند.</p>
+
+<h3>ماشین‌حساب شکاف</h3>
+<p>هر خط یک فرزند است. پیش‌فرض، شکاف مالک خانه روی دادهٔ وام است (Yes / No). شکاف تأهل را هم امتحان کنید: <code>Single: 2 3</code>، <code>Married: 0 3</code>، <code>Divorced: 1 1</code>.</p>
+<div class="widget" data-widget="split" data-children="HomeOwner=Yes: 0 3
+HomeOwner=No: 3 4"></div>
+
+<h2><span class="qn">6</span>اشتباه‌های مثال‌های پایان اسلاید <span class="tag fix">اصلاح</span></h2>
+<div class="callout bad">
+  <span class="label">ص 94 تا 99: Gini روی دادهٔ 10 رکوردی</span>
+  <p>جنسیت درست حساب شده: Gini وزنی 0.48. ولی نوع خودرو اشتباه است:</p>
+  <ul>
+    <li>اسلاید خودروی Sports را «2/5 و 3/5» نوشته. در جدول، Sports چهار رکورد دارد (ID 2، 3، 5، 9) با 2 تا C0 و 2 تا C1. پس Gini آن 0.5 است، نه 0.48.</li>
+    <li>نوع خودرو <strong>سه</strong> مقدار دارد (Family، Sports، Luxury با 3، 4 و 3 رکورد)، ولی اسلاید با دو فرزند 5 و 5 حساب کرده.</li>
+    <li>درست: <span class="l">3/10×0.444 + 4/10×0.5 + 3/10×0.444 ≈ 0.467</span>. پس نوع خودرو (0.467) از جنسیت (0.48) <strong>بهتر</strong> است و «برابرند» درست نیست. سایز پیراهن با 0.4 از هر دو بهتر است، ولی چهار شاخه دارد (بخش 5).</li>
+  </ul>
+</div>
+<div class="callout bad">
+  <span class="label">ص 100 تا 114: «Attribute A» و «Attribute B»</span>
+  <ul>
+    <li>جدول این مثال A (4 Yes، 2 No) و B (3 Yes، 5 No) را دو «ویژگی» می‌نامد، ولی جمعشان همان 14 رکورد والد است. پس A و B <strong>دو شاخهٔ یک شکاف</strong>اند، نه دو ویژگی جدا. نمی‌شود «gain ویژگی A» را با «gain ویژگی B» مقایسه کرد.</li>
+    <li>«Weighted Entropy (B) = 6/14×0.954 + 8/14×0.954 = 1.228» از نظر حساب غلط است: این عبارت برابر 0.954 است. معنا هم ندارد.</li>
+    <li>سود و gain ratio منفی (0.228− و 0.239−) <strong>ممکن نیست</strong> (بخش 1).</li>
+    <li>درست برای همین شکاف: Entropy وزنی <span class="l">6/14×0.918 + 8/14×0.954 ≈ 0.939</span>، information gain ≈ 0.061، split info ≈ 0.985 (نه 0.918)، gain ratio ≈ 0.062.</li>
+    <li>Gini وزنی: <span class="l">6/14×0.444 + 8/14×0.469 ≈ 0.458</span>، نه 0.63 (اسلاید ضرب‌ها را غلط حساب کرده). کاهش Gini ≈ 0.042.</li>
+    <li>نتیجه‌گیری ص 114، یعنی اینکه «Gini بهتر از information gain است»، بر پایهٔ این عددهای غلط است. هر دو معیار برای این شکاف سودی کوچک و مثبت نشان می‌دهند.</li>
+  </ul>
+</div>
+
+<h2>تمرین 1: با دست، بعد ماشین‌حساب</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">شکاف «B?» در اسلاید 36 تا 38: والد 6 / 6؛ فرزند N1: 5 / 2؛ فرزند N2: 1 / 4. تا دو رقم اعشار.</p>
+  <div class="num-row" data-answer="0.371" data-tol="0.005"><span>Gini وزنی فرزندها</span><p class="why"><span class="l">7/12 × 0.408 + 5/12 × 0.32 ≈ 0.371</span></p></div>
+  <div class="num-row" data-answer="0.129" data-tol="0.005"><span>کاهش Gini</span><p class="why"><span class="l">0.5 − 0.371 = 0.129</span></p></div>
+  <div class="num-row" data-answer="0.804" data-tol="0.01"><span>Entropy وزنی فرزندها</span><p class="why"><span class="l">7/12 × 0.863 + 5/12 × 0.722 ≈ 0.804</span></p></div>
+  <div class="num-row" data-answer="0.196" data-tol="0.01"><span>Information gain</span><p class="why"><span class="l">1 − 0.804 = 0.196</span></p></div>
+  <div class="num-row" data-answer="0.2" data-tol="0.01"><span>Gain ratio</span><p class="why">Split info = <span class="l">−7/12·log<sub>2</sub>(7/12) − 5/12·log<sub>2</sub>(5/12) ≈ 0.980</span>؛ <span class="l">0.196/0.980 ≈ 0.2</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">چرا شکاف روی «شمارهٔ مشتری» بد است، با اینکه ناخالصی فرزندهایش صفر است؟</p>
+  <div class="options">
+    <button data-correct data-why="هر برگ یک رکورد را حفظ کرده؛ برای رکورد تازه هیچ قاعده‌ای ندارد. این بیش‌برازش است.">چون برای رکورد تازه هیچ چیزی نمی‌گوید</button>
+    <button data-why="ناخالصی صفر است، پس سود بیشینه است، نه کم.">چون سود اطلاعاتی آن خیلی کم است</button>
+    <button data-why="شمارهٔ مشتری عدد است ولی ترتیبش معنایی ندارد؛ مشکل اصلی تعمیم است.">چون ویژگی‌های عددی را نمی‌شود شکافت</button>
+    <button data-why="Gini و Entropy هر دو صفر می‌شوند.">چون Gini آن از Entropy آن بیشتر است</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 12</h2>
+<details class="recall">
+  <summary>فرمول ناخالصی وزنی، سود و gain ratio را از حفظ بنویسید. بعد باز کنید</summary>
+  <p><span class="l">I(children) = Σ (N(v)/N)·I(v)</span>؛ <span class="l">Δ = I(parent) − I(children)</span> (هرگز منفی نیست)؛ <span class="l">Gain ratio = Δinfo / Split info</span> و <span class="l">Split info = −Σ (N(v)/N) log<sub>2</sub>(N(v)/N)</span>. ویژگی پیوسته: مرتب کن، نقطه‌های وسط را امتحان کن.</p>
+</details>
+<p>برگهٔ <code>ml/work/lesson-12.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (30 دقیقه)</span>
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/slides/chap3_basic_classification.pdf">اسلایدهای فصل 3 کتاب Tan</a>، بخش‌های «Measures of Node Impurity»، «Gain» و «Gain Ratio». همین دادهٔ وام و شکاف درآمد با Gini آنجا هست.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا شکاف چندشاخه ناخالصی کمتری می‌دهد، یا تفاوت Gini و Entropy در عمل چیست، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Decision Tree (فقط در اختیار دانشجویان درس)، ص 32 تا 50 و 94 تا 114</li>
+  <li id="s2"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">Tan et al. — فصل نمونهٔ «Classification: Basic Concepts, Decision Trees, and Model Evaluation»</a></li>
+  <li id="s3"><a href="https://developers.google.com/machine-learning/glossary/df">Google — Glossary: information gain</a></li>
+  <li id="s4"><a href="https://scikit-learn.org/stable/modules/tree.html">scikit-learn — Decision Trees (criterion: gini / entropy)</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0011-impurity-measures.html">→ درس قبل</a> · مرجع: <a href="../reference/decision-tree.html">برگهٔ درخت تصمیم</a></span>
+  <span><a href="0013-overfitting-and-pruning.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/tree.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

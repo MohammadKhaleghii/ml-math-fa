@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ CRISP-DM</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · درس 2 · منبع: سند CRISP-DM 1.0 و اسلایدهای 34 تا 45 و 64 تا 66</p>
+<h1>برگهٔ CRISP-DM</h1>
+<div class="fig" data-fig="crisp" style="height:360px" role="img" aria-label="چرخهٔ CRISP-DM"></div>
+<p class="cap">پیکان توپر: مسیر اصلی. خط‌چین: برگشت به مرحلهٔ قبل.</p>
+
+<div class="table-wrap"><table>
+  <tr><th>مرحله</th><th>پرسش</th><th>کارهای رسمی (CRISP-DM 1.0)</th><th>خروجی نمونه</th></tr>
+  <tr><td><strong><span class="qn">1</span>درک کسب‌وکار</strong></td><td>چه می‌خواهیم؟</td><td>هدف کسب‌وکار · سنجش وضعیت · هدف داده‌کاوی · برنامهٔ پروژه</td><td>«30% تقلب کمتر، بیشتر از 50 هشدار در روز نه»</td></tr>
+  <tr><td><strong><span class="qn">2</span>درک داده</strong></td><td>چه داریم؟</td><td>جمع‌آوری · توصیف · کاوش (آمار، نمودار جعبه‌ای) · بررسی کیفیت</td><td>گزارش کیفیت: 8% سن‌ها خالی است</td></tr>
+  <tr><td><strong><span class="qn">3</span>آماده‌سازی</strong></td><td>قابل مدل‌سازی‌اش کنیم</td><td>انتخاب · پاک‌سازی · ساختن متغیر · یکپارچه‌سازی · تغییر قالب</td><td>جدول تمیز، مثلاً قالب دودویی سبدها</td></tr>
+  <tr><td><strong><span class="qn">4</span>مدل‌سازی</strong></td><td>کدام روش؟</td><td>انتخاب روش · <strong>طراحی آزمون</strong> (تقسیم آموزش/آزمون) · ساختن مدل · سنجش فنی</td><td>مدل با دقت روی دادهٔ آزمون</td></tr>
+  <tr><td><strong><span class="qn">5</span>ارزیابی</strong></td><td>هدف 1 برآورده شد؟</td><td>ارزیابی از نگاه کسب‌وکار · مرور فرایند · تصمیم قدم بعد</td><td>«مستقر کن» یا «برگرد به 1»</td></tr>
+  <tr><td><strong><span class="qn">6</span>استقرار</strong></td><td>در دنیای واقعی</td><td>برنامهٔ استقرار · پایش و نگهداری · گزارش نهایی · مرور پروژه</td><td>داشبورد، پایش ماهانه</td></tr>
+</table></div>
+
+<div class="grid-2">
+  <div class="card"><h3>برگشت‌های رایج</h3><ul>
+    <li>2 ← 1: دادهٔ لازم نیست؛ هدف را عوض کن.</li>
+    <li>4 ← 3: روش دادهٔ دیگری می‌خواهد.</li>
+    <li>5 ← 1: مدل خوب است ولی جواب پرسش اشتباه را می‌دهد.</li></ul></div>
+  <div class="card"><h3>KDD در برابر CRISP-DM</h3><p>KDD: پیش‌پردازش ← کاوش ← پس‌پردازش. CRISP-DM یک مرحله قبلش اضافه می‌کند (درک کسب‌وکار) و یکی بعدش (استقرار)، و همه را چرخه‌ای می‌کند.</p></div>
+</div>
+
+<h2>شش باور غلط (اسلاید 64 تا 66)</h2>
+<div class="table-wrap"><table>
+  <tr><th>باور غلط</th><th>واقعیت</th></tr>
+  <tr><td><span class="qn">1</span>ابزاری هست که خودش جواب را پیدا کند</td><td>فرایند است، نه ابزار جادویی</td></tr>
+  <tr><td><span class="qn">2</span>خودکار است و نظارت نمی‌خواهد</td><td>انسان پرسش، مدل و تفسیر را انتخاب می‌کند</td></tr>
+  <tr><td><span class="qn">3</span>نرم‌افزارها آسان‌اند</td><td>دانش حوزه لازم است</td></tr>
+  <tr><td><span class="qn">4</span>زود هزینه‌اش برمی‌گردد</td><td>بازگشت سرمایه تضمینی نیست</td></tr>
+  <tr><td><span class="qn">5</span>علت را پیدا می‌کند</td><td>همبستگی می‌دهد، نه علت</td></tr>
+  <tr><td><span class="qn">6</span>داده را خودش تمیز می‌کند</td><td>پاک‌سازی قبل از کاوش کار ماست</td></tr>
+</table></div>
+<p class="cap">منبع کامل: <a href="https://s2.smu.edu/tfomby/eco5385_eco6380/data/SPSS/CRISPWP-0800%20Data%20Mining%20Standards.pdf">CRISP-DM 1.0 (PDF)</a> · درس: <a href="../lessons/0002-crisp-dm.html">0002</a></p>
+</main>
+<script src="../assets/diagrams.js"></script>
+</body>
+</html>

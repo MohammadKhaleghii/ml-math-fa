@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خواندن فرمول</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 4 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>خواندن فرمول:<br>متغیر، اندیس و حروف یونانی</h1>
+<p class="lede">در پایان این درس باید بتوانید فرمولی مثل <span class="l">z = (x − μ) / σ</span> را بلند و به فارسی بخوانید، بگویید هر حرف چیست، و عددها را درست جایگزین کنید. بیشتر ترس از فرمول، ترس از نمادهاست؛ این درس آن ترس را برمی‌دارد.</p>
+
+<p class="used">همهٔ فرمول‌های درس‌های 4 تا 6 دورهٔ ml: <span class="l">μ</span>، <span class="l">σ</span>، <span class="l">x<sub>i</sub></span>، <span class="l">n</span>، <span class="l">count(X ∪ Y)</span> و <span class="l">z</span>.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ.</p>
+  <div class="num-row" data-answer="100"><span class="l">(−10)²</span><p class="why">منفی ضرب در منفی: 100.</p></div>
+  <div class="num-row" data-answer="60"><span>3 از 5 چند درصد است؟</span><p class="why"><span class="l">3/5 = 0.6 → 60%</span></p></div>
+  <div class="num-row" data-answer="7"><span class="l">√49</span><p class="why"><span class="l">7 × 7 = 49</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>متغیر: جای خالی برای یک عدد</h2>
+<p>حرف در فرمول یعنی «اینجا یک عدد می‌نشیند». فرمول <span class="l">z = (x − μ) / σ</span> یک <strong>دستور پخت</strong> است: «فاصلهٔ داده از میانگین را بر انحراف معیار تقسیم کن». حرف‌ها فقط اسم مواد اولیه‌اند.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>حروف و نمادهای دورهٔ ml</h2>
+<div class="table-wrap"><table>
+  <tr><th class="num">نماد</th><th>بخوانید</th><th>یعنی</th></tr>
+  <tr><td class="num">n</td><td>اِن</td><td>تعداد داده‌ها</td></tr>
+  <tr><td class="num">x</td><td>ایکس</td><td>یک داده (مثلاً یک نمره)</td></tr>
+  <tr><td class="num">x<sub>i</sub></td><td>ایکسِ آی</td><td>دادهٔ شمارهٔ i (بخش 3)</td></tr>
+  <tr><td class="num">μ</td><td>میو</td><td>میانگین (جامعه)</td></tr>
+  <tr><td class="num">x̄</td><td>ایکس‌بار</td><td>میانگین (نمونه)؛ همان کار μ را می‌کند</td></tr>
+  <tr><td class="num">σ</td><td>سیگما (کوچک)</td><td>انحراف معیار؛ <span class="l">σ²</span> واریانس است</td></tr>
+  <tr><td class="num">s</td><td>اِس</td><td>انحراف معیار نمونه</td></tr>
+  <tr><td class="num">Σ</td><td>سیگما (بزرگ)</td><td><strong>جمع بزن</strong> (درس 5). با σ کوچک اشتباه نکنید!</td></tr>
+  <tr><td class="num">≈</td><td>تقریباً برابر</td><td>جواب گرد شده</td></tr>
+  <tr><td class="num">±</td><td>به‌اضافه و منها</td><td><span class="l">μ ± σ</span> یعنی از <span class="l">μ − σ</span> تا <span class="l">μ + σ</span></td></tr>
+  <tr><td class="num">X → Y</td><td>اگر X آنگاه Y</td><td>یک قاعدهٔ انجمنی</td></tr>
+  <tr><td class="num">X ∪ Y</td><td>X و Y با هم</td><td>در <span class="l">count(X ∪ Y)</span>: سبدهایی که هر دو را دارند</td></tr>
+</table></div>
+
+<h2><span class="qn">3</span>اندیس: شمارهٔ داده</h2>
+<p>وقتی چند داده داریم، به هر کدام یک شماره می‌دهیم که پایین حرف نوشته می‌شود:</p>
+<div class="f">x<sub>1</sub> = 70 , x<sub>2</sub> = 75 , x<sub>3</sub> = 80 , x<sub>4</sub> = 85 , x<sub>5</sub> = 90<small>x<sub>i</sub> یعنی «هر کدام از این‌ها»؛ i می‌تواند 1، 2، … تا n باشد</small></div>
+<p>پس <span class="l">x<sub>3</sub> − μ = 80 − 80 = 0</span>. اندیس <strong>از 1</strong> شروع می‌شود. در درس 6 شمارش از صفر را هم می‌بینید، با نماد کروشه: <span class="l">x[0]</span>.</p>
+
+<h2><span class="qn">4</span>خط کسری یعنی «اول بالا و پایین را جدا حساب کن»</h2>
+<div class="f">z = <span class="fr"><i>x − μ</i><i>σ</i></span><small>خط کسری مثل پرانتز عمل می‌کند: اول کل صورت، بعد تقسیم بر کل مخرج</small></div>
+
+<h2><span class="qn">5</span>جایگزینی در چهار قدم</h2>
+<ol class="trace">
+  <li>فرمول را بنویسید: <span class="l">z = (x − μ) / σ</span></li>
+  <li>بگویید هر حرف چیست: <span class="l">x = 90</span>، <span class="l">μ = 80</span>، <span class="l">σ = 5</span></li>
+  <li>حرف‌ها را با عدد عوض کنید و <strong>پرانتزها را نگه دارید</strong>: <span class="l">z = (90 − 80) / 5</span></li>
+  <li>با ترتیب عملیات حساب کنید: <span class="l">10 / 5 = 2</span>. پس 90، دو انحراف معیار بالاتر از میانگین است.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">مهم: عدد منفی را در پرانتز بگذارید</span>
+  اگر <span class="l">x = 70</span> و <span class="l">μ = 80</span> باشد، <span class="l">(x − μ)² = (70 − 80)² = (−10)² = 100</span>. بدون پرانتز ممکن است اشتباهاً <span class="l">−10² = −100</span> بنویسید (درس 3).
+</div>
+
+<h2>تمرین 1: کدام نماد؟</h2>
+<div class="exercise" data-kind="match" data-choices="mu:μ|sig:σ|Sig:Σ|n:n|xi:xᵢ">
+  <p class="q">هر توضیح را به نماد درستش وصل کنید.</p>
+  <div class="match-row" data-answer="mu"><span>میانگین جامعه</span><p class="why">میو.</p></div>
+  <div class="match-row" data-answer="Sig"><span>«همه را جمع بزن»</span><p class="why">سیگمای بزرگ.</p></div>
+  <div class="match-row" data-answer="sig"><span>انحراف معیار</span><p class="why">سیگمای کوچک.</p></div>
+  <div class="match-row" data-answer="n"><span>تعداد داده‌ها</span><p class="why">اِن.</p></div>
+  <div class="match-row" data-answer="xi"><span>دادهٔ شمارهٔ i</span><p class="why">ایکسِ آی.</p></div>
+</div>
+
+<h2>تمرین 2: جایگزینی</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">چهار قدم را روی کاغذ بنویسید، بعد جواب را وارد کنید.</p>
+  <div class="num-row" data-answer="-1.5"><span><span class="l">z = (x − μ)/σ</span> با <span class="l">x = 62, μ = 68, σ = 4</span></span><p class="why"><span class="l">(62 − 68)/4 = −6/4 = −1.5</span></p></div>
+  <div class="num-row" data-answer="0.6"><span><span class="l">support = count(X∪Y)/N</span> با <span class="l">count = 3, N = 5</span></span><p class="why"><span class="l">3/5 = 0.6</span></p></div>
+  <div class="num-row" data-answer="1.25"><span><span class="l">lift = confidence / support(Y)</span> با <span class="l">0.75</span> و <span class="l">0.6</span></span><p class="why"><span class="l">0.75/0.6 = 75/60 = 1.25</span></p></div>
+  <div class="num-row" data-answer="25"><span><span class="l">(x<sub>2</sub> − μ)²</span> با <span class="l">x<sub>2</sub> = 75, μ = 80</span></span><p class="why"><span class="l">(75 − 80)² = (−5)² = 25</span></p></div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="sub,order" data-goal="8"></div>
+
+<h2>معیار پایان درس 4</h2>
+<details class="recall">
+  <summary>چهار قدم جایگزینی و فرق σ و Σ را از حفظ بنویسید. بعد باز کنید</summary>
+  <p><span class="qn">1</span>فرمول را بنویس. 2. بگو هر حرف چیست. 3. با پرانتز جایگزین کن. 4. با ترتیب عملیات حساب کن. σ (کوچک) = انحراف معیار؛ Σ (بزرگ) = جمع بزن. x<sub>i</sub> = دادهٔ شمارهٔ i، از 1.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-04.md</code>: سه فرمول دورهٔ ml را به فارسی بنویسید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>، فصل 2 «The Language of Algebra»: بخش‌های متغیر، عبارت و محاسبهٔ عبارت با جایگزینی.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> هر نمادی در اسلایدهای درس دیدید که اینجا نیست، عکسش را بفرستید تا به <a href="../reference/symbols.html">برگهٔ نمادها</a> اضافه‌اش کنم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e، فصل 2</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0003-squares-and-roots.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0005-sigma.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

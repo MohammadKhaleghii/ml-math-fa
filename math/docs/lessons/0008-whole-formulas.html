@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرمول‌های کامل، از اول تا آخر</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 8 از 11 · حدود 35 دقیقه · ریاضی برای یادگیری ماشین · مرور ترکیبی</p>
+<h1>فرمول‌های کامل:<br>واریانس، انحراف معیار، z و lift</h1>
+<p class="lede">این درس همهٔ مهارت‌های قبلی را کنار هم می‌گذارد. در پایان باید بتوانید هر محاسبهٔ دورهٔ ml را با یک دستور ثابت پنج‌قدمی، از اول تا آخر، با دست انجام دهید و جوابتان را خودتان چک کنید.</p>
+
+<p class="used">درس‌های 4 تا 8 دورهٔ ml: هر جا عددی باید حساب شود.</p>
+
+<h2><span class="qn">1</span>دستور پنج‌قدمی برای هر فرمول</h2>
+<ol class="trace">
+  <li><strong>فرمول را بنویس.</strong> از <a href="../reference/symbols.html">برگهٔ نمادها</a> یا اسلاید.</li>
+  <li><strong>بگو هر حرف چیست</strong> و چه عددی جایش می‌نشیند (درس 4).</li>
+  <li><strong>اگر Σ دارد، جدول بکش</strong>: یک ستون برای هر قدم (درس 5).</li>
+  <li><strong>با ترتیب عملیات حساب کن</strong>: پرانتز، توان، ضرب و تقسیم، جمع و تفریق (درس 1). منفی‌ها را در پرانتز نگه دار.</li>
+  <li><strong>جواب را چک کن</strong> با «آزمون عقل سلیم» (بخش 3).</li>
+</ol>
+
+<h2><span class="qn">2</span>یک مثال کامل: واریانس و انحراف معیار</h2>
+<p>داده‌ها: <span class="l">2, 4, 6, 8</span></p>
+<p><strong>قدم 1 و 2:</strong> <span class="l">σ² = (1/n) Σ (x<sub>i</sub> − μ)²</span>، با <span class="l">n = 4</span>. اول μ لازم است: <span class="l">μ = (2+4+6+8)/4 = 20/4 = 5</span> (درس 6).</p>
+<p><strong>قدم 3، جدول:</strong></p>
+<div class="table-wrap"><table>
+  <tr><th class="num">x<sub>i</sub></th><th class="num">x<sub>i</sub> − 5</th><th class="num">(x<sub>i</sub> − 5)²</th></tr>
+  <tr><td class="num">2</td><td class="num">−3</td><td class="num">9</td></tr>
+  <tr><td class="num">4</td><td class="num">−1</td><td class="num">1</td></tr>
+  <tr><td class="num">6</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td class="num">8</td><td class="num">3</td><td class="num">9</td></tr>
+  <tr><td class="num"><strong>20</strong></td><td class="num"><strong>0</strong> ✓</td><td class="num"><strong>20</strong></td></tr>
+</table></div>
+<p><strong>قدم 4:</strong> <span class="l">σ² = 20/4 = 5</span> و <span class="l">σ = √5 ≈ 2.24</span> (بین 2 و 3، چون <span class="l">4 &lt; 5 &lt; 9</span>). نسخهٔ نمونه: <span class="l">s² = 20/3 ≈ 6.67</span> و <span class="l">s ≈ 2.58</span>.</p>
+<p><strong>قدم 5:</strong> ستون وسط جمعش صفر شد ✓؛ واریانس مثبت است ✓؛ σ از بزرگ‌ترین فاصله (3) کمتر و از کوچک‌ترین (1) بیشتر است ✓.</p>
+
+<h2><span class="qn">3</span>آزمون عقل سلیم: جوابی که نمی‌تواند درست باشد</h2>
+<div class="table-wrap"><table>
+  <tr><th>کمیت</th><th>باید…</th><th>اگر نبود، احتمالاً…</th></tr>
+  <tr><td><span class="l">Σ(x<sub>i</sub> − μ)</span></td><td>دقیقاً صفر باشد</td><td>μ اشتباه است</td></tr>
+  <tr><td>واریانس و انحراف معیار</td><td>صفر یا مثبت باشد</td><td>یک توان دو را منفی نوشته‌اید (<span class="l">−5²</span>)</td></tr>
+  <tr><td>σ (جامعه)</td><td>بین کوچک‌ترین و بزرگ‌ترین فاصله از میانگین باشد</td><td>جذر را فراموش کرده‌اید، یا بر n تقسیم نکرده‌اید</td></tr>
+  <tr><td>میانگین و میانه</td><td>بین کمینه و بیشینه باشند</td><td>اشتباه در جمع یا مرتب کردن</td></tr>
+  <tr><td>z</td><td>برای داده‌های بالای میانگین مثبت، پایین منفی</td><td>جای x و μ عوض شده</td></tr>
+  <tr><td>support و confidence</td><td>بین 0 و 1 باشند</td><td>صورت و مخرج جابه‌جا شده</td></tr>
+</table></div>
+
+<h2><span class="qn">4</span>درصد از روی منحنی نرمال</h2>
+<p>در درس 6 دورهٔ ml: 68% داده‌ها درون ±1σ هستند. چند درصد <strong>بالای</strong> <span class="l">μ + σ</span> است؟ منحنی متقارن است، پس بقیه (32%) نصف می‌شود:</p>
+<div class="f">(100 − 68) ÷ 2 = 16 %<small>همین کار برای ±2σ: (<span class="l">100 − 95</span>) ÷ 2 = 2.5% در هر طرف</small></div>
+
+<h2>تمرین 1: یک مسئلهٔ کامل</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">داده‌ها: <span class="l">2, 4, 4, 5, 7, 9</span> (جامعه). جدول بکشید و پنج قدم را بروید. تا دو رقم اعشار.</p>
+  <div class="num-row" data-answer="5.1667" data-tol="0.01"><span>μ</span><p class="why"><span class="l">31/6 ≈ 5.17</span></p></div>
+  <div class="num-row" data-answer="30.8333" data-tol="0.05"><span class="l">Σ (x<sub>i</sub> − μ)²</span><p class="why">با μ ≈ 5.17: <span class="l">10.03 + 1.36 + 1.36 + 0.03 + 3.36 + 14.69 ≈ 30.83</span>. میان‌بر: <span class="l">Σx² − n·μ² = 191 − 6 × 5.1667² ≈ 30.83</span>.</p></div>
+  <div class="num-row" data-answer="5.1389" data-tol="0.01"><span>σ²</span><p class="why"><span class="l">30.83/6 ≈ 5.14</span></p></div>
+  <div class="num-row" data-answer="2.2669" data-tol="0.01"><span>σ</span><p class="why"><span class="l">√5.14 ≈ 2.27</span></p></div>
+  <div class="num-row" data-answer="1.691" data-tol="0.02"><span>z برای <span class="l">x = 9</span></span><p class="why"><span class="l">(9 − 5.17)/2.27 ≈ 1.69</span></p></div>
+</div>
+<div class="exercise" data-kind="num">
+  <p class="q">قاعدهٔ انجمنی: X در 4 سبد از 10 است، Y در 5 سبد، و X و Y با هم در 3 سبد.</p>
+  <div class="num-row" data-answer="0.3"><span>support = count(X∪Y) / N</span><p class="why"><span class="l">3/10 = 0.3</span></p></div>
+  <div class="num-row" data-answer="0.75"><span>confidence = count(X∪Y) / count(X)</span><p class="why"><span class="l">3/4 = 0.75</span></p></div>
+  <div class="num-row" data-answer="1.5"><span>lift = confidence / support(Y)</span><p class="why"><span class="l">support(Y) = 5/10 = 0.5</span>؛ <span class="l">0.75/0.5 = 1.5</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">کسی برای انحراف معیار <span class="l">−3.2</span> به دست آورده است. محتمل‌ترین اشتباه کدام است؟</p>
+  <div class="options">
+    <button data-correct data-why="انحراف معیار جذر یک مجموع از توان‌های دو است؛ نمی‌تواند منفی باشد.">یک توان دو را منفی حساب کرده است</button>
+    <button data-why="تقسیم بر n−1 هم جواب مثبت می‌دهد.">به‌جای n بر n−1 تقسیم کرده است</button>
+    <button data-why="میانه نقشی در این فرمول ندارد.">میانه را به‌جای میانگین گذاشته است</button>
+    <button data-why="اشتباه در جمع هم جواب منفی نمی‌دهد چون همهٔ جمله‌ها مثبت‌اند.">داده‌ها را مرتب نکرده است</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان ترکیبی</h2>
+<p>همهٔ نوع‌ها قاطی‌اند. این عمداً سخت‌تر است و همین سختی یادگیری را ماندگار می‌کند. هدف: <strong>10 درست پشت سر هم</strong>.</p>
+<div class="drill" data-types="neg,order,frac,pct,sq,sqrt,sub,sigma,mean,median,interp,abs,z" data-goal="10"></div>
+
+<h2>معیار پایان دوره</h2>
+<details class="recall">
+  <summary>دستور پنج‌قدمی و سه آزمون عقل سلیم را از حفظ بنویسید. بعد باز کنید</summary>
+  <p>فرمول ← معنای هر حرف ← جدول اگر Σ دارد ← ترتیب عملیات با پرانتز ← آزمون عقل سلیم. <span class="l">Σ(x − μ) = 0</span>؛ واریانس و σ هرگز منفی نیستند؛ support و confidence بین 0 و 1اند.</p>
+</details>
+<p>10 جواب درست پشت سر هم در تمرین ترکیبی، و برگهٔ <code>math/work/lesson-08.md</code>. بعد برگردید به <a href="../../../ml/docs/lessons/0005-center-and-spread.html">درس 5 دورهٔ ml</a>؛ حالا باید راحت‌تر باشد.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openintro.org/book/os/">OpenIntro Statistics</a>، فصل 2: مثال‌های محاسبهٔ واریانس و انحراف معیار. با دستور پنج‌قدمی دنبالشان کنید.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> هر محاسبه‌ای از دورهٔ ml را که گیر کردید، عکسش را بفرستید تا قدم‌به‌قدم ببینیم کدام مهارت این دوره را باید تمرین کنید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openintro.org/book/os/">OpenIntro Statistics, 4th ed., فصل 2</a></li>
+  <li id="s2"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0007-number-line.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a> · <a href="../reference/roadmap.html">نقشهٔ دوره</a></span>
+  <span><a href="0009-proportions-and-weighted-average.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

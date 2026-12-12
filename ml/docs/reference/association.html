@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ قواعد انجمنی</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · درس 4 · اسلایدهای 55، 56 و 72</p>
+<h1>برگهٔ قواعد انجمنی</h1>
+<div class="grid-2">
+  <div class="f">support = <span class="fr"><i>count(X ∪ Y)</i><i>N</i></span><small>با هم چقدر دیده می‌شوند</small></div>
+  <div class="f">confidence = <span class="fr"><i>count(X ∪ Y)</i><i>count(X)</i></span><small>از سبدهای X، چند درصد Y دارند · متقارن نیست</small></div>
+  <div class="f">lift = <span class="fr"><i>confidence(X→Y)</i><i>support(Y)</i></span><small>بیشتر از 1: مثبت · 1: مستقل · کمتر از 1: منفی · متقارن است</small></div>
+  <div class="card"><h3>Apriori</h3><p>هر زیرمجموعهٔ یک مجموعهٔ پرتکرار، پرتکرار است. پس اگر مجموعه‌ای از حداقل support کمتر بود، هیچ مجموعهٔ بزرگ‌تری که آن را در بر دارد را نشمار. آخر کار قاعده‌ها را با حداقل confidence فیلتر کن و با lift بسنج.</p></div>
+</div>
+
+<h2>پنج تراکنش اسلاید 56 و همهٔ جواب‌ها</h2>
+<div class="table-wrap"><table>
+  <tr><th>قاعده</th><th class="num">support</th><th class="num">confidence</th><th class="num">lift</th></tr>
+  <tr><td class="num">{Diaper} → {Beer}</td><td class="num">3/5 = 0.6</td><td class="num">3/4 = 0.75</td><td class="num">1.25</td></tr>
+  <tr><td class="num">{Beer} → {Diaper}</td><td class="num">3/5 = 0.6</td><td class="num">3/3 = 1.0</td><td class="num">1.25</td></tr>
+  <tr><td class="num">{Bread} → {Milk}</td><td class="num">3/5 = 0.6</td><td class="num">3/4 = 0.75</td><td class="num">≈ 0.94</td></tr>
+  <tr><td class="num">{Milk} → {Coke}</td><td class="num">2/5 = 0.4</td><td class="num">2/4 = 0.5</td><td class="num">1.25</td></tr>
+  <tr><td class="num">{Milk, Diaper} → {Beer}</td><td class="num">2/5 = 0.4</td><td class="num">2/3 ≈ 0.67</td><td class="num">≈ 1.11</td></tr>
+  <tr><td class="num">{Diaper, Beer} → {Milk}</td><td class="num">2/5 = 0.4</td><td class="num">2/3 ≈ 0.67</td><td class="num">≈ 0.83</td></tr>
+</table></div>
+<p class="cap">شمارش‌ها: Bread=4، Milk=4، Diaper=4، Beer=3، Coke=2، Eggs=1، از N=5.</p>
+
+<div class="widget" data-widget="assoc" data-x="Bread" data-y="Milk" data-tx="Bread, Milk
+Bread, Diaper, Beer, Eggs
+Milk, Diaper, Beer, Coke
+Bread, Milk, Diaper, Beer
+Bread, Milk, Diaper, Coke"></div>
+<p class="cap">confidence بالا با lift کمتر از 1 یعنی Y خودش رایج است، نه اینکه X کمکی کند. قاعده فقط هم‌رخدادی است، نه علت. درس: <a href="../lessons/0004-association-rules.html">0004</a></p>
+</main>
+<script src="../assets/assoc.js"></script>
+</body>
+</html>

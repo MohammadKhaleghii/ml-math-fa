@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ وظایف</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .tree { display: grid; gap: .5rem; margin: 1rem 0; }
+  .tree div { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .6rem .9rem; }
+  .tree .q { font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · درس 3 · اسلایدهای 46 تا 62</p>
+<h1>برگهٔ وظایف: این مسئله از چه نوعی است؟</h1>
+
+<h2>درخت تصمیم سه‌پرسشی</h2>
+<div class="tree">
+  <div><span class="q"><span class="qn">1</span>متغیر هدف داریم؟</span> نه ← <strong>بدون نظارت</strong>: شباهت؟ خوشه‌بندی · هم‌رخدادی؟ قواعد انجمنی · غیرعادی بودن؟ تشخیص ناهنجاری</div>
+  <div><span class="q"><span class="qn">2</span>اگر داریم (با نظارت): هدف عدد پیوسته است؟</span> «2.5 معنا دارد؟» بله ← <strong>رگرسیون</strong> · نه ← <strong>طبقه‌بندی</strong></div>
+  <div><span class="q"><span class="qn">3</span>دربارهٔ آینده است؟</span> بله ← <strong>پیش‌بینی</strong> (از جنس رگرسیون یا طبقه‌بندی)</div>
+</div>
+
+<div class="table-wrap"><table>
+  <tr><th>وظیفه</th><th>نوع</th><th>خروجی</th><th>مثال</th><th>روش نمونه</th></tr>
+  <tr><td>توصیف</td><td>هدف، نه نوع مسئله</td><td>الگوی قابل فهم</td><td>درخت تصمیم بیماری قلبی</td><td>درخت تصمیم</td></tr>
+  <tr><td>رگرسیون (= estimation)</td><td>با نظارت</td><td>عدد پیوسته</td><td>قیمت خانه، معدل</td><td>رگرسیون خطی</td></tr>
+  <tr><td>طبقه‌بندی</td><td>با نظارت</td><td>دسته</td><td>اسپم، تقلب</td><td>درخت تصمیم، رگرسیون لجستیک، SVM</td></tr>
+  <tr><td>پیش‌بینی</td><td>با نظارت</td><td>عدد یا دسته در آینده</td><td>قیمت سهام سه ماه بعد</td><td>همان‌ها + سری زمانی</td></tr>
+  <tr><td>خوشه‌بندی</td><td>بدون نظارت</td><td>گروه‌ها</td><td>بخش‌بندی مشتری</td><td>k-means</td></tr>
+  <tr><td>انجمنی</td><td>بدون نظارت</td><td>اگر X آنگاه Y</td><td>سبد خرید</td><td>Apriori</td></tr>
+  <tr><td>تشخیص ناهنجاری</td><td>معمولاً بدون نظارت</td><td>رکوردهای غیرعادی</td><td>تقلب، کنترل کیفیت</td><td>3σ، IQR</td></tr>
+</table></div>
+
+<div class="grid-2">
+  <div class="card"><h3>دو فهرست اسلایدها</h3><p>ص 47 (Larose): شش وظیفهٔ بالا بدون ناهنجاری. ص 57 (Tan): <em>مدل‌سازی پیش‌بینانه</em> = رگرسیون + طبقه‌بندی + پیش‌بینی؛ تحلیل خوشه؛ تحلیل انجمنی؛ تشخیص ناهنجاری.</p></div>
+  <div class="card"><h3>دام‌ها</h3><ul><li>رگرسیون لجستیک روش <strong>طبقه‌بندی</strong> است.</li><li>کد استان عدد است ولی دسته‌ای است.</li><li>«estimation» در ص 53 = رگرسیون.</li></ul></div>
+</div>
+
+<h2>بیش‌برازش در یک نگاه</h2>
+<div class="table-wrap"><table>
+  <tr><th>نشانه</th><th>علت</th><th>راه‌حل</th></tr>
+  <tr><td>دقت آموزش خیلی بیشتر از دقت آزمون</td><td>مدل پیچیده؛ دادهٔ کم یا غیرنماینده</td><td>سنجش روی دادهٔ دیده‌نشده؛ اعتبارسنجی؛ منظم‌سازی؛ مدل ساده‌تر؛ دادهٔ بیشتر</td></tr>
+</table></div>
+<p>تقسیم داده: <strong>آموزش</strong> (یاد گرفتن) · <strong>اعتبارسنجی</strong> (تنظیم) · <strong>آزمون</strong> (سنجش نهایی؛ بدون رکورد تکراری با آموزش). <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google MLCC</a></p>
+<p>چالش‌های دیگر (ص 60): کلان‌داده · هزینهٔ مقیاس · حریم خصوصی و امنیت.</p>
+<p class="cap">درس: <a href="../lessons/0003-data-mining-tasks.html">0003</a></p>
+</main>
+</body>
+</html>

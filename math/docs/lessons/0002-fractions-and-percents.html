@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کسر، اعشار و درصد</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .bar { direction: ltr; display: flex; height: 2rem; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; margin: .8rem 0; }
+  .bar span { flex: 1; border-right: 1px solid var(--ink); }
+  .bar span:last-child { border-right: 0; }
+  .bar .f { background: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 2 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>کسر، اعشار و درصد:<br>سه شکل از یک عدد</h1>
+<p class="lede">در پایان این درس باید بتوانید هر کسری مثل <span class="l">3/5</span> را به اعشار (<span class="l">0.6</span>) و درصد (<span class="l">60%</span>) تبدیل کنید، بگویید «a از b چند درصد است»، و بگویید یک عدد «چند برابر» دیگری است.</p>
+
+<p class="used">درس 4 دورهٔ ml: <span class="l">support = 3/5 = 0.6</span> و <span class="l">confidence = 3/4 = 0.75</span>، و lift یعنی «چند برابر» (<span class="l">0.75 ÷ 0.6 = 1.25</span>). درس 6: «68% داده‌ها» و «16% بالای میانگین به‌اضافهٔ یک انحراف معیار».</p>
+
+<h2><span class="qn">1</span>کسر یعنی تقسیم</h2>
+<p><span class="l">3/5</span> یعنی «یک چیز را 5 قسمت کن و 3 قسمتش را بردار». همچنین یعنی <span class="l">3 ÷ 5</span>.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="bar" aria-label="نوار 5 قسمتی که 3 قسمتش پر است"><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span></div>
+<p>عدد بالا را <strong>صورت</strong> و عدد پایین را <strong>مخرج</strong> می‌گویند. در دورهٔ ml معمولاً صورت «چندتا» است و مخرج «از چندتا»: «3 سبد از 5 سبد».</p>
+
+<h2><span class="qn">2</span>کسر ← اعشار</h2>
+<p>صورت را بر مخرج تقسیم کنید. چند کسر رایج را حفظ کنید؛ در دورهٔ ml مدام تکرار می‌شوند:</p>
+<div class="table-wrap"><table>
+  <tr><th class="num">کسر</th><th class="num">اعشار</th><th class="num">درصد</th></tr>
+  <tr><td class="num">1/2</td><td class="num">0.5</td><td class="num">50%</td></tr>
+  <tr><td class="num">1/4 · 3/4</td><td class="num">0.25 · 0.75</td><td class="num">25% · 75%</td></tr>
+  <tr><td class="num">1/5 · 2/5 · 3/5 · 4/5</td><td class="num">0.2 · 0.4 · 0.6 · 0.8</td><td class="num">20% · 40% · 60% · 80%</td></tr>
+  <tr><td class="num">1/10</td><td class="num">0.1</td><td class="num">10%</td></tr>
+  <tr><td class="num">1/3 · 2/3</td><td class="num">≈ 0.333 · ≈ 0.667</td><td class="num">≈ 33.3% · ≈ 66.7%</td></tr>
+</table></div>
+<p class="cap">علامت <span class="l">≈</span> یعنی «تقریباً». <span class="l">1/3</span> اعشار بی‌پایان دارد (<span class="l">0.3333…</span>)، پس گرد می‌کنیم.</p>
+
+<h2><span class="qn">3</span>اعشار ↔ درصد</h2>
+<ul>
+  <li><strong>اعشار ← درصد:</strong> ضرب در 100. <span class="l">0.68 × 100 = 68%</span>.</li>
+  <li><strong>درصد ← اعشار:</strong> تقسیم بر 100. <span class="l">95% = 0.95</span>.</li>
+</ul>
+<p>«درصد» یعنی «از صد». 68% یعنی 68 از هر 100.</p>
+
+<h2><span class="qn">4</span>دو سؤال رایج درصد</h2>
+<div class="grid-2">
+  <div class="card"><h3>«a از b چند درصد است؟»</h3><p>اول کسر، بعد ضرب در 100:<br><span class="l">3 از 4 = 3/4 = 0.75 → 75%</span></p></div>
+  <div class="card"><h3>«p% از n چقدر است؟»</h3><p>درصد را اعشار کن و ضرب کن:<br><span class="l">16% از 200 = 0.16 × 200 = 32</span></p></div>
+</div>
+
+<h2><span class="qn">5</span>«چند برابر» و تقسیم اعشاری</h2>
+<p>«a چند برابر b است؟» یعنی <span class="l">a ÷ b</span>. اگر جواب بیشتر از 1 باشد، a بزرگ‌تر است؛ اگر کمتر از 1، کوچک‌تر.</p>
+<p><strong>ترفند تقسیم اعشاری:</strong> صورت و مخرج را در یک عدد ضرب کنید تا اعشار برود. جواب عوض نمی‌شود:</p>
+<div class="f">0.75 ÷ 0.6 = <span class="fr"><i>0.75 × 100</i><i>0.6 × 100</i></span> = <span class="fr"><i>75</i><i>60</i></span> = 1.25<small>این دقیقاً lift قاعدهٔ «پوشک ← آبجو» در درس 4 دورهٔ ml است: 1.25 برابر</small></div>
+<div class="callout good">
+  <span class="label">مقایسهٔ کسرها</span>
+  کدام بزرگ‌تر است، <span class="l">3/4</span> یا <span class="l">4/5</span>؟ هر دو را اعشار کنید: <span class="l">0.75</span> در برابر <span class="l">0.8</span>. پس <span class="l">4/5</span> بزرگ‌تر است. به همین دلیل در درس 4 دورهٔ ml، <span class="l">lift = 0.75 ÷ 0.8</span> کمتر از 1 شد.
+</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">16% داده‌ها بالای یک مرزند. به اعشار چند است؟</p>
+  <div class="options">
+    <button data-correct data-why="تقسیم بر 100: 16 ÷ 100 = 0.16.">صفر و شانزده صدم (0.16)</button>
+    <button data-why="این 1.6% است.">صفر و شانزده هزارم (0.016)</button>
+    <button data-why="این 160% است.">یک و شش دهم (1.6)</button>
+    <button data-why="درصد را باید بر 100 تقسیم کرد.">شانزده (16) بدون تغییر</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">نتیجهٔ <span class="l">0.5 ÷ 0.4</span> چه می‌گوید؟</p>
+  <div class="options">
+    <button data-correct data-why="5/4 = 1.25؛ بیشتر از 1، پس 0.5 بزرگ‌تر است.">0.5 یک‌وربع برابر 0.4 است</button>
+    <button data-why="جواب 1.25 است، نه 0.8.">0.5 هشت‌دهم 0.4 است</button>
+    <button data-why="تقسیم برابری نشان نمی‌دهد مگر جواب 1 باشد.">0.5 و 0.4 برابرند</button>
+    <button data-why="بزرگ‌تر از 1 یعنی صورت بزرگ‌تر است.">0.4 بزرگ‌تر از 0.5 است</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<p>کسری مثل <code><span class="l">3/4</span></code> یا اعشاری مثل <code>0.75</code> بنویسید. برای درصد فقط عدد را بنویسید (مثلاً <code>75</code>).</p>
+<div class="drill" data-types="frac,pct" data-goal="8"></div>
+
+<h2>معیار پایان درس 2</h2>
+<details class="recall">
+  <summary>سه تبدیل را از حفظ بنویسید، بعد باز کنید</summary>
+  <p>کسر ← اعشار: صورت ÷ مخرج. اعشار ← درصد: × 100. «a از b چند درصد»: <span class="l">a/b × 100</span>. «p% از n»: <span class="l">p/100 × n</span>. «چند برابر»: تقسیم؛ برای حذف اعشار صورت و مخرج را در 10 یا 100 ضرب کن.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-02.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>: فصل 4 «Fractions»، فصل 5 «Decimals» (تبدیل کسر به اعشار) و فصل 6 «Percents».
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر تقسیم با دست (مثلاً <span class="l">3 ÷ 8</span>) برایتان سخت است، در چت بگویید تا روش تقسیم طولانی را قدم‌به‌قدم نشانتان بدهم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e، فصل‌های 4 تا 6</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0001-negatives-and-order.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0003-squares-and-roots.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

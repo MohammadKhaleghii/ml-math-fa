@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ نمودار جعبه‌ای</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · درس 7 · اسلایدهای Fundamental ص 14 تا 29 · NIST Box Plot</p>
+<h1>برگهٔ چارک‌ها و نمودار جعبه‌ای</h1>
+
+<div class="grid-2">
+  <div class="card"><h3>روش الف: نیمه‌ها</h3><p>مرتب کن، میانه را بیاب، به دو نیمه تقسیم کن (n فرد: میانه در هیچ نیمه‌ای نیست). Q1 = میانهٔ نیمهٔ پایین، Q3 = میانهٔ نیمهٔ بالا.</p></div>
+  <div class="card"><h3>روش ب: درون‌یابی خطی</h3><p><span class="l">h = (n−1)·p</span>، شمارش از صفر. h صحیح: همان داده. وگرنه: <span class="l">x[i] + (h−i)·(x[i+1] − x[i])</span>. پیش‌فرض numpy، pandas و Excel QUARTILE.INC.</p></div>
+</div>
+<p class="cap">NIST: «روش واحد و پذیرفته‌شده‌ای وجود ندارد.» همیشه بنویسید کدام روش را به کار برده‌اید. <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm">NIST Percentiles</a></p>
+
+<div class="f">IQR = Q3 − Q1 &nbsp;&nbsp;·&nbsp;&nbsp; مرزها: Q1 − 1.5·IQR و Q3 + 1.5·IQR<small>پرت = بیرون از مرز · سبیل = تا دورترین دادهٔ درون مرز (نه تا خود مرز)</small></div>
+
+<h2>هفت قدم رسم</h2>
+<ol class="trace">
+  <li>مرتب کن.</li><li>میانه، Q1، Q3 (و نام روش).</li><li>IQR.</li><li>دو مرز.</li><li>علامت زدن پرت‌ها.</li><li>جعبه از Q1 تا Q3 و خط میانه.</li><li>سبیل تا دورترین دادهٔ غیرپرت؛ پرت‌ها به شکل نقطه.</li>
+</ol>
+
+<h2>دادهٔ اسلاید 20</h2>
+<div class="table-wrap"><table>
+  <tr><th>روش</th><th class="num">Q1</th><th class="num">Q2</th><th class="num">Q3</th><th class="num">IQR</th><th class="num">مرزها</th><th>پرت</th></tr>
+  <tr><td>الف</td><td class="num">30</td><td class="num">80</td><td class="num">150</td><td class="num">120</td><td class="num">−150 , 330</td><td>ندارد</td></tr>
+  <tr><td>ب</td><td class="num">37.5</td><td class="num">80</td><td class="num">145</td><td class="num">107.5</td><td class="num">−123.75 , 306.25</td><td>ندارد</td></tr>
+  <tr><td>اسلاید ✗</td><td class="num">35</td><td class="num">80</td><td class="num">140</td><td class="num">105</td><td class="num">—</td><td>—</td></tr>
+</table></div>
+
+<h2>خواندن شکل</h2>
+<div class="table-wrap"><table>
+  <tr><th>شکل</th><th>میانه</th><th>سبیل بلندتر</th><th>میانگین در برابر میانه</th></tr>
+  <tr><td>متقارن</td><td>وسط جعبه</td><td>برابر</td><td>تقریباً برابر</td></tr>
+  <tr><td>چوله به راست</td><td>نزدیک Q1</td><td>راست</td><td>میانگین بزرگ‌تر</td></tr>
+  <tr><td>چوله به چپ</td><td>نزدیک Q3</td><td>چپ</td><td>میانگین کوچک‌تر</td></tr>
+</table></div>
+<p>دامنه (max − min) به پرت‌ها حساس است؛ IQR مقاوم است. جعبهٔ کوچک یعنی داده‌ها فشرده‌اند.</p>
+
+<div class="widget" data-widget="stats" data-box data-values="5, 20, 30, 45, 60, 80, 100, 140, 150, 200, 240" data-presets="اسلاید 20:5 20 30 45 60 80 100 140 150 200 240|تمرین درس 7:1 3 4 5 6 7 8 9 30|پروژهٔ درس 8:120 85 150 95 110 130 90 105 140 100 115 2400 2300"></div>
+<p class="cap">درس: <a href="../lessons/0007-quartiles-and-boxplots.html">0007</a> · منبع اصلی: <a href="https://itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">NIST Box Plot</a></p>
+</main>
+<script src="../assets/stats.js"></script>
+</body>
+</html>

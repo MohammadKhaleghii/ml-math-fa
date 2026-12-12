@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد انجمنی</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 4 از 14 · حدود 30 دقیقه · اسلایدهای Introduction، ص 26، 55، 56 و 72</p>
+<h1>قواعد انجمنی:<br>support، confidence و lift با دست</h1>
+<p class="lede">در پایان این درس باید بتوانید از روی یک جدول کوچک تراکنش، سه معیار یک قاعدهٔ «اگر X آنگاه Y» را <strong>با دست</strong> حساب کنید و بگویید قاعده واقعاً ارزشمند است یا فقط به نظر می‌رسد. اسلایدها نام این معیارها را می‌آورند ولی تعریفشان نمی‌کنند.</p>
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  اگر محاسبه‌های این درس سخت است، اول این‌ها را از <a href="../../../math/docs/">دورهٔ ریاضی</a> بخوانید: <a href="../../../math/docs/lessons/0002-fractions-and-percents.html">درس 2: کسر، اعشار و درصد</a> · <a href="../../../math/docs/lessons/0004-reading-formulas.html">درس 4: خواندن فرمول</a>.
+</div>
+
+
+<div class="callout">
+  <span class="label">برای یادگیری ماشین</span>
+  قواعد انجمنی یک روش <strong>بدون نظارت</strong> است (درس 3): متغیر هدفی نیست و فقط دنبال اقلامی هستیم که با هم می‌آیند. الگوی کار، یعنی تعریف یک معیار، شمردن و سنجیدن در برابر حالت تصادفی، در ارزیابی مدل‌های جلسه‌های بعد هم تکرار می‌شود.
+</div>
+
+<h2><span class="qn">1</span>داده: پنج سبد خرید (اسلاید 56)</h2>
+<div class="table-wrap"><table>
+  <tr><th>تراکنش</th><th>اقلام</th></tr>
+  <tr><td>T1</td><td class="num">Bread, Milk</td></tr>
+  <tr><td>T2</td><td class="num">Bread, Diaper, Beer, Eggs</td></tr>
+  <tr><td>T3</td><td class="num">Milk, Diaper, Beer, Coke</td></tr>
+  <tr><td>T4</td><td class="num">Bread, Milk, Diaper, Beer</td></tr>
+  <tr><td>T5</td><td class="num">Bread, Milk, Diaper, Coke</td></tr>
+</table></div>
+<p>یک <strong>قاعدهٔ انجمنی</strong> به شکل <span class="l">X → Y</span> است، یعنی «اگر X در سبد باشد، Y هم هست». X را <strong>مقدم</strong> (<span class="en">antecedent</span>) و Y را <strong>تالی</strong> (<span class="en">consequent</span>) می‌گویند.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>سه معیار</h2>
+<p>تعریف‌ها از مقالهٔ اصلی Apriori و کتاب Tan است.<sup class="cite"><a href="#s2">2</a></sup><sup class="cite"><a href="#s3">3</a></sup> <span class="tag add">تکمیل</span></p>
+<div class="f">support(X→Y) = <span class="fr"><i>تعداد سبدهای شامل X و Y</i><i>N</i></span><small>پشتیبان: این دو چقدر <em>با هم</em> دیده می‌شوند؟ (N = تعداد کل سبدها)</small></div>
+<div class="f">confidence(X→Y) = <span class="fr"><i>تعداد سبدهای شامل X و Y</i><i>تعداد سبدهای شامل X</i></span><small>اطمینان: از سبدهایی که X دارند، چه سهمی Y هم دارند؟</small></div>
+<div class="f">lift(X→Y) = <span class="fr"><i>confidence(X→Y)</i><i>support(Y)</i></span><small>lift: دانستن X احتمال Y را چند برابر می‌کند، نسبت به وقتی که چیزی نمی‌دانیم؟</small></div>
+<ul>
+  <li><strong>lift بزرگ‌تر از 1:</strong> رابطهٔ مثبت. X احتمال Y را بیشتر می‌کند.</li>
+  <li><strong>lift برابر 1:</strong> X و Y مستقل‌اند.</li>
+  <li><strong>lift کوچک‌تر از 1:</strong> رابطهٔ منفی. X احتمال Y را کمتر می‌کند.</li>
+</ul>
+
+<h2><span class="qn">3</span>حل گام‌به‌گام: <span class="l">{Diaper} → {Beer}</span></h2>
+<ol class="trace">
+  <li>سبدهای شامل Diaper را بشمارید: T2، T3، T4، T5، یعنی <strong>4</strong>.</li>
+  <li>سبدهای شامل Beer: T2، T3، T4، یعنی <strong>3</strong>.</li>
+  <li>سبدهای شامل هر دو: T2، T3، T4، یعنی <strong>3</strong>.</li>
+  <li><span class="l">support = 3/5 = 0.6</span>: در 60% سبدها هر دو هستند.</li>
+  <li><span class="l">confidence = 3/4 = 0.75</span>: سه‌چهارم خریداران پوشک آبجو هم خریده‌اند.</li>
+  <li><span class="l">support(Beer) = 3/5 = 0.6</span>، پس <span class="l">lift = 0.75 / 0.6 = 1.25</span>. خرید پوشک احتمال خرید آبجو را 1.25 برابر می‌کند: رابطهٔ مثبت.</li>
+</ol>
+
+<h2><span class="qn">4</span>نکتهٔ مهم: confidence به‌تنهایی گمراه‌کننده است</h2>
+<p>قاعدهٔ <span class="l">{Bread} → {Milk}</span> را حساب کنید. نان در 4 سبد است و نان و شیر با هم در 3 سبد (T1، T4، T5)، پس <span class="l">confidence = 3/4 = 0.75</span>، به همان خوبی قاعدهٔ قبل. ولی شیر <em>به‌تنهایی</em> در 4 سبد از 5 است (<span class="l">support = 0.8</span>):</p>
+<div class="f">lift = 0.75 / 0.8 ≈ 0.94<small>کمتر از 1: خریداران نان کمی <strong>کمتر</strong> از بقیه شیر می‌خرند!</small></div>
+<p>این قاعده فقط به این دلیل اطمینان بالایی دارد که شیر در همهٔ سبدها زیاد است. به همین دلیل اسلاید 72 می‌گوید قدرت قاعده را با <strong>lift</strong> بسنجید.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="callout good">
+  <span class="label">دو ویژگی که باید بدانید</span>
+  <p><span class="qn">1</span><strong>confidence متقارن نیست:</strong> <span class="l">{Beer} → {Diaper}</span> اطمینان <span class="l">3/3 = 1</span> دارد ولی عکسش 0.75.</p>
+  <p><span class="qn">2</span><strong>lift و support متقارن‌اند:</strong> هر دو جهت قاعده lift برابر دارند (این‌جا 1.25)، چون <span class="l">lift = support(X∪Y) / (support(X)·support(Y))</span>.</p>
+</div>
+
+<h2><span class="qn">5</span>Apriori در یک پاراگراف</h2>
+<p>با چند صد کالا، تعداد قاعده‌های ممکن نجومی است. الگوریتم Apriori (Agrawal و Srikant، 1994) از یک ویژگی ساده استفاده می‌کند: <strong>اگر یک مجموعه پرتکرار باشد، همهٔ زیرمجموعه‌هایش هم پرتکرارند.</strong> برعکسش هم درست است: اگر مجموعه‌ای از حداقل support کمتر باشد، هیچ مجموعهٔ بزرگ‌تری که آن را در بر دارد لازم نیست شمرده شود.<sup class="cite"><a href="#s2">2</a></sup> پس اول مجموعه‌های یک‌عضوی پرتکرار پیدا می‌شوند، بعد دوعضوی‌ها، و همین‌طور ادامه. در آخر فقط قاعده‌هایی نگه داشته می‌شوند که از <strong>حداقل support</strong> و <strong>حداقل confidence</strong> عبور کنند (اسلاید 72).<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="callout warn">
+  <span class="label"><span class="tag warn">احتیاط</span> داستان پوشک و آبجو (اسلاید 55)</span>
+  این مثال معروف بیشتر افسانه است: ریشه‌ای واقعی دارد ولی جزئیاتش بعدها بزرگ‌تر از واقعیت تعریف شد.<sup class="cite"><a href="#s4">4</a></sup> مهم‌تر اینکه قاعدهٔ انجمنی فقط <strong>هم‌رخدادی</strong> را نشان می‌دهد، نه علت را (باور غلط 5، درس 2).
+</div>
+
+<h2><span class="qn">6</span>ماشین‌حساب: جواب‌هایتان را چک کنید</h2>
+<p>اول هر تمرین را با دست حل کنید، بعد اینجا چک کنید. می‌توانید تراکنش‌ها را عوض کنید یا سبدهای خودتان را بنویسید.</p>
+<div class="widget" data-widget="assoc" data-x="Diaper" data-y="Beer" data-tx="Bread, Milk
+Bread, Diaper, Beer, Eggs
+Milk, Diaper, Beer, Coke
+Bread, Milk, Diaper, Beer
+Bread, Milk, Diaper, Coke"></div>
+
+<h2>تمرین 1: با دست حساب کنید</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">قاعدهٔ <span class="l">{Milk} → {Coke}</span> روی همان پنج سبد. اعشاری یا کسری بنویسید (مثلاً 0.4 یا <span class="l">2/5</span>).</p>
+  <div class="num-row" data-answer="0.4"><span>support</span><p class="why">Milk و Coke با هم در T3 و T5 هستند: <span class="l">2/5 = 0.4</span>.</p></div>
+  <div class="num-row" data-answer="0.5"><span>confidence</span><p class="why">Milk در T1، T3، T4، T5 است، یعنی 4 سبد: <span class="l">2/4 = 0.5</span>.</p></div>
+  <div class="num-row" data-answer="1.25"><span>lift</span><p class="why">Coke در 2 سبد از 5 است، پس <span class="l">support(Coke) = 0.4</span> و <span class="l">lift = 0.5/0.4 = 1.25</span>.</p></div>
+</div>
+<div class="exercise" data-kind="num">
+  <p class="q">قاعدهٔ دوقلمی <span class="l">{Diaper, Beer} → {Milk}</span>. حالا X دو قلم دارد.</p>
+  <div class="num-row" data-answer="0.4"><span>support</span><p class="why">هر سه با هم در T3 و T4 هستند: <span class="l">2/5 = 0.4</span>.</p></div>
+  <div class="num-row" data-answer="0.667" data-tol="0.01"><span>confidence</span><p class="why">Diaper و Beer با هم در T2، T3، T4 هستند، یعنی 3 سبد: <span class="l">2/3 ≈ 0.667</span>.</p></div>
+  <div class="num-row" data-answer="0.833" data-tol="0.01"><span>lift</span><p class="why"><span class="l">support(Milk) = 4/5 = 0.8</span>، پس <span class="l">lift ≈ 0.667/0.8 ≈ 0.833</span>: رابطهٔ منفی.</p></div>
+</div>
+
+<h2>تمرین 2: تفسیر</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">قاعده‌ای confidence برابر 0.9 و lift برابر 0.95 دارد. چه نتیجه‌ای درست است؟</p>
+  <div class="options">
+    <button data-correct data-why="lift کمتر از 1 یعنی Y در حالت عادی هم پرتکرار است و X چیزی اضافه نمی‌کند.">Y خودش رایج است و X کمکی نمی‌کند</button>
+    <button data-why="confidence بالا بدون lift بیشتر از 1 چیزی ثابت نمی‌کند.">قاعدهٔ قوی و قابل اعتمادی کشف شده است</button>
+    <button data-why="هیچ معیار انجمنی علت را نشان نمی‌دهد.">X علت خریده شدن Y در سبدها است</button>
+    <button data-why="lift 0.95 نزدیک 1 است، نه نشانهٔ خطا.">در محاسبه حتماً اشتباهی رخ داده است</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">کدام معیار با عوض کردن جای X و Y تغییر می‌کند؟</p>
+  <div class="options">
+    <button data-correct data-why="مخرج confidence تعداد سبدهای X است؛ با عوض شدن جهت، مخرج عوض می‌شود.">confidence، چون مخرجش X است</button>
+    <button data-why="support فقط به سبدهای شامل هر دو بستگی دارد.">support، چون صورتش X است</button>
+    <button data-why="lift = support(X∪Y)/(support(X)·support(Y)) متقارن است.">lift، چون مخرجش Y است</button>
+    <button data-why="confidence تغییر می‌کند.">هیچ‌کدام، چون همه متقارن‌اند</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 4</h2>
+<details class="recall">
+  <summary>سه فرمول را از حفظ بنویسید و معنای lift کمتر از 1 را بگویید؛ بعد باز کنید</summary>
+  <p>support = تعداد(X و Y) / N · confidence = تعداد(X و Y) / تعداد(X) · lift = confidence / support(Y). lift کمتر از 1 یعنی X احتمال Y را کم می‌کند؛ confidence بالا ممکن است فقط به این دلیل باشد که Y خودش رایج است.</p>
+</details>
+<p>در <code>ml/work/lesson-04.md</code> شش سبد خرید دلخواه (مثلاً از خرید خانوادهٔ خودتان) بنویسید. دو قاعده انتخاب کنید و هر سه معیار را با دست حساب کنید، یکی با lift بیشتر از 1 و یکی با lift کمتر از 1. بعد با ماشین‌حساب چک کنید و برای من بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">اسلایدهای فصل «Association Analysis: Basic Concepts and Algorithms» کتاب Tan</a> (PDF رایگان در همین صفحه). همین پنج تراکنش آنجاست؛ تعریف support و confidence و ایدهٔ Apriori را دنبال کنید.
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> مثلاً «چرا lift متقارن است ولی confidence نه؟» یا «حداقل support را چطور انتخاب کنیم؟» را در چت بپرسید.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Introduction (فقط در اختیار دانشجویان درس)، ص 26، 55، 56 و 72</li>
+  <li id="s2"><a href="https://vldb.org/conf/1994/P487.PDF">Agrawal & Srikant — Fast Algorithms for Mining Association Rules (VLDB 1994)</a></li>
+  <li id="s3"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">Tan et al. — Introduction to Data Mining, 2nd ed., فصل Association Analysis</a></li>
+  <li id="s4"><a href="https://www.theregister.com/2006/08/15/beer_diapers/">The Register (2006) — Beer and diapers</a> · <a href="https://tdwi.org/Articles/2016/11/15/Beer-and-Diapers-Impossible-Correlation.aspx">TDWI (2016)</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span><a href="0003-data-mining-tasks.html">→ درس قبل</a> · مرجع: <a href="../reference/association.html">برگهٔ قواعد انجمنی</a></span>
+  <span><a href="0005-center-and-spread.html">درس بعد ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/assoc.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

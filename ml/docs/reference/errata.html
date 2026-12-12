@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرست اصلاحات اسلایدها</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">مرجع · همهٔ درس‌ها</p>
+<h1>فهرست اصلاحات اسلایدها</h1>
+<p class="lede">هر جا اسلاید با منبع معتبر نمی‌خواند. محتوای اصلی اسلایدها درست است؛ این‌ها استثناها هستند. «DT» یعنی اسلایدهای جلسهٔ Decision Tree. در امتحان، اگر روشی به سلیقهٔ استاد بستگی دارد (مثل چارک‌ها)، روش خودتان را صریح بنویسید.</p>
+
+<h2>اشتباه‌ها <span class="tag fix">اصلاح</span></h2>
+<div class="table-wrap"><table>
+  <tr><th>فایل، صفحه</th><th>اسلاید می‌گوید</th><th>درست</th><th>درس</th></tr>
+  <tr><td>Intro 15</td><td>Megatrends، 1984؛ «Delug»</td><td>1982؛ «Deluge»</td><td><a href="../lessons/0001-from-data-to-knowledge.html">1</a></td></tr>
+  <tr><td>Intro 53</td><td>«estimation»</td><td>رگرسیون (نام Larose)</td><td><a href="../lessons/0003-data-mining-tasks.html">3</a></td></tr>
+  <tr><td>Intro 47 و 57</td><td>دو فهرست وظایف بدون توضیح</td><td>نقشهٔ تطبیق در درس 3؛ «تشخیص ناهنجاری» فقط در 57 است</td><td><a href="../lessons/0003-data-mining-tasks.html">3</a></td></tr>
+  <tr><td>Intro 70</td><td>ارزیابی بدون تقسیم داده</td><td>تقسیم آموزش/آزمون لازم است (طبق CRISP-DM در مدل‌سازی)</td><td><a href="../lessons/0002-crisp-dm.html">2</a></td></tr>
+  <tr><td>Intro 72</td><td>قالب دودویی زیر «درک داده»</td><td>آماده‌سازی داده</td><td><a href="../lessons/0002-crisp-dm.html">2</a></td></tr>
+  <tr><td>Intro 17، 21، 60، 62، 64 تا 66</td><td>علامت‌های <code>**</code></td><td>باقی‌ماندهٔ Markdown؛ قرار بوده پررنگ شود</td><td>—</td></tr>
+  <tr><td>Fund. 4</td><td>فقط واریانس جامعه</td><td>واریانس نمونه (÷ n−1) هم لازم است</td><td><a href="../lessons/0005-center-and-spread.html">5</a></td></tr>
+  <tr><td>Fund. 4 و 11</td><td>انحراف معیار = «میانگین فاصله»</td><td>جذر میانگین مربع فاصله‌ها؛ در مثال 7.07 در برابر 6</td><td><a href="../lessons/0005-center-and-spread.html">5</a></td></tr>
+  <tr><td>Fund. 14 تا 29</td><td>میانه و روش چارک تعریف نشده</td><td>تعریف میانه؛ دو روش چارک</td><td><a href="../lessons/0005-center-and-spread.html">5</a>، <a href="../lessons/0007-quartiles-and-boxplots.html">7</a></td></tr>
+  <tr><td>Fund. 15، 19، 22، 26، 27</td><td>«middle 50»</td><td>«middle 50%»</td><td>—</td></tr>
+  <tr><td>Fund. 17</td><td>سبیل «بدون پرت‌ها» بدون تعریف قبلی پرت</td><td>ترتیب هفت‌قدمی</td><td><a href="../lessons/0007-quartiles-and-boxplots.html">7</a></td></tr>
+  <tr><td>Fund. 18</td><td>«Low Outliers = Q1 − 1.5×IQR»؛ پرت‌ها کمتر از Min</td><td>این فرمول مرز است؛ Min یعنی انتهای سبیل</td><td><a href="../lessons/0007-quartiles-and-boxplots.html">7</a></td></tr>
+  <tr><td>Fund. 20</td><td>Q1 = 35، Q3 = 140</td><td><span class="l">30/150</span> (روش الف) یا <span class="l">37.5/145</span> (روش ب، همان نمودار ص 21)</td><td><a href="../lessons/0007-quartiles-and-boxplots.html">7</a></td></tr>
+  <tr><td>Fund. 22 و 24</td><td>تکرار ص 14 و 15 و ص 19</td><td>محتوای تازه‌ای ندارند</td><td>—</td></tr>
+  <tr><td>DT 24</td><td>عنوان «Binary Attributes»، متن دربارهٔ ویژگی ترتیبی</td><td>ویژگی دودویی فقط دو مقدار دارد؛ متن مال ویژگی ترتیبی است</td><td><a href="../lessons/0010-decision-tree-structure.html">10</a></td></tr>
+  <tr><td>DT 25</td><td>گروه‌بندی (c): {Small, Large} | {Medium, Extra Large}</td><td>غیرمجاز؛ ترتیب را می‌شکند</td><td><a href="../lessons/0010-decision-tree-structure.html">10</a></td></tr>
+  <tr><td>DT 29</td><td>خطای طبقه‌بندی «فراوانی رایج‌ترین کلاس را می‌سنجد»</td><td>آن فراوانی <span class="l">max p<sub>i</sub></span> است؛ خطا <span class="l">1 − max p<sub>i</sub></span> است</td><td><a href="../lessons/0011-impurity-measures.html">11</a></td></tr>
+  <tr><td>DT 31</td><td>بیشینه <span class="l">1 − 1/n</span>، بدون گفتن برای کدام معیار</td><td>برای Gini و خطا؛ بیشینهٔ Entropy برابر <span class="l">log<sub>2</sub> n</span> است</td><td><a href="../lessons/0011-impurity-measures.html">11</a></td></tr>
+  <tr><td>DT 70</td><td>«err<sub>gen</sub>(Tree 1) &lt; err<sub>gen</sub>(Tree 2)» بدون N و Ω</td><td>بدون این دو عدد نتیجه‌ای نمی‌شود گرفت</td><td><a href="../lessons/0013-overfitting-and-pruning.html">13</a></td></tr>
+  <tr><td>DT 90 و 91</td><td>با N = 1000 درخت 1 بهتر است</td><td>عددهای خود اسلاید: درخت 2 بهتر است (0.11 در برابر 0.2025 و 0.12 در برابر 0.205)</td><td><a href="../lessons/0013-overfitting-and-pruning.html">13</a></td></tr>
+  <tr><td>DT 92 و 93</td><td>نتیجه‌گیری درهم</td><td>با N = 500: برای Ω = 0.5 درخت 2، برای Ω = 1 درخت 1؛ جواب به Ω بستگی دارد</td><td><a href="../lessons/0013-overfitting-and-pruning.html">13</a></td></tr>
+  <tr><td>DT 94 تا 99</td><td>Sports «2/5 و 3/5»؛ نوع خودرو دو فرزند 5 و 5؛ «با جنسیت برابر است»</td><td>Sports 4 رکورد (2 و 2)؛ نوع خودرو سه‌شاخه (3، 4، 3)؛ Gini وزنی 0.467 در برابر 0.48 جنسیت؛ سایز پیراهن 0.4</td><td><a href="../lessons/0012-choosing-the-best-split.html">12</a></td></tr>
+  <tr><td>DT 100 تا 114</td><td>A و B دو «ویژگی»؛ Entropy وزنی 1.228؛ gain و gain ratio منفی؛ Gini وزنی 0.63؛ «Gini بهتر است»</td><td>A و B دو شاخهٔ یک شکاف‌اند. Entropy وزنی 0.939، gain 0.061، split info 0.985، gain ratio 0.062، Gini وزنی 0.458، کاهش 0.042. gain هرگز منفی نیست</td><td><a href="../lessons/0012-choosing-the-best-split.html">12</a></td></tr>
+</table></div>
+
+<h2>درست، ولی با احتیاط <span class="tag warn">احتیاط</span></h2>
+<div class="table-wrap"><table>
+  <tr><th>فایل، صفحه</th><th>نکته</th><th>درس</th></tr>
+  <tr><td>Intro 27</td><td>تشخیص دروغ از چهره پشتوانهٔ علمی ضعیفی دارد</td><td><a href="../lessons/0003-data-mining-tasks.html">3</a></td></tr>
+  <tr><td>Intro 45</td><td>جملهٔ Knuth دربارهٔ سرعت کد است؛ CRISP-DM با درک کسب‌وکار شروع می‌شود، نه مدل‌سازی سریع</td><td><a href="../lessons/0002-crisp-dm.html">2</a></td></tr>
+  <tr><td>Intro 55</td><td>داستان پوشک و آبجو بیشتر افسانه است؛ قاعده علت را نشان نمی‌دهد</td><td><a href="../lessons/0004-association-rules.html">4</a></td></tr>
+  <tr><td>Intro 71</td><td>3σ فقط برای دادهٔ تقریباً نرمال؛ پوشاندن</td><td><a href="../lessons/0006-normal-and-z.html">6</a>، <a href="../lessons/0008-review-and-capstone.html">8</a></td></tr>
+  <tr><td>Fund. 23</td><td>«میانه وسط نباشد یعنی چوله» برای داده‌های کم فقط یک نشانه است</td><td><a href="../lessons/0007-quartiles-and-boxplots.html">7</a></td></tr>
+  <tr><td>DT 15</td><td>ریشه «مهم‌ترین ویژگی» نیست؛ فقط بهترین شکاف قدم اول الگوریتم حریصانه است</td><td><a href="../lessons/0010-decision-tree-structure.html">10</a></td></tr>
+  <tr><td>DT 5 تا 13</td><td>دادهٔ آزمون برای سنجش باید برچسب داشته باشد؛ «؟» در شکل یعنی به کار بردن مدل روی دادهٔ تازه. Precision، Recall و F1 در اسلاید نیستند و اضافه شده‌اند</td><td><a href="../lessons/0009-classification-and-evaluation.html">9</a></td></tr>
+  <tr><td>DT 67</td><td>اعتبارسنجی متقابل k‌تایی فقط نامش آمده؛ توضیح در درس اضافه شده</td><td><a href="../lessons/0013-overfitting-and-pruning.html">13</a></td></tr>
+  <tr><td>DT (الگوریتم‌ها)</td><td>MARS در اصل روش رگرسیون است، نه یک درخت تصمیم معمولی</td><td><a href="../lessons/0013-overfitting-and-pruning.html">13</a></td></tr>
+</table></div>
+</main>
+</body>
+</html>

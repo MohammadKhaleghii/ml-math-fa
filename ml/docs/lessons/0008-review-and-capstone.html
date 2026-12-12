@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروژهٔ کوچک و مرور ترکیبی</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 8 از 14 · حدود 45 دقیقه · مرور همهٔ درس‌ها · اسلاید 71 Introduction</p>
+<h1>پروژهٔ کوچک:<br>تراکنش مشکوک، از اول تا آخر</h1>
+<p class="lede">در این درس همه‌چیز را کنار هم می‌گذارید: یک مسئلهٔ واقعی را با مراحل CRISP-DM پیش می‌برید، آمار توصیفی را با دست حساب می‌کنید، و با عدد می‌بینید که چرا قاعدهٔ 3σ گاهی شکست می‌خورد و IQR نه. بعد یک آزمون ترکیبی از هر هشت درس می‌دهید.</p>
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  اگر محاسبه‌های این درس سخت است، اول این‌ها را از <a href="../../../math/docs/">دورهٔ ریاضی</a> بخوانید: <a href="../../../math/docs/lessons/0008-whole-formulas.html">درس 8: فرمول‌های کامل</a>.
+</div>
+
+
+<div class="callout">
+  <span class="label">چرا ترکیبی؟</span>
+  در امتحان و در کار واقعی کسی نمی‌گوید «این سؤال از درس 6 است». باید خودتان تشخیص بدهید کدام ابزار لازم است. پرسش‌های بخش آخر عمداً مخلوط‌اند. این کار، که «درهم‌آمیزی» (<span class="en">interleaving</span>) نام دارد، یادگیری را ماندگارتر می‌کند.
+</div>
+
+<h2><span class="qn">1</span>درک کسب‌وکار</h2>
+<p>بانکی می‌خواهد تراکنش‌های غیرعادی هر مشتری را برای بررسی دستی علامت بزند (همان مثال اسلاید 71).<sup class="cite"><a href="#s1">1</a></sup> هدف کسب‌وکار: <em>گرفتن تقلب، بدون اینکه کارمندها زیر هشدارهای اشتباه دفن شوند</em>. هدف داده‌کاوی: برای هر مشتری، تراکنش‌هایی را که نسبت به رفتار همیشگی‌اش «پرت» هستند پیدا کنیم.</p>
+<p><strong>نوع مسئله (درس 3):</strong> متغیر هدفی نداریم، چون هیچ تراکنشی برچسب «تقلب» ندارد. پس این <strong>تشخیص ناهنجاری بدون نظارت</strong> است.</p>
+
+<h2><span class="qn">2</span>درک داده</h2>
+<p>سیزده تراکنش آخر یک مشتری، به هزار تومان (دادهٔ ساختگی برای تمرین):</p>
+<div class="f">120, 85, 150, 95, 110, 130, 90, 105, 140, 100, 115, 2400, 2300</div>
+<p>با دست، یا دست‌کم مرتب‌سازی و چارک‌ها با دست، حساب کنید. بعد جواب‌ها را وارد کنید:</p>
+<div class="exercise" data-kind="num">
+  <p class="q">آمار توصیفی (درس 5 و 7). اول داده‌ها را مرتب کنید.</p>
+  <div class="num-row" data-answer="115"><span>میانه</span><p class="why">مرتب‌شده: <span class="l">85, 90, 95, 100, 105, 110, <b>115</b>, 120, 130, 140, 150, 2300, 2400</span>؛ عدد هفتم.</p></div>
+  <div class="num-row" data-answer="456.92" data-tol="0.1"><span>میانگین</span><p class="why"><span class="l">5940/13 ≈ 456.92</span>. حدود 4 برابر میانه: نشانهٔ چولگی شدید به راست.</p></div>
+  <div class="num-row" data-answer="100"><span>Q1 با روش ب (درون‌یابی)</span><p class="why"><span class="l">h = 12 × 0.25 = 3</span> ← <span class="l">x[3] = 100</span>.</p></div>
+  <div class="num-row" data-answer="140"><span>Q3 با روش ب</span><p class="why"><span class="l">h = 9</span> ← <span class="l">x[9] = 140</span>.</p></div>
+  <div class="num-row" data-answer="200"><span>مرز بالای IQR با روش ب</span><p class="why"><span class="l">IQR = 40</span>، پس <span class="l">140 + 60 = 200</span>.</p></div>
+</div>
+
+<h2><span class="qn">3</span>مدل‌سازی: دو روش، دو جواب</h2>
+<p>انحراف معیار جامعه را ماشین‌حساب زیر می‌دهد: <span class="l">σ ≈ 807.65</span>. حالا دو قاعده را مقایسه کنید:</p>
+<div class="table-wrap"><table>
+  <tr><th>روش</th><th>مرز بالا</th><th>تراکنش‌های علامت‌خورده</th></tr>
+  <tr><td>3σ (درس 6)</td><td class="num">456.92 + 3 × 807.65 ≈ 2879.9</td><td><strong>هیچ‌کدام</strong>؛ z تراکنش 2400 فقط حدود 2.41 است</td></tr>
+  <tr><td>IQR، روش الف (درس 7)</td><td class="num">145 + 1.5 × 47.5 = 216.25</td><td><strong>2300 و 2400</strong></td></tr>
+  <tr><td>IQR، روش ب (درس 7)</td><td class="num">140 + 1.5 × 40 = 200</td><td><strong>2300 و 2400</strong></td></tr>
+</table></div>
+<div class="callout bad">
+  <span class="label">چه اتفاقی افتاد؟ پوشاندن (masking)</span>
+  دو تراکنش بزرگ آن‌قدر σ را بزرگ کردند (از حدود 20 برای یازده تراکنش عادی به 808) که خودشان پشت آن پنهان شدند. قاعدهٔ 3σ روی همان داده‌ای ساخته شده که قرار است پرت‌هایش را پیدا کند. چارک‌ها به دو عدد بزرگ اهمیتی نمی‌دهند، پس IQR آن‌ها را می‌گیرد. این همان هشدار درس 6 است، حالا با عدد.
+</div>
+<div class="widget" data-widget="stats" data-box data-values="120, 85, 150, 95, 110, 130, 90, 105, 140, 100, 115, 2400, 2300" data-presets="دادهٔ پروژه:120 85 150 95 110 130 90 105 140 100 115 2400 2300|بدون دو تراکنش بزرگ:120 85 150 95 110 130 90 105 140 100 115"></div>
+<div class="widget" data-widget="z" data-mean="456.92" data-sd="807.65" data-x="2400"></div>
+
+<h2><span class="qn">4</span>ارزیابی و استقرار</h2>
+<ul>
+  <li><strong>ارزیابی (درس 2):</strong> آیا 2300 و 2400 واقعاً تقلب‌اند؟ مدل نمی‌تواند این را بگوید (باور غلط 5). کارمند بررسی می‌کند؛ شاید اجارهٔ ماهانه باشد. اگر بیشتر هشدارها اشتباه باشند، به مرحلهٔ 1 برمی‌گردیم و هدف را دقیق‌تر می‌کنیم، مثلاً «تراکنش بزرگ <em>و</em> در شهری تازه».</li>
+  <li><strong>استقرار:</strong> قاعده هر شب روی تراکنش‌های هر مشتری اجرا می‌شود، فهرست هشدار به داشبورد کارمندان می‌رود، و ماهانه بررسی می‌شود که نسبت هشدارهای درست افت نکرده باشد.</li>
+</ul>
+
+<h2><span class="qn">5</span>آزمون ترکیبی</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">1</span>«فهرست همهٔ دانشجوهایی که معدلشان زیر 12 است» از نظر درس 1 چیست؟</p>
+  <div class="options">
+    <button data-correct data-why="جواب از قبل در داده است و فقط با یک شرط بازیابی می‌شود.">پرس‌وجو و بازیابی، نه داده‌کاوی</button>
+    <button data-why="هیچ گروه تازه‌ای کشف نمی‌شود؛ شرط از قبل معلوم است.">خوشه‌بندی دانشجوها بر اساس معدل</button>
+    <button data-why="هیچ متغیر هدفی برای آینده حدس زده نمی‌شود.">طبقه‌بندی دانشجوها با یک مدل</button>
+    <button data-why="این فقط یک فهرست است، نه الگوی تحلیل‌شده.">کشف دانش تازه دربارهٔ دانشجوها</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">2</span>پر کردن ستون‌های خالی «سن» با میانهٔ سن‌ها در کدام مرحلهٔ CRISP-DM است؟</p>
+  <div class="options">
+    <button data-correct data-why="رسیدگی به مقادیر گمشده یعنی پاک‌سازی، که جزو آماده‌سازی است.">آماده‌سازی داده، بخش پاک‌سازی</button>
+    <button data-why="درک داده فقط کمبود را پیدا و گزارش می‌کند.">درک داده، بخش بررسی کیفیت</button>
+    <button data-why="مدل‌سازی روی دادهٔ آماده کار می‌کند.">مدل‌سازی، بخش ساختن مدل</button>
+    <button data-why="ارزیابی دربارهٔ نتیجهٔ مدل است.">ارزیابی، بخش سنجش نتیجه</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">3</span>حدس زدن «میزان مصرف برق فردای یک شهر به کیلووات‌ساعت» کدام وظیفه است؟</p>
+  <div class="options">
+    <button data-correct data-why="هدف عدد پیوسته است و دربارهٔ آینده؛ پیش‌بینی از جنس رگرسیون.">پیش‌بینی، از جنس رگرسیون</button>
+    <button data-why="خروجی دسته نیست؛ عدد پیوسته است.">پیش‌بینی، از جنس طبقه‌بندی</button>
+    <button data-why="متغیر هدف داریم، پس بدون نظارت نیست.">خوشه‌بندی، بدون هیچ نظارت</button>
+    <button data-why="هم‌رخدادی اقلام مطرح نیست.">قواعد انجمنی، بدون هیچ نظارت</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">4</span>قاعده‌ای confidence 0.8 و lift 1.0 دارد. یعنی:</p>
+  <div class="options">
+    <button data-correct data-why="lift = 1 یعنی X و Y مستقل‌اند؛ Y در 80% همهٔ سبدها هست.">X هیچ اطلاعی دربارهٔ Y نمی‌دهد</button>
+    <button data-why="confidence بالا بدون lift بیشتر از 1 رابطه نیست.">X قویاً خرید Y را پیش‌بینی می‌کند</button>
+    <button data-why="lift کمتر از 1 لازم بود.">X خرید Y را کمتر و کمتر می‌کند</button>
+    <button data-why="lift = 1 حالت کاملاً عادی است.">در شمارش سبدها اشتباهی رخ داده</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">5</span>برای داده‌های <span class="l">4, 4, 4, 4</span> انحراف معیار چند است؟</p>
+  <div class="options">
+    <button data-correct data-why="همهٔ فاصله‌ها از میانگین صفرند.">صفر، چون هیچ پراکندگی وجود ندارد</button>
+    <button data-why="میانگین 4 است، نه انحراف معیار.">چهار، چون همه برابر چهارند</button>
+    <button data-why="واریانس صفر است و جذرش هم صفر.">یک، چون واریانس برابر یک است</button>
+    <button data-why="با n = 4 به‌راحتی تعریف می‌شود.">تعریف‌نشده، چون داده‌ها تکراری‌اند</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">6</span>داده‌ای با <span class="l">z = −3.4</span> در یک توزیع تقریباً نرمال:</p>
+  <div class="options">
+    <button data-correct data-why="|z| بیشتر از 3 است؛ کمتر از 0.15% داده‌ها این‌قدر پایین‌اند.">بسیار پایین‌تر از معمول، احتمالاً پرت</button>
+    <button data-why="علامت منفی فقط یعنی پایین‌تر از میانگین؛ اندازه‌اش مهم است.">کمی پایین‌تر از میانگین، کاملاً عادی</button>
+    <button data-why="منفی یعنی پایین‌تر، نه بالاتر.">بسیار بالاتر از معمول، احتمالاً پرت</button>
+    <button data-why="z دقیقاً برای همین مقایسه است.">با z نمی‌شود دربارهٔ آن چیزی گفت</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">7</span>چرا نمودار جعبه‌ای میانه را نشان می‌دهد نه میانگین را؟</p>
+  <div class="options">
+    <button data-correct data-why="میانه و چارک‌ها مقاوم‌اند؛ پرت‌ها جابه‌جایشان نمی‌کنند.">چون میانه در برابر پرت‌ها مقاوم است</button>
+    <button data-why="هر دو به یک اندازه آسان حساب می‌شوند.">چون حساب کردن میانه ساده‌تر است</button>
+    <button data-why="میانگین هم همیشه وجود دارد.">چون میانگین گاهی تعریف‌نشده است</button>
+    <button data-why="در داده‌های چوله این دو فرق زیادی دارند.">چون میانه و میانگین همیشه برابرند</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q"><span class="qn">8</span>مدلی که روی دادهٔ آموزشی 100% دقت دارد، کدام قدم را حتماً لازم دارد؟</p>
+  <div class="options">
+    <button data-correct data-why="دقت کامل روی آموزش می‌تواند نشانهٔ بیش‌برازش باشد؛ فقط دادهٔ دیده‌نشده آن را نشان می‌دهد.">سنجش روی داده‌ای که در آموزش ندیده</button>
+    <button data-why="دقت آموزش دربارهٔ تعمیم چیزی نمی‌گوید.">استقرار فوری، چون مدل کامل است</button>
+    <button data-why="پیچیده‌تر کردن احتمال بیش‌برازش را بیشتر می‌کند.">پیچیده‌تر کردن مدل برای اطمینان بیشتر</button>
+    <button data-why="آموزش دوباره روی همان داده چیزی را نشان نمی‌دهد.">آموزش دوباره روی همان دادهٔ آموزشی</button>
+  </div>
+</div>
+
+<h2><span class="qn">6</span>شکار اشتباه اسلایدها</h2>
+<div class="exercise" data-kind="match" data-choices="ok:درست است|bad:اشتباه است">
+  <p class="q">هر جملهٔ اسلاید را ارزیابی کنید. توضیح هر مورد در <a href="../reference/errata.html">فهرست اصلاحات</a> هست.</p>
+  <div class="match-row" data-answer="bad"><span>«برای داده‌های ص 20، Q1 = 35 و Q3 = 140»</span><p class="why">30 و 150 با روش الف یا 37.5 و 145 با روش ب.</p></div>
+  <div class="match-row" data-answer="ok"><span>«95% داده‌های نرمال درون دو انحراف معیار از میانگین‌اند»</span><p class="why">دقیقش 95.45% است.</p></div>
+  <div class="match-row" data-answer="bad"><span>«انحراف معیار، میانگین فاصلهٔ داده‌ها از میانگین است»</span><p class="why">جذر میانگین مربع فاصله‌هاست؛ در مثال 7.07 در برابر 6.</p></div>
+  <div class="match-row" data-answer="bad"><span>«Low Outliers = Q1 − 1.5 × IQR»</span><p class="why">این مرز است، نه خود پرت‌ها.</p></div>
+  <div class="match-row" data-answer="ok"><span>«واریانس 50 و انحراف معیار 7.07» برای نمره‌های 70 تا 90</span><p class="why">با فرمول جامعه درست است.</p></div>
+  <div class="match-row" data-answer="bad"><span>«تبدیل تراکنش‌ها به قالب دودویی در مرحلهٔ درک داده»</span><p class="why">جزو آماده‌سازی داده است.</p></div>
+</div>
+
+<h2>معیار پایان دوره</h2>
+<p>در <code>ml/work/lesson-08.md</code> یک گزارش یک‌صفحه‌ای بنویسید: همین پروژه را برای دادهٔ خودتان (مثلاً هزینه‌های روزانهٔ یک ماه) با شش عنوان CRISP-DM. آمار توصیفی را با دست حساب کنید، 3σ و IQR را مقایسه کنید و بگویید کدام را پیشنهاد می‌کنید و چرا. برای من بفرستید. دوره وقتی تمام است که این گزارش و آزمون ترکیبی بالا (دست‌کم 7 از 8 در اولین تلاش) درست باشند.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (30 دقیقه)</span>
+  <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">دورهٔ یادگیری ماشین گوگل</a>: از همین صفحه شروع کنید و بخش‌های «Overfitting» و «Datasets» را بخوانید. این پل شما به جلسه‌های بعدی درس است.
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> اگر اسلایدهای جلسهٔ بعد درس رسید، بفرستید تا درس‌های 9 به بعد را در همین فضای کار بسازم.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Introduction (فقط در اختیار دانشجویان درس)، ص 71</li>
+  <li id="s2"><a href="https://itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">NIST/SEMATECH e-Handbook — Box Plot</a></li>
+  <li id="s3"><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google Machine Learning Crash Course — Dividing the original dataset</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span><a href="0007-quartiles-and-boxplots.html">→ درس قبل</a> · مرجع: <a href="../reference/errata.html">فهرست اصلاحات</a> · <a href="../reference/roadmap.html">نقشهٔ دوره</a></span>
+  <span><a href="0009-classification-and-evaluation.html">درس بعد: طبقه‌بندی و درخت تصمیم ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/stats.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

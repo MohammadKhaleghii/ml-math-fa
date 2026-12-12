@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>میانگین، میانه و شمارش مکان</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .pos { direction: ltr; display: grid; grid-template-columns: max-content repeat(7, minmax(0, 1fr)); gap: 2px; font-variant-numeric: tabular-nums; margin: 1rem 0; font-size: .92rem; }
+  .pos > * { text-align: center; padding: .3rem .2rem; background: var(--surface); border: 1px solid var(--rule); }
+  .pos .h { background: var(--code-bg); color: var(--muted); font-size: .8rem; direction: rtl; text-align: start; padding-inline: .5rem; }
+  .pos .mid { background: var(--accent); color: var(--bg); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 6 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>میانگین و میانه:<br>مرتب کردن و شمردن مکان</h1>
+<p class="lede">در پایان این درس باید بتوانید میانگین و میانهٔ هر فهرست کوچکی را حساب کنید، مکان عدد وسط را با فرمول پیدا کنید، و شمارش «از 1» را به شمارش «از 0» تبدیل کنید. این آخری در روش درون‌یابی چارک‌ها لازم است.</p>
+
+<p class="used">درس 5 دورهٔ ml (میانگین و میانه) و درس 7 (چارک‌ها: نیمه‌ها، و مکان <span class="l">h = (n − 1) × p</span> با شمارش از صفر).</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ.</p>
+  <div class="num-row" data-answer="12"><span><span class="l">Σ x<sub>i</sub></span> برای <span class="l">2, 4, 6</span></span><p class="why"><span class="l">2+4+6</span></p></div>
+  <div class="num-row" data-answer="0.25"><span><span class="l">1/4</span> به اعشار</span><p class="why"><span class="l">1 ÷ 4</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>میانگین = جمع ÷ تعداد</h2>
+<div class="f">μ = <span class="fr"><i>Σ x<sub>i</sub></i><i>n</i></span><small>همه را جمع کن (درس 5) و بر تعداد تقسیم کن</small></div>
+<p>مثال: <span class="l">3, 8, 10, 15</span> ← <span class="l">36 ÷ 4 = 9</span>. میانگین را <strong>نقطهٔ تعادل</strong> تصور کنید: اگر عددها وزنه‌هایی روی یک خط‌کش باشند، خط‌کش روی میانگین تعادل دارد. برای همین یک عدد خیلی دور (دادهٔ پرت) میانگین را به سمت خودش می‌کشد.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>میانه: اول مرتب کن</h2>
+<p>میانه عدد <strong>وسط</strong> فهرست <strong>مرتب‌شده</strong> است. قدم اول همیشه مرتب کردن از کوچک به بزرگ است.</p>
+<h3>n فرد: یک عدد وسط</h3>
+<div class="f">مکان میانه = <span class="fr"><i>n + 1</i><i>2</i></span><small>برای n = 7: مکان (7+1)/2 = 4، یعنی عدد چهارم</small></div>
+<div class="pos" aria-label="هفت عدد مرتب؛ عدد چهارم میانه است">
+  <span class="h">مکان از 1</span><span>1</span><span>2</span><span>3</span><span class="mid">4</span><span>5</span><span>6</span><span>7</span>
+  <span class="h">داده</span><span>2</span><span>5</span><span>6</span><span class="mid">9</span><span>11</span><span>14</span><span>20</span>
+</div>
+<h3>n زوج: میانگین دو عدد وسط</h3>
+<p>برای n زوج دو عدد وسط داریم، در مکان‌های <span class="l">n/2</span> و <span class="l">n/2 + 1</span>. میانه نصفهٔ راه بین آن دوست: <span class="l">(a + b) / 2</span>.</p>
+<p>مثال: <span class="l">3, 8, 10, 15</span> (n = 4): مکان‌های 2 و 3، یعنی 8 و 10 ← <span class="l">(8 + 10)/2 = 9</span>.</p>
+
+<h2><span class="qn">3</span>نیمه‌ها (برای چارک‌ها، روش الف)</h2>
+<p>در درس 7 دورهٔ ml، فهرست مرتب را به دو نیمه تقسیم می‌کنیم. اگر n فرد باشد، خود میانه در هیچ نیمه‌ای نیست:</p>
+<ul>
+  <li>برای 7 عدد بالا: نیمهٔ پایین <span class="l">2, 5, 6</span> و نیمهٔ بالا <span class="l">11, 14, 20</span> (عدد 9 کنار می‌رود).</li>
+  <li>بعد میانهٔ هر نیمه را بگیرید: <span class="l">Q1 = 5</span> و <span class="l">Q3 = 14</span>.</li>
+</ul>
+
+<h2><span class="qn">4</span>شمارش از صفر</h2>
+<p>در برنامه‌نویسی (و در روش درون‌یابی چارک‌ها) اولین عدد را «شمارهٔ 0» می‌گیرند و با کروشه می‌نویسند: <span class="l">x[0]</span>. پس:</p>
+<div class="pos" aria-label="مقایسهٔ شمارش از یک و از صفر">
+  <span class="h">از 1 (x<sub>i</sub>)</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+  <span class="h">از 0 (x[k])</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+  <span class="h">داده</span><span>2</span><span>5</span><span>6</span><span>9</span><span>11</span><span>14</span><span>20</span>
+</div>
+<p><strong>قاعده:</strong> مکان از صفر = مکان از یک منهای 1. پس <span class="l">x[3] = x<sub>4</sub> = 9</span>. آخرین عدد در شمارش از صفر شمارهٔ <span class="l">n − 1</span> دارد؛ برای همین فرمول روش ب <span class="l">(n − 1) × p</span> است.</p>
+
+<h2>تمرین 1</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">داده‌ها: <span class="l">14, 3, 9, 20, 6, 11</span></p>
+  <div class="num-row" data-answer="10.5"><span>میانگین</span><p class="why"><span class="l">63 ÷ 6 = 10.5</span></p></div>
+  <div class="num-row" data-answer="10"><span>میانه</span><p class="why">مرتب: <span class="l">3, 6, 9, 11, 14, 20</span>؛ n = 6 زوج؛ مکان 3 و 4: <span class="l">(9 + 11)/2 = 10</span>.</p></div>
+  <div class="num-row" data-answer="9"><span>بعد از مرتب کردن، <span class="l">x[2]</span> (شمارش از صفر)</span><p class="why"><span class="l">x[2]</span> = عدد سوم = 9.</p></div>
+  <div class="num-row" data-answer="5"><span>مکان میانه برای <span class="l">n = 9</span> (از 1)</span><p class="why"><span class="l">(9 + 1)/2 = 5</span></p></div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="mean,median" data-goal="8"></div>
+
+<h2>معیار پایان درس 6</h2>
+<details class="recall">
+  <summary>از حفظ: فرمول میانگین، مکان میانه برای n فرد و زوج، تبدیل شمارش از 1 به 0. بعد باز کنید</summary>
+  <p>میانگین = جمع ÷ n. میانه: اول مرتب؛ n فرد: مکان <span class="l">(n+1)/2</span>؛ n زوج: میانگین مکان‌های <span class="l">n/2</span> و <span class="l">n/2+1</span>. از صفر = از یک منهای 1؛ آخرین مکان از صفر <span class="l">n − 1</span> است.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-06.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://openintro.org/book/os/">OpenIntro Statistics</a>، فصل 2، بخش‌های «mean» و «median». مثال‌ها خیلی ساده‌اند.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا برنامه‌نویس‌ها از صفر می‌شمارند، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openintro.org/book/os/">OpenIntro Statistics, 4th ed., فصل 2</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0005-sigma.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0007-number-line.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

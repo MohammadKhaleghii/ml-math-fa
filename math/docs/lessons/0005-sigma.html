@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نماد Σ</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .anat { direction: ltr; display: grid; grid-template-columns: auto auto; gap: .2rem 1.2rem; align-items: center; justify-content: center; margin: 1rem 0; }
+  .anat .big { font: 3.2rem/1 "Cambria Math", "Times New Roman", serif; text-align: center; grid-row: span 3; }
+  .anat .big sup, .anat .big sub { font-size: 1.1rem; }
+  .anat span { direction: rtl; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 5 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین</p>
+<h1>نماد Σ:<br>یک دستور کوتاه برای «همه را جمع بزن»</h1>
+<p class="lede">در پایان این درس باید بتوانید هر عبارت Σ را باز کنید و حساب کنید، از جمله <span class="l">Σ(x<sub>i</sub> − μ)²</span> که قلب فرمول واریانس است. Σ فقط یک خلاصه‌نویسی است و چیز تازه‌ای ندارد.</p>
+
+<p class="used">درس 5 دورهٔ ml: میانگین <span class="l">μ = (1/n) Σ x<sub>i</sub></span> و واریانس <span class="l">σ² = (1/n) Σ (x<sub>i</sub> − μ)²</span>.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ.</p>
+  <div class="num-row" data-answer="9"><span>اگر <span class="l">x<sub>1</sub>=4, x<sub>2</sub>=9, x<sub>3</sub>=1</span>، مقدار <span class="l">x<sub>2</sub></span></span><p class="why">دادهٔ شمارهٔ 2.</p></div>
+  <div class="num-row" data-answer="-2"><span><span class="l">(x − μ)/σ</span> با <span class="l">x=70, μ=80, σ=5</span></span><p class="why"><span class="l">−10/5 = −2</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>اجزای Σ</h2>
+<p>به‌جای نوشتن <span class="l">x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub> + x<sub>5</sub></span>، می‌نویسیم:<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="anat" aria-label="اجزای نماد سیگما">
+  <div class="big">Σ<sup>n</sup><sub>i=1</sub> x<sub>i</sub></div>
+  <span><strong>بالا (n):</strong> تا کجا بشمار</span>
+  <span><strong>پایین (i=1):</strong> از کجا شروع کن؛ i اسم شمارنده است</span>
+  <span><strong>جلو (x<sub>i</sub>):</strong> برای هر i چه چیزی را جمع کنی</span>
+</div>
+<p>بخوانید: «جمعِ x<sub>i</sub>، از i برابر 1 تا n». یعنی i را یکی‌یکی 1، 2، … تا n کن، هر بار عبارت جلو را حساب کن، و همه را جمع بزن. دانشگاه Ohio State همین سه جزء را <em>اندیس</em>، <em>حد پایین</em> و <em>حد بالا</em> می‌نامد.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>سه مثال، از ساده تا واریانس</h2>
+<p>داده‌ها: <span class="l">x<sub>1</sub> = 2, x<sub>2</sub> = 4, x<sub>3</sub> = 6</span> (پس <span class="l">n = 3</span>).</p>
+<div class="table-wrap"><table>
+  <tr><th>عبارت</th><th>باز شده</th><th class="num">جواب</th></tr>
+  <tr><td class="num">Σ x<sub>i</sub></td><td class="num">2 + 4 + 6</td><td class="num">12</td></tr>
+  <tr><td class="num">Σ x<sub>i</sub>²</td><td class="num">2² + 4² + 6² = 4 + 16 + 36</td><td class="num">56</td></tr>
+  <tr><td class="num">Σ (x<sub>i</sub> − 4)²</td><td class="num">(−2)² + 0² + 2² = 4 + 0 + 4</td><td class="num">8</td></tr>
+</table></div>
+<p><strong>قاعدهٔ طلایی:</strong> اول عبارت جلوی Σ را برای <em>هر</em> داده جدا حساب کن، <em>بعد</em> جمع بزن.</p>
+<div class="callout warn">
+  <span class="label">دام: <span class="l">Σx<sub>i</sub>²</span> با <span class="l">(Σx<sub>i</sub>)²</span> فرق دارد</span>
+  <span class="l">Σx<sub>i</sub>² = 56</span> (اول توان، بعد جمع) ولی <span class="l">(Σx<sub>i</sub>)² = 12² = 144</span> (اول جمع، بعد توان). جای پرانتز همه‌چیز را عوض می‌کند.
+</div>
+
+<h2><span class="qn">3</span>روش جدول: Σ با دست، بی‌اشتباه</h2>
+<p>برای عبارت‌های پیچیده یک ستون برای هر قدم بکشید و ستون آخر را جمع بزنید. این دقیقاً جدول واریانس اسلاید 10 است:</p>
+<div class="table-wrap"><table>
+  <tr><th class="num">i</th><th class="num">x<sub>i</sub></th><th class="num">x<sub>i</sub> − 80</th><th class="num">(x<sub>i</sub> − 80)²</th></tr>
+  <tr><td class="num">1</td><td class="num">70</td><td class="num">−10</td><td class="num">100</td></tr>
+  <tr><td class="num">2</td><td class="num">75</td><td class="num">−5</td><td class="num">25</td></tr>
+  <tr><td class="num">3</td><td class="num">80</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">4</td><td class="num">85</td><td class="num">5</td><td class="num">25</td></tr>
+  <tr><td class="num">5</td><td class="num">90</td><td class="num">10</td><td class="num">100</td></tr>
+  <tr><td class="num"></td><td class="num"><strong>Σ = 400</strong></td><td class="num"><strong>Σ = 0</strong></td><td class="num"><strong>Σ = 250</strong></td></tr>
+</table></div>
+<div class="f">μ = <span class="fr"><i>1</i><i>n</i></span> Σ x<sub>i</sub> = <span class="fr"><i>400</i><i>5</i></span> = 80 &nbsp;&nbsp;&nbsp; σ² = <span class="fr"><i>1</i><i>n</i></span> Σ (x<sub>i</sub> − μ)² = <span class="fr"><i>250</i><i>5</i></span> = 50<small>«یک‌ان‌ام ضرب در Σ» همان «Σ تقسیم بر n» است</small></div>
+
+<h2><span class="qn">4</span>دو میان‌بر مفید</h2>
+<ul>
+  <li><strong>عدد ثابت:</strong> اگر عبارت جلوی Σ اصلاً به i بستگی نداشته باشد، n بار جمع می‌شود: <span class="l">Σ<sub>i=1</sub><sup>5</sup> 3 = 3 + 3 + 3 + 3 + 3 = 15</span>.</li>
+  <li><strong>کم کردن ثابت:</strong> <span class="l">Σ(x<sub>i</sub> − c) = Σx<sub>i</sub> − n·c</span>. مثلاً <span class="l">Σ(x<sub>i</sub> − 80) = 400 − 5×80 = 0</span>.</li>
+</ul>
+
+<h2>تمرین 1: با دست، با جدول</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">داده‌ها: <span class="l">2, 4, 4, 5, 7, 9</span> (همان تمرین درس 5 دورهٔ ml). جدول بکشید.</p>
+  <div class="num-row" data-answer="31"><span class="l">Σ x<sub>i</sub></span><p class="why"><span class="l">2+4+4+5+7+9 = 31</span></p></div>
+  <div class="num-row" data-answer="191"><span class="l">Σ x<sub>i</sub>²</span><p class="why"><span class="l">4+16+16+25+49+81 = 191</span></p></div>
+  <div class="num-row" data-answer="1"><span class="l">Σ (x<sub>i</sub> − 5)</span><p class="why"><span class="l">31 − 6×5 = 1</span>، یا <span class="l">−3−1−1+0+2+4 = 1</span></p></div>
+  <div class="num-row" data-answer="31"><span class="l">Σ (x<sub>i</sub> − 5)²</span><p class="why"><span class="l">9+1+1+0+4+16 = 31</span></p></div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="sigma" data-goal="8"></div>
+
+<h2>معیار پایان درس 5</h2>
+<details class="recall">
+  <summary>از حفظ: سه جزء Σ، قاعدهٔ طلایی، و فرق <span class="l">Σx²</span> و <span class="l">(Σx)²</span>. بعد باز کنید</summary>
+  <p>پایین: از کجا (i=1)؛ بالا: تا کجا (n)؛ جلو: چه چیزی. اول عبارت را برای هر داده حساب کن، بعد جمع. <span class="l">Σx²</span> = اول توان بعد جمع؛ <span class="l">(Σx)²</span> = اول جمع بعد توان. <span class="l">(1/n)Σ</span> = جمع تقسیم بر n.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-05.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://people.math.osu.edu/ramsey.313/teaching/1151sp17/SigmaNotation.pdf">Ohio State — Introduction to Sigma Notation (PDF)</a>. فقط صفحهٔ اول و مثال‌های باز کردن Σ را بخوانید. ویدئو: «Sigma notation for sums» در <a href="https://fa.khanacademy.org">Khan Academy</a>.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر i و n قاطی شدند، یا معلوم نیست چرا <span class="l">Σ(x − μ)</span> همیشه صفر است، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://people.math.osu.edu/ramsey.313/teaching/1151sp17/SigmaNotation.pdf">Ohio State University — Introduction to Sigma Notation</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0004-reading-formulas.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0006-mean-and-median.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

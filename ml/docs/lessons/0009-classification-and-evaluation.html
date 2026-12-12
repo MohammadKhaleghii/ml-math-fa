@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طبقه‌بندی و ارزیابی مدل</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .cm { width: auto; margin: 1rem auto; }
+  .cm td, .cm th { text-align: center; padding: .6rem 1rem; }
+  .cm .tp, .cm .tn { background: var(--good-soft); font-weight: 700; }
+  .cm .fp, .cm .fn { background: var(--bad-soft); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 9 از 14 · جلسهٔ «Decision Tree»، ص 5 تا 13 · حدود 30 دقیقه</p>
+<h1>طبقه‌بندی و ارزیابی مدل:<br>مدل چقدر درست می‌گوید؟</h1>
+<p class="lede">در پایان این درس باید بتوانید چارچوب کلی طبقه‌بندی (آموزش و آزمون) را توضیح دهید و از روی یک <strong>ماتریس درهم‌ریختگی</strong>، accuracy، نرخ خطا، precision، recall و F1 را با دست حساب کنید.</p>
+
+<div class="callout warn">
+  <span class="label">پیش‌نیاز ریاضی</span>
+  اگر کسر و درصد سخت است، اول <a href="../../../math/docs/lessons/0002-fractions-and-percents.html">درس 2 ریاضی: کسر، اعشار و درصد</a> و <a href="../../../math/docs/lessons/0009-proportions-and-weighted-average.html">درس 9 ریاضی: سهم و میانگین وزنی</a> را بخوانید.
+</div>
+
+<h2><span class="qn">1</span>مدل طبقه‌بندی یعنی یک تابع</h2>
+<p>مدل طبقه‌بندی رابطهٔ بین <strong>مجموعهٔ ویژگی‌ها</strong> (<span class="en">attribute set</span>، با نماد x) و <strong>برچسب کلاس</strong> (<span class="en">class label</span>، با نماد y) را نشان می‌دهد. یعنی یک تابع <span class="l">f : x → y</span> است: ویژگی‌ها را می‌گیرد و یک کلاس پیشنهاد می‌کند.<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s2">2</a></sup></p>
+<div class="table-wrap"><table>
+  <tr><th>کار</th><th>ویژگی‌ها x</th><th>برچسب y</th></tr>
+  <tr><td>فیلتر اسپم</td><td>ویژگی‌های سربرگ و متن ایمیل</td><td>اسپم / عادی</td></tr>
+  <tr><td>تشخیص تومور</td><td>ویژگی‌های تصویر MRI</td><td>بدخیم / خوش‌خیم</td></tr>
+  <tr><td>طبقه‌بندی کهکشان</td><td>ویژگی‌های تصویر تلسکوپ</td><td>بیضوی / مارپیچی / نامنظم</td></tr>
+</table></div>
+<p>این همان «طبقه‌بندی با نظارت» درس 3 است: متغیر هدف (y) دسته‌ای است.</p>
+
+<h2><span class="qn">2</span>دو مرحله: آموزش و آزمون</h2>
+<ol class="trace">
+  <li><strong>آموزش</strong> (<span class="en">training</span> یا <span class="en">induction</span>): الگوریتم یادگیری از روی <strong>مجموعهٔ آموزشی</strong>، یعنی رکوردهایی که کلاسشان معلوم است، یک مدل می‌سازد.</li>
+  <li><strong>آزمون</strong> (<span class="en">testing</span> یا <span class="en">deduction</span>): مدل روی رکوردهای تازه به کار می‌رود و کلاسشان را پیش‌بینی می‌کند.<sup class="cite"><a href="#s1">1</a></sup></li>
+</ol>
+<p>در شکل اسلاید 10، ده رکورد وام (مالک خانه، وضعیت تأهل، درآمد سالانه، و اینکه وام را پس نداده یا داده) مجموعهٔ آموزشی است و پنج رکورد با برچسب «؟» مجموعهٔ آزمون.</p>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> دو نوع «دادهٔ آزمون»</span>
+  رکوردهای «؟» در شکل اسلاید یعنی <em>به کار بردن</em> مدل روی دادهٔ تازه. ولی برای <em>سنجیدن</em> مدل، دادهٔ آزمون باید برچسب واقعی داشته باشد تا پیش‌بینی مدل را با جواب درست مقایسه کنیم. به همین دلیل در عمل بخشی از دادهٔ برچسب‌دار را کنار می‌گذاریم و در آموزش استفاده نمی‌کنیم (درس 3).<sup class="cite"><a href="#s3">3</a></sup>
+</div>
+
+<h2><span class="qn">3</span>accuracy و نرخ خطا</h2>
+<div class="grid-2">
+  <div class="f">Accuracy = <span class="fr"><i>تعداد پیش‌بینی‌های درست</i><i>تعداد کل پیش‌بینی‌ها</i></span></div>
+  <div class="f">Error rate = 1 − Accuracy<small>سهم پیش‌بینی‌های غلط</small></div>
+</div>
+
+<h2><span class="qn">4</span>ماتریس درهم‌ریختگی</h2>
+<p>در طبقه‌بندی دوکلاسه، یک کلاس را «مثبت» می‌نامیم (معمولاً همانی که دنبالش هستیم، مثل اسپم یا تقلب). هر پیش‌بینی در یکی از چهار خانه می‌افتد:<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="table-wrap"><table class="cm">
+  <tr><th></th><th>پیش‌بینی: مثبت</th><th>پیش‌بینی: منفی</th></tr>
+  <tr><th>واقعاً مثبت</th><td class="tp">TP<br><small>مثبت درست</small></td><td class="fn">FN<br><small>منفی کاذب</small></td></tr>
+  <tr><th>واقعاً منفی</th><td class="fp">FP<br><small>مثبت کاذب</small></td><td class="tn">TN<br><small>منفی درست</small></td></tr>
+</table></div>
+<p><strong>راه حفظ کردن:</strong> حرف دوم (P یا N) می‌گوید مدل چه <em>گفت</em>. حرف اول (T یا F) می‌گوید حرفش <em>درست</em> بود یا نه. پس FN یعنی «مدل گفت منفی و اشتباه کرد»: یک ایمیل اسپم که از فیلتر رد شد.</p>
+
+<h2><span class="qn">5</span>precision، recall و F1 <span class="tag add">تکمیل</span></h2>
+<p>اسلاید 11 این سه را فقط نام می‌برد. تعریف‌ها از دورهٔ یادگیری ماشین گوگل است<sup class="cite"><a href="#s3">3</a></sup>:</p>
+<div class="table-wrap"><table>
+  <tr><th>معیار</th><th>فرمول</th><th>می‌پرسد</th></tr>
+  <tr><td><strong>Accuracy</strong></td><td class="num">(TP + TN) / (TP + TN + FP + FN)</td><td>از همهٔ پیش‌بینی‌ها چند تا درست بود؟</td></tr>
+  <tr><td><strong>Precision</strong> (دقت)</td><td class="num">TP / (TP + FP)</td><td>از آن‌هایی که مدل گفت «مثبت»، چند تا واقعاً مثبت بودند؟</td></tr>
+  <tr><td><strong>Recall</strong> (بازیابی)</td><td class="num">TP / (TP + FN)</td><td>از همهٔ مثبت‌های واقعی، مدل چند تا را پیدا کرد؟</td></tr>
+  <tr><td><strong>F1</strong></td><td class="num">2 · P · R / (P + R)</td><td>میانگین هماهنگ precision و recall؛ وقتی یکی خیلی کم باشد، F1 هم کم می‌شود</td></tr>
+</table></div>
+<div class="callout">
+  <span class="label">مثال: فیلتر اسپم روی 100 ایمیل</span>
+  <span class="l">TP = 8, FN = 2, FP = 4, TN = 86</span><br>
+  Accuracy = <span class="l">(8 + 86)/100 = 0.94</span> · Precision = <span class="l">8/12 ≈ 0.667</span> · Recall = <span class="l">8/10 = 0.8</span> · F1 = <span class="l">2 × 0.667 × 0.8 / 1.467 ≈ 0.727</span>
+</div>
+<div class="callout warn">
+  <span class="label">چرا accuracy کافی نیست؟</span>
+  در همین 100 ایمیل فقط 10 تا اسپم است. مدلی که <em>همیشه</em> بگوید «عادی» accuracy برابر <span class="l">90/100 = 0.9</span> دارد، ولی recall آن صفر است و هیچ اسپمی را نمی‌گیرد. وقتی یک کلاس کمیاب است (تقلب، بیماری، اسپم)، به precision و recall نگاه کنید.<sup class="cite"><a href="#s3">3</a></sup>
+</div>
+
+<h2><span class="qn">6</span>الگوریتم‌های طبقه‌بندی (اسلاید 13)</h2>
+<div class="table-wrap"><table>
+  <tr><th>الگوریتم</th><th>ایدهٔ یک‌خطی</th></tr>
+  <tr><td>درخت تصمیم</td><td>پرسش‌های پشت سر هم دربارهٔ ویژگی‌ها، تا رسیدن به یک کلاس (درس‌های 10 تا 14)</td></tr>
+  <tr><td>بیز (Naive Bayes)</td><td>بر پایهٔ قضیهٔ بیز و احتمال‌ها</td></tr>
+  <tr><td>K نزدیک‌ترین همسایه (KNN)</td><td>کلاس اکثریت در میان K رکورد شبیه</td></tr>
+  <tr><td>رگرسیون لجستیک</td><td>احتمال کلاس مثبت را مدل می‌کند (درس 3: با وجود اسمش طبقه‌بندی است)</td></tr>
+  <tr><td>ماشین بردار پشتیبان (SVM)</td><td>ابرصفحه‌ای که دو کلاس را با بیشترین فاصله جدا کند</td></tr>
+  <tr><td>شبکهٔ عصبی و یادگیری عمیق</td><td>لایه‌های زیادی از توابع ساده برای الگوهای پیچیده</td></tr>
+  <tr><td>یادگیری گروهی (Ensemble)</td><td>ترکیب چند مدل، مثلاً چند درخت (جنگل تصادفی)</td></tr>
+</table></div>
+
+<h2>تمرین 1: با دست حساب کنید</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">مدل تشخیص تقلب روی 100 تراکنش: <span class="l">TP = 30, FN = 10, FP = 5, TN = 55</span>. تا دو رقم اعشار.</p>
+  <div class="num-row" data-answer="0.85"><span>Accuracy</span><p class="why"><span class="l">(30 + 55)/100 = 0.85</span></p></div>
+  <div class="num-row" data-answer="0.15"><span>Error rate</span><p class="why"><span class="l">1 − 0.85 = 0.15</span></p></div>
+  <div class="num-row" data-answer="0.857" data-tol="0.01"><span>Precision</span><p class="why"><span class="l">30/(30 + 5) = 30/35 ≈ 0.857</span></p></div>
+  <div class="num-row" data-answer="0.75"><span>Recall</span><p class="why"><span class="l">30/(30 + 10) = 0.75</span></p></div>
+  <div class="num-row" data-answer="0.8" data-tol="0.01"><span>F1</span><p class="why"><span class="l">2 × 0.857 × 0.75 / (0.857 + 0.75) ≈ 0.8</span></p></div>
+</div>
+
+<h2>تمرین 2: کدام خانه؟</h2>
+<div class="exercise" data-kind="match" data-choices="tp:TP|fp:FP|fn:FN|tn:TN">
+  <p class="q">مدل تشخیص بیماری. «مثبت» یعنی بیمار.</p>
+  <div class="match-row" data-answer="fn"><span>بیمار است ولی مدل گفت سالم</span><p class="why">مدل منفی گفت و اشتباه کرد. خطرناک‌ترین خطا در پزشکی.</p></div>
+  <div class="match-row" data-answer="fp"><span>سالم است ولی مدل گفت بیمار</span><p class="why">مدل مثبت گفت و اشتباه کرد: هشدار اشتباه.</p></div>
+  <div class="match-row" data-answer="tp"><span>بیمار است و مدل گفت بیمار</span><p class="why">مثبت درست.</p></div>
+  <div class="match-row" data-answer="tn"><span>سالم است و مدل گفت سالم</span><p class="why">منفی درست.</p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">در تشخیص یک بیماری خطرناک، از دست دادن یک بیمار خیلی بدتر از یک هشدار اشتباه است. کدام معیار مهم‌تر است؟</p>
+  <div class="options">
+    <button data-correct data-why="Recall می‌گوید از بیمارهای واقعی چند تا پیدا شدند؛ هر FN آن را کم می‌کند.">Recall، چون FN را جریمه می‌کند</button>
+    <button data-why="Precision هشدارهای اشتباه (FP) را جریمه می‌کند.">Precision، چون FP را جریمه می‌کند</button>
+    <button data-why="با بیماری کمیاب، accuracy گمراه‌کننده است.">Accuracy، چون همه را می‌شمارد</button>
+    <button data-why="نرخ خطا همان 1 − accuracy است و همان مشکل را دارد.">نرخ خطا، چون خطاها را می‌شمارد</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 9</h2>
+<details class="recall">
+  <summary>چهار خانهٔ ماتریس و فرمول precision و recall را از حفظ بنویسید. بعد باز کنید</summary>
+  <p>سطر = واقعیت، ستون = پیش‌بینی. TP و TN درست‌اند؛ FP «مثبت گفت، غلط بود»؛ FN «منفی گفت، غلط بود». Precision = <span class="l">TP/(TP+FP)</span>، Recall = <span class="l">TP/(TP+FN)</span>، Accuracy = <span class="l">(TP+TN)/کل</span>.</p>
+</details>
+<p>برگهٔ <code>ml/work/lesson-09.md</code> را پر کنید و برای بازخورد بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">دورهٔ یادگیری ماشین گوگل: Accuracy, recall, precision</a>. این صفحه <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy?hl=fa">ترجمهٔ فارسی</a> هم دارد.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر precision و recall قاطی می‌شوند، در چت بپرسید تا با یک مثال دیگر تمرین کنیم.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Decision Tree (فقط در اختیار دانشجویان درس)، ص 5 تا 13</li>
+  <li id="s2"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/slides/chap3_basic_classification.pdf">Tan et al. — Chapter 3: Basic Classification (اسلایدهای نویسندگان)</a></li>
+  <li id="s3"><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google MLCC — Accuracy, recall, precision, and related metrics</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0008-review-and-capstone.html">→ درس قبل</a> · مرجع: <a href="../reference/decision-tree.html">برگهٔ درخت تصمیم</a></span>
+  <span><a href="0010-decision-tree-structure.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

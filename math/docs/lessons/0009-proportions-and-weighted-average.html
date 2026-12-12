@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهم، احتمال و میانگین وزنی</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .bar { direction: ltr; display: flex; height: 2.2rem; border-radius: 8px; overflow: hidden; margin: .8rem 0; font-size: .85rem; }
+  .bar span { display: grid; place-items: center; color: var(--bg); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 9 از 11 · حدود 25 دقیقه · ریاضی برای یادگیری ماشین · جلسهٔ درخت تصمیم</p>
+<h1>سهم، احتمال و میانگین وزنی</h1>
+<p class="lede">در پایان این درس باید بتوانید سهم هر کلاس را در یک گروه حساب کنید (<span class="l">p<sub>i</sub></span>)، بدانید چرا جمع سهم‌ها 1 است، و یک <strong>میانگین وزنی</strong> را با دست حساب کنید. این دو، پایهٔ همهٔ فرمول‌های درخت تصمیم‌اند.</p>
+
+<p class="used">درس 9 دورهٔ ml (accuracy، precision، recall)، درس 11 (<span class="l">p<sub>i</sub></span> در Entropy و Gini)، درس 12 (ناخالصی وزنی فرزندها) و درس 13 (خطای تعمیم).</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از حفظ (درس 2 و 6).</p>
+  <div class="num-row" data-answer="0.75"><span>3/4 به اعشار</span><p class="why"><span class="l">3 ÷ 4 = 0.75</span></p></div>
+  <div class="num-row" data-answer="5"><span>میانگین <span class="l">2, 4, 6, 8</span></span><p class="why"><span class="l">20 ÷ 4 = 5</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>سهم یک کلاس: <span class="l">p<sub>i</sub></span></h2>
+<p>در گرهی با 10 رکورد که 3 تا «Yes» و 7 تا «No» است:</p>
+<div class="bar" aria-label="3 از 10 بله، 7 از 10 نه"><span style="width:30%;background:var(--bad)">Yes: 3</span><span style="width:70%;background:var(--accent)">No: 7</span></div>
+<div class="f">p<sub>Yes</sub> = <span class="fr"><i>3</i><i>10</i></span> = 0.3 &nbsp;&nbsp;&nbsp; p<sub>No</sub> = <span class="fr"><i>7</i><i>10</i></span> = 0.7<small>سهم = تعداد آن کلاس ÷ کل رکوردهای گره (همان کسر درس 2)</small></div>
+<p>به <span class="l">p<sub>i</sub></span> «فراوانی نسبی» هم می‌گویند. اگر یک رکورد را تصادفی از این گره برداریم، احتمال اینکه «Yes» باشد 0.3 است. پس سهم همان <strong>احتمال</strong> است.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="callout good">
+  <span class="label">جمع سهم‌ها همیشه 1 است</span>
+  <span class="l">0.3 + 0.7 = 1</span>. چون هر رکورد دقیقاً در یک کلاس است. پس با دو کلاس، اگر یکی را بدانید دیگری <span class="l">1 − p</span> است. این را در <span class="l">Error rate = 1 − Accuracy</span> و در Gini <span class="l">(1 − Σ p²)</span> می‌بینید.
+</div>
+
+<h2><span class="qn">2</span>بزرگ‌ترین سهم: max</h2>
+<p><span class="l">max</span> یعنی «بزرگ‌ترینِ این‌ها». <span class="l">max(0.3, 0.7) = 0.7</span>. در درخت تصمیم: <span class="l">Classification error = 1 − max p<sub>i</sub> = 1 − 0.7 = 0.3</span>، یعنی اگر کل گره را کلاس اکثریت (No) بنامیم، 30٪ رکوردها غلط می‌شوند.</p>
+
+<h2><span class="qn">3</span>میانگین وزنی</h2>
+<p>در درس 6 همهٔ داده‌ها وزن برابر داشتند. ولی گاهی بعضی سهم بزرگ‌تری دارند. مثال: کلاسی با 30 دانشجو میانگین 15 دارد و کلاسی با 10 دانشجو میانگین 19. میانگین کل <em>17 نیست</em>، چون کلاس اول سه برابر بزرگ‌تر است:</p>
+<div class="f">میانگین وزنی = <span class="fr"><i>30</i><i>40</i></span> × 15 + <span class="fr"><i>10</i><i>40</i></span> × 19 = 11.25 + 4.75 = 16<small>هر مقدار ضرب در سهم وزنش؛ جمع وزن‌ها 1 است</small></div>
+<div class="f">Σ<sub>j</sub> <span class="fr"><i>N<sub>j</sub></i><i>N</i></span> · I<sub>j</sub><small>شکل کلی؛ دقیقاً فرمول «ناخالصی فرزندها» در درخت تصمیم (درس 12 ml)</small></div>
+<h3>مثال درخت تصمیم (اسلاید 33)</h3>
+<p>شکاف «مالک خانه» 10 رکورد را به دو فرزند تقسیم کرد: 3 رکورد با ناخالصی 0 و 7 رکورد با ناخالصی 0.985:</p>
+<div class="f"><span class="fr"><i>3</i><i>10</i></span> × 0 + <span class="fr"><i>7</i><i>10</i></span> × 0.985 = 0 + 0.690 = 0.690</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">گرهی 4 رکورد کلاس A، 4 رکورد B و 2 رکورد C دارد. <span class="l">p<sub>C</sub></span>؟</p>
+  <div class="options">
+    <button data-correct data-why="2 ÷ (4 + 4 + 2) = 2/10 = 0.2.">دو دهم (0.2)</button>
+    <button data-why="باید بر کل رکوردها (10) تقسیم کرد، نه بر 4.">نیم (0.5)</button>
+    <button data-why="2/8 یعنی C را از کل جا انداخته‌اید.">یک چهارم (0.25)</button>
+    <button data-why="2 تعداد است، نه سهم.">دو (2)</button>
+  </div>
+</div>
+<div class="exercise" data-kind="num">
+  <p class="q">میانگین وزنی، با دست.</p>
+  <div class="num-row" data-answer="0.686" data-tol="0.002"><span>فرزندها: 5 رکورد با 0.971، 3 رکورد با 0، 2 رکورد با 1</span><p class="why"><span class="l">5/10×0.971 + 3/10×0 + 2/10×1 = 0.4855 + 0 + 0.2 ≈ 0.686</span> (اسلاید 34)</p></div>
+  <div class="num-row" data-answer="0.3"><span>Classification error گرهٔ <span class="l">(Yes 3, No 7)</span></span><p class="why"><span class="l">1 − max(0.3, 0.7) = 0.3</span></p></div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="prop,wavg" data-goal="8"></div>
+
+<h2>معیار پایان درس 9</h2>
+<details class="recall">
+  <summary>از حفظ: تعریف <span class="l">p<sub>i</sub></span>، جمع سهم‌ها، فرمول میانگین وزنی. بعد باز کنید</summary>
+  <p><span class="l">p<sub>i</sub></span> = تعداد کلاس i ÷ کل. <span class="l">Σ p<sub>i</sub> = 1</span>، پس با دو کلاس <span class="l">p<sub>2</sub> = 1 − p<sub>1</sub></span>. میانگین وزنی = <span class="l">Σ (N<sub>j</sub>/N) × I<sub>j</sub></span>: هر مقدار ضرب در سهم رکوردهایش.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-09.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (15 دقیقه)</span>
+  <a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax Prealgebra 2e</a>، فصل 6 (Percents و Ratios). برای میانگین وزنی، بخش «weighted average» در فصل 5.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا میانگین وزنی با میانگین ساده فرق دارد، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/prealgebra-2e/pages/index">OpenStax — Prealgebra 2e</a></li>
+  <li id="s2">اسلایدهای Decision Tree (فقط در اختیار دانشجویان درس)، ص 29 تا 34</li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0008-whole-formulas.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0010-logarithm-base-2.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+</body>
+</html>

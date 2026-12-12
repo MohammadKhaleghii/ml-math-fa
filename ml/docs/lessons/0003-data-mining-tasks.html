@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وظایف داده‌کاوی و یادگیری ماشین</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .fam { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .fam .card h3 { color: var(--accent); }
+  .fam .card ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; }
+  .split { display: flex; height: 2.2rem; border-radius: 8px; overflow: hidden; font-size: .85rem; margin: .8rem 0; }
+  .split div { display: grid; place-items: center; color: var(--bg); }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 3 از 14 · حدود 35 دقیقه · اسلایدهای Introduction، ص 23 تا 33، 46 تا 62 و 70</p>
+<h1>وظایف داده‌کاوی:<br>این مسئله از چه نوعی است؟</h1>
+<p class="lede">در پایان این درس باید بتوانید برای هر مسئله بگویید <strong>با نظارت است یا بدون نظارت</strong>، <strong>کدام وظیفه</strong> است (رگرسیون، طبقه‌بندی، خوشه‌بندی، انجمنی، تشخیص ناهنجاری)، و <strong>بیش‌برازش</strong> را با یک مثال توضیح دهید. این مهم‌ترین درس دوره برای کلاس یادگیری ماشین است.</p>
+
+<div class="callout">
+  <span class="label">چرا این درس مهم است؟</span>
+  اولین تصمیم در هر پروژهٔ یادگیری ماشین این است که مسئله از چه نوعی است. همین تصمیم مشخص می‌کند چه داده‌ای لازم است، کدام الگوریتم‌ها ممکن‌اند و مدل را با چه معیاری بسنجیم. بیشتر جلسه‌های بعدی ترم دربارهٔ الگوریتم‌های یکی از همین وظایف است.
+</div>
+
+<h2><span class="qn">1</span>پرسش کلیدی: متغیر هدف داریم؟</h2>
+<p><strong>متغیر هدف</strong> (<span class="en">target</span> یا <span class="en">label</span>) ستونی است که می‌خواهیم حدسش بزنیم، مثل «قیمت خانه» یا «تقلب هست یا نه». ستون‌هایی که از رویشان حدس می‌زنیم <strong>متغیرهای پیش‌بین</strong> یا <strong>ویژگی</strong> (<span class="en">predictors / features</span>) نام دارند.<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="fam">
+  <div class="card"><h3>با نظارت <span class="en">supervised</span></h3>
+    <p>هدف داریم. مدل روی داده‌هایی که جوابشان معلوم است (<strong>مجموعهٔ آموزشی</strong>) آموزش می‌بیند. اسلاید 58 این دسته را «مدل‌سازی پیش‌بینانه» می‌نامد.<sup class="cite"><a href="#s1">1</a></sup></p>
+    <ul><li>رگرسیون</li><li>طبقه‌بندی</li><li>پیش‌بینی آینده</li></ul></div>
+  <div class="card"><h3>بدون نظارت <span class="en">unsupervised</span></h3>
+    <p>هدفی نداریم. دنبال ساختار در خود داده‌ایم: چه چیزهایی شبیه‌اند، چه چیزهایی با هم می‌آیند، چه چیزی غیرعادی است.</p>
+    <ul><li>خوشه‌بندی</li><li>قواعد انجمنی</li><li>تشخیص ناهنجاری (اغلب)</li></ul></div>
+</div>
+<p class="cap"><span class="tag add">تکمیل</span> اسلایدها اصطلاح «با نظارت/بدون نظارت» را نمی‌آورند، ولی این همان تقسیمی است که بقیهٔ درس یادگیری ماشین بر اساسش پیش می‌رود.<sup class="cite"><a href="#s2">2</a></sup></p>
+
+<h2><span class="qn">2</span>شش وظیفهٔ اسلاید 47</h2>
+<div class="table-wrap"><table>
+  <tr><th>وظیفه</th><th>نوع</th><th>خروجی</th><th>مثال اسلاید</th><th>روش نمونه</th></tr>
+  <tr><td><strong>توصیف</strong> <span class="en">Description</span></td><td>—</td><td>الگوی قابل فهم برای انسان</td><td>درخت تصمیم برای بیماری قلبی (سن، درد قفسهٔ سینه، سیگار)</td><td>درخت تصمیم (شفاف)؛ شبکهٔ عصبی کم‌شفاف است</td></tr>
+  <tr><td><strong>رگرسیون</strong> <span class="en">Regression</span></td><td>با نظارت</td><td><strong>عدد پیوسته</strong></td><td>معدل ارشد از روی معدل کارشناسی؛ قیمت خانه</td><td>رگرسیون خطی</td></tr>
+  <tr><td><strong>طبقه‌بندی</strong> <span class="en">Classification</span></td><td>با نظارت</td><td><strong>دستهٔ گسسته</strong></td><td>تراکنش تقلبی؛ ایمیل اسپم؛ تشخیص بیماری</td><td>درخت تصمیم، رگرسیون لجستیک، SVM</td></tr>
+  <tr><td><strong>پیش‌بینی</strong> <span class="en">Prediction</span></td><td>با نظارت</td><td>عدد یا دسته، دربارهٔ <strong>آینده</strong></td><td>قیمت سهام سه ماه بعد؛ تقاضای خودروی برقی</td><td>همان روش‌ها، به‌اضافهٔ سری زمانی</td></tr>
+  <tr><td><strong>خوشه‌بندی</strong> <span class="en">Clustering</span></td><td>بدون نظارت</td><td>گروه‌هایی از رکوردهای شبیه</td><td>بخش‌بندی مشتری‌ها بر اساس رفتار خرید</td><td>k-means</td></tr>
+  <tr><td><strong>انجمنی</strong> <span class="en">Association</span></td><td>بدون نظارت</td><td>قاعدهٔ «اگر … آنگاه …»</td><td>سبد خرید (درس 4)</td><td>Apriori</td></tr>
+</table></div>
+<p>منبع ستون‌ها: اسلایدهای 48 تا 55.<sup class="cite"><a href="#s1">1</a></sup> «توصیف» بیشتر یک <em>هدف</em> است تا یک نوع مسئله: همان درخت تصمیمی که طبقه‌بندی می‌کند، چون شفاف است، توصیف هم می‌کند (اسلاید 48).</p>
+
+<div class="callout warn">
+  <span class="label"><span class="tag fix">اصلاح</span> «estimation» همان رگرسیون است</span>
+  اسلاید 53 می‌گوید پیش‌بینی «شبیه طبقه‌بندی و <span class="en">estimation</span>» است، ولی estimation هیچ‌جا تعریف نشده. منظور <strong>رگرسیون</strong> است: کتاب Larose، که این بخش از آن آمده، اسم این وظیفه را Estimation گذاشته است.<sup class="cite"><a href="#s3">3</a></sup>
+</div>
+
+<h3>طبقه‌بندی یا رگرسیون؟ فقط به خروجی نگاه کنید</h3>
+<div class="table-wrap"><table>
+  <tr><th></th><th>طبقه‌بندی</th><th>رگرسیون</th></tr>
+  <tr><td>خروجی</td><td>برچسب از یک فهرست بسته: اسپم/عادی، کم/متوسط/زیاد</td><td>عدد روی یک بازهٔ پیوسته: 12.7 میلیون، 17.25</td></tr>
+  <tr><td>شکل اسلاید 52</td><td>یک <em>مرز</em> که دو دسته نقطه را جدا می‌کند</td><td>یک <em>خط</em> که از میان ابر نقطه‌ها می‌گذرد</td></tr>
+</table></div>
+<div class="callout good">
+  <span class="label"><span class="tag add">تکمیل</span> دو دام رایج</span>
+  <p><span class="qn">1</span><strong>رگرسیون لجستیک</strong>، با وجود اسمش، روش <em>طبقه‌بندی</em> است. احتمال تعلق به یک دسته را حساب می‌کند و بر اساس آن برچسب می‌دهد.</p>
+  <p><span class="qn">2</span>عدد بودن خروجی کافی نیست. «کد استان» یا «شمارهٔ دسته» عدد است ولی دسته‌ای است. پرسش درست این است: آیا 2.5 معنا دارد؟ اگر نه، طبقه‌بندی است.</p>
+</div>
+
+<h2><span class="qn">3</span>همان وظایف، با نام‌های کتاب Tan (اسلاید 57 و 58)</h2>
+<p>اسلاید 57 فهرست دیگری با چهار وظیفه دارد. دو فهرست از دو کتاب مختلف آمده‌اند و اسلایدها ربطشان را نگفته‌اند:<sup class="cite"><a href="#s1">1</a></sup><sup class="cite"><a href="#s4">4</a></sup></p>
+<div class="table-wrap"><table>
+  <tr><th>نام در اسلاید 58 (Tan)</th><th>معادل در اسلاید 47</th></tr>
+  <tr><td>مدل‌سازی پیش‌بینانه <span class="en">Predictive Modeling</span></td><td>رگرسیون + طبقه‌بندی + پیش‌بینی</td></tr>
+  <tr><td>تحلیل خوشه <span class="en">Cluster Analysis</span></td><td>خوشه‌بندی</td></tr>
+  <tr><td>تحلیل انجمنی <span class="en">Association Analysis</span></td><td>انجمنی</td></tr>
+  <tr><td>تشخیص ناهنجاری <span class="en">Anomaly Detection</span></td><td><strong>در فهرست 47 نیست.</strong> یافتن رکوردهای غیرعادی، مثل تقلب یا محصول معیوب. ابزار سادهٔ آن را در درس‌های 6 و 7 می‌سازید (3σ و IQR).</td></tr>
+</table></div>
+
+<h2><span class="qn">4</span>کاربردها: کدام وظیفه پشت هر کدام است؟</h2>
+<p>اسلایدهای 24 تا 33 هشت حوزه را نشان می‌دهند. این جدول هر حوزه را به وظیفهٔ غالبش وصل می‌کند:<sup class="cite"><a href="#s1">1</a></sup></p>
+<div class="table-wrap"><table>
+  <tr><th>حوزه</th><th>کار</th><th>وظیفه</th></tr>
+  <tr><td>سلامت</td><td>پیش‌بینی پیامد بیمار</td><td>طبقه‌بندی / پیش‌بینی</td></tr>
+  <tr><td>آموزش</td><td>گروه‌بندی یادگیرنده‌ها؛ رابطهٔ رفتار و نمره</td><td>خوشه‌بندی / انجمنی</td></tr>
+  <tr><td>خرده‌فروشی</td><td>تحلیل سبد خرید</td><td>انجمنی</td></tr>
+  <tr><td>تشخیص دروغ</td><td>دروغ/راست از روی تصویر چهره</td><td>طبقه‌بندی</td></tr>
+  <tr><td>مالی و بانکداری</td><td>تقلب؛ ریسک مشتری؛ بخش‌بندی</td><td>ناهنجاری / طبقه‌بندی / خوشه‌بندی</td></tr>
+  <tr><td>تولید</td><td>بهینه‌سازی فرایند و کیفیت</td><td>رگرسیون / ناهنجاری</td></tr>
+  <tr><td>CRM</td><td>شناسایی، جذب و نگهداشت مشتری</td><td>خوشه‌بندی / طبقه‌بندی</td></tr>
+</table></div>
+<div class="callout warn">
+  <span class="label"><span class="tag warn">احتیاط</span> تشخیص دروغ (اسلاید 27)</span>
+  تشخیص دروغ از روی چهره پشتوانهٔ علمی ضعیفی دارد، چون حالت چهره نشانهٔ قابل اعتمادی از دروغ نیست. این مثال را نمونه‌ای از «طبقه‌بندی تصویر» بدانید، نه کاربردی جاافتاده.
+</div>
+
+<h2><span class="qn">5</span>بیش‌برازش: مهم‌ترین چالش برای یادگیری ماشین</h2>
+<p>اسلاید 62: بیش‌برازش (<span class="en">overfitting</span>) یعنی مدل دادهٔ آموزشی را با نویز و داده‌های پرتش «حفظ» می‌کند. روی دادهٔ آموزشی عالی است و روی دادهٔ تازه ضعیف.<sup class="cite"><a href="#s1">1</a></sup> مثل دانشجویی که جواب‌های نمونه‌سؤال را حفظ کرده ولی سؤال تازه را نمی‌تواند حل کند.</p>
+<p>تنها راه فهمیدنش این است که مدل را روی داده‌ای بسنجیم که <strong>در آموزش ندیده</strong>. برای همین داده را تقسیم می‌کنیم:<sup class="cite"><a href="#s2">2</a></sup></p>
+<div class="split" aria-label="تقسیم داده">
+  <div style="width:70%;background:var(--accent)">آموزش</div>
+  <div style="width:15%;background:var(--warn)">اعتبارسنجی</div>
+  <div style="width:15%;background:var(--good)">آزمون</div>
+</div>
+<p class="cap">نسبت‌ها فقط نمونه‌اند. دورهٔ گوگل می‌گوید درصد ثابتی وجود ندارد، ولی مجموعهٔ آزمون باید نمایندهٔ دادهٔ واقعی باشد و هیچ رکورد تکراری با مجموعهٔ آموزش نداشته باشد.<sup class="cite"><a href="#s2">2</a></sup></p>
+<ul>
+  <li><strong>نشانه:</strong> دقت آموزش خیلی بالا، دقت آزمون خیلی پایین‌تر.</li>
+  <li><strong>علت‌های رایج:</strong> مدل بیش از حد پیچیده، یا دادهٔ آموزشی کم یا غیرنماینده.<sup class="cite"><a href="#s5">5</a></sup></li>
+  <li><strong>راه‌حل‌ها (اسلاید 62):</strong> اعتبارسنجی دقیق مدل و منظم‌سازی (<span class="en">regularization</span>)؛ همچنین مدل ساده‌تر یا دادهٔ بیشتر.</li>
+</ul>
+<p>سه چالش دیگر اسلاید 60: <strong>کلان‌داده</strong> (ذخیره و پردازش حجم زیاد)، <strong>هزینهٔ مقیاس</strong> (هزینهٔ محاسبه با حجم داده بالا می‌رود) و <strong>حریم خصوصی و امنیت</strong> (حفاظت از دادهٔ حساس).<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2>تمرین 1: کدام وظیفه؟</h2>
+<div class="exercise" data-kind="match" data-choices="reg:رگرسیون|cls:طبقه‌بندی|clu:خوشه‌بندی|asc:انجمنی|ano:ناهنجاری">
+  <p class="q">برای هر مسئله وظیفهٔ اصلی را انتخاب کنید. اول بپرسید: متغیر هدف داریم؟ اگر داریم، عدد پیوسته است یا دسته؟</p>
+  <div class="match-row" data-answer="reg"><span>حدس زدن قیمت یک آپارتمان از روی متراژ، محله و سال ساخت</span><p class="why">هدف داریم و عدد پیوسته است.</p></div>
+  <div class="match-row" data-answer="cls"><span>اینکه یک دانشجو مشروط می‌شود یا نه</span><p class="why">هدف دو دسته دارد: بله یا نه.</p></div>
+  <div class="match-row" data-answer="clu"><span>گروه‌بندی مشتری‌های یک فروشگاه اینترنتی، بدون هیچ برچسب قبلی</span><p class="why">هدفی نداریم؛ گروه‌ها از شباهت ساخته می‌شوند.</p></div>
+  <div class="match-row" data-answer="asc"><span>کشف اینکه کسانی که کتاب الف را می‌خرند معمولاً کتاب ب را هم می‌خرند</span><p class="why">هم‌رخدادی اقلام: «اگر الف آنگاه ب».</p></div>
+  <div class="match-row" data-answer="ano"><span>پیدا کردن چند تراکنش کارت که با رفتار همیشگی صاحبش جور نیست</span><p class="why">یافتن رکوردهای غیرعادی.</p></div>
+  <div class="match-row" data-answer="cls"><span>تشخیص اینکه عکس یک برگ مال کدام یک از 10 نوع گیاه است</span><p class="why">خروجی یکی از 10 دسته است. چند دسته بودن آن را رگرسیون نمی‌کند.</p></div>
+  <div class="match-row" data-answer="reg"><span>حدس زدن نمرهٔ پایان‌ترم (0 تا 20) از روی نمرهٔ میان‌ترم و حضور</span><p class="why">نمرهٔ 14.75 معنا دارد، پس عدد پیوسته است.</p></div>
+  <div class="match-row" data-answer="cls"><span>حدس زدن اینکه مشتری کدام «کد استان» را وارد می‌کند</span><p class="why">کد استان عدد است ولی 2.5 معنا ندارد؛ دسته‌ای است.</p></div>
+</div>
+
+<h2>تمرین 2: با نظارت یا بدون نظارت؟</h2>
+<div class="exercise" data-kind="match" data-choices="sup:با نظارت|uns:بدون نظارت">
+  <p class="q">فقط به این فکر کنید که در داده‌های آموزشی ستون جواب وجود دارد یا نه.</p>
+  <div class="match-row" data-answer="sup"><span>10 هزار ایمیل که هر کدام برچسب «اسپم» یا «عادی» دارند</span><p class="why">برچسب، یعنی متغیر هدف، وجود دارد.</p></div>
+  <div class="match-row" data-answer="uns"><span>10 هزار سبد خرید، بدون هیچ ستون اضافه</span><p class="why">ستون جوابی نیست؛ دنبال الگو در خود سبدهاییم.</p></div>
+  <div class="match-row" data-answer="sup"><span>سوابق 5 سال وام‌ها، با ستون «پس داده شد / نشد»</span><p class="why">جواب هر رکورد معلوم است.</p></div>
+  <div class="match-row" data-answer="uns"><span>متن هزار مقاله که می‌خواهیم بر اساس موضوع گروه‌بندی شوند، بدون فهرست موضوع</span><p class="why">گروه‌ها از قبل تعریف نشده‌اند: خوشه‌بندی.</p></div>
+</div>
+
+<h2>تمرین 3: بیش‌برازش</h2>
+<div class="exercise" data-kind="mcq">
+  <p class="q">مدلی روی دادهٔ آموزشی دقت 99% و روی دادهٔ آزمون دقت 62% دارد. بهترین تشخیص کدام است؟</p>
+  <div class="options">
+    <button data-correct data-why="فاصلهٔ زیاد آموزش و آزمون نشانهٔ اصلی بیش‌برازش است: مدل حفظ کرده، تعمیم نداده.">مدل دادهٔ آموزشی را حفظ کرده است</button>
+    <button data-why="مدل ضعیف (کم‌برازش) روی دادهٔ آموزشی هم بد است؛ اینجا 99% است.">مدل برای این مسئله خیلی ساده است</button>
+    <button data-why="دقت آزمون را باید جدی گرفت؛ همان چیزی است که در دنیای واقعی می‌بینیم.">دادهٔ آزمون اشتباه انتخاب شده است</button>
+    <button data-why="هیچ مدلی روی دادهٔ تازه عالی نیست، ولی فاصلهٔ 37 درصدی عادی نیست.">این فاصله در همهٔ مدل‌ها طبیعی است</button>
+  </div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">در اسلاید 53، واژهٔ «estimation» به کدام وظیفه اشاره دارد؟</p>
+  <div class="options">
+    <button data-correct data-why="کتاب Larose رگرسیون را Estimation می‌نامد.">رگرسیون، یعنی تخمین عدد پیوسته</button>
+    <button data-why="طبقه‌بندی جداگانه در همان جمله آمده است.">طبقه‌بندی، یعنی تخمین یک دسته</button>
+    <button data-why="خوشه‌بندی متغیر هدف ندارد که تخمین زده شود.">خوشه‌بندی، یعنی تخمین گروه‌ها</button>
+    <button data-why="آمار توصیفی جزو وظایف داده‌کاوی نیامده است.">میانگین، یعنی تخمین مرکز داده</button>
+  </div>
+</div>
+
+<h2>معیار پایان درس 3</h2>
+<details class="recall">
+  <summary>پرسش‌های تصمیم را بدون نگاه بنویسید؛ بعد باز کنید</summary>
+  <p><span class="qn">1</span>متغیر هدف داریم؟ نه ← بدون نظارت: شباهت (خوشه‌بندی)، هم‌رخدادی (انجمنی) یا غیرعادی بودن (ناهنجاری). بله ← با نظارت. 2. هدف عدد پیوسته است (2.5 معنا دارد)؟ رگرسیون؛ وگرنه طبقه‌بندی. 3. دربارهٔ آینده است؟ پیش‌بینی. بیش‌برازش = عالی روی آموزش، ضعیف روی آزمون؛ فقط با دادهٔ دیده‌نشده معلوم می‌شود.</p>
+</details>
+<p>در <code>ml/work/lesson-03.md</code> شش مسئله از رشته یا زندگی خودتان بنویسید. برای هر کدام بگویید با نظارت است یا نه، کدام وظیفه است، و متغیر هدفش چیست (یا «ندارد»). برای من بفرستید.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">دورهٔ یادگیری ماشین گوگل: Dividing the original dataset</a>. بخوانید چرا سه مجموعه لازم است و یک مجموعهٔ آزمون خوب چه ویژگی‌هایی دارد. این صفحه پلی است به جلسه‌های بعد درس.
+</div>
+
+<div class="ask">
+  <strong>سؤال دارید؟</strong> مثلاً اگر مسئله‌ای دارید که نمی‌دانید طبقه‌بندی است یا رگرسیون، یا فرق «اعتبارسنجی» و «آزمون» روشن نیست، در چت بپرسید.
+</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1">اسلایدهای درس: Introduction (فقط در اختیار دانشجویان درس)، ص 23 تا 33 و 46 تا 62</li>
+  <li id="s2"><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google Machine Learning Crash Course — Dividing the original dataset</a></li>
+  <li id="s3"><a href="https://www.oreilly.com/library/view/discovering-knowledge-in/9781118873571/c01.xhtml">Larose & Larose — Discovering Knowledge in Data, 2nd ed., فصل 1 (Tasks)</a></li>
+  <li id="s4"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/index.php">Tan et al. — Introduction to Data Mining, 2nd ed., فصل 1</a></li>
+  <li id="s5"><a href="https://developers.google.com/machine-learning/crash-course/generalization/peril-of-overfitting">Google MLCC — The peril of overfitting</a></li>
+</ol>
+
+<nav class="footer-nav">
+  <span><a href="0002-crisp-dm.html">→ درس قبل</a> · مرجع: <a href="../reference/tasks.html">برگهٔ وظایف</a></span>
+  <span><a href="0004-association-rules.html">درس بعد ←</a></span>
+</nav>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

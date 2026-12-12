@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gini و Entropy با دست</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 11 از 11 · حدود 35 دقیقه · ریاضی برای یادگیری ماشین · مرور ترکیبی جلسهٔ درخت تصمیم</p>
+<h1>Gini، Entropy و Gain با دست</h1>
+<p class="lede">این درس درس‌های 9 و 10 را کنار هم می‌گذارد. در پایان باید بتوانید برای هر گره Gini، Entropy و Classification error را حساب کنید، و برای یک شکاف، ناخالصی وزنی فرزندها و Gain را. معنای این عددها را درس‌های 11 و 12 دورهٔ ml توضیح می‌دهند؛ اینجا فقط <strong>مکانیک محاسبه</strong> است.</p>
+
+<p class="used">درس‌های 11، 12 و 14 دورهٔ ml: هر جا ناخالصی یا Gain باید حساب شود.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از درس 9 و 10.</p>
+  <div class="num-row" data-answer="0.25"><span><span class="l">p</span> کلاس اول در گره <span class="l">(2, 6)</span></span><p class="why"><span class="l">2/8 = 0.25</span></p></div>
+  <div class="num-row" data-answer="-2"><span><span class="l">log<sub>2</sub> 0.25</span></span><p class="why"><span class="l">2<sup>−2</sup> = 1/4</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>سه فرمول، یک جدول</h2>
+<div class="f">Gini = 1 − Σ p<sub>i</sub>² &nbsp;&nbsp;·&nbsp;&nbsp; Entropy = −Σ p<sub>i</sub> log<sub>2</sub> p<sub>i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; Error = 1 − max p<sub>i</sub></div>
+<p>دستور پنج‌قدمی درس 8 اینجا هم کار می‌کند. قدم 3 یعنی جدول: یک سطر برای هر کلاس و یک ستون برای هر تکه.</p>
+<h3>مثال: گرهٔ <span class="l">(1, 5)</span>، یعنی 1 رکورد کلاس 0 و 5 رکورد کلاس 1 (اسلاید 30، گرهٔ N2)</h3>
+<div class="table-wrap"><table>
+  <tr><th>کلاس</th><th class="num">تعداد</th><th class="num">p</th><th class="num">p²</th><th class="num">log<sub>2</sub> p</th><th class="num">−p · log<sub>2</sub> p</th></tr>
+  <tr><td>0</td><td class="num">1</td><td class="num">1/6 ≈ .167</td><td class="num">1/36 ≈ .028</td><td class="num">−2.585</td><td class="num">.431</td></tr>
+  <tr><td>1</td><td class="num">5</td><td class="num">5/6 ≈ .833</td><td class="num">25/36 ≈ .694</td><td class="num">−0.263</td><td class="num">.219</td></tr>
+  <tr><td><strong>جمع</strong></td><td class="num">6</td><td class="num">1 ✓</td><td class="num">26/36 ≈ .722</td><td class="num"></td><td class="num">.650</td></tr>
+</table></div>
+<ul>
+  <li><strong>Gini</strong> = <span class="l">1 − 26/36 = 10/36 ≈ 0.278</span></li>
+  <li><strong>Entropy</strong> = جمع ستون آخر = <span class="l">0.431 + 0.219 = 0.650</span></li>
+  <li><strong>Error</strong> = <span class="l">1 − 5/6 = 1/6 ≈ 0.167</span></li>
+</ul>
+<div class="callout good">
+  <span class="label">میان‌بر برای دو کلاس</span>
+  با دو کلاس و سهم <span class="l">p</span> و <span class="l">1 − p</span>: <span class="l">Gini = 2p(1 − p)</span>. مثال: <span class="l">2 × 1/6 × 5/6 = 10/36</span> ✓. برای چک کردن جواب مفید است.
+</div>
+
+<h2><span class="qn">2</span>آزمون عقل سلیم برای ناخالصی</h2>
+<div class="table-wrap"><table>
+  <tr><th>گره</th><th class="num">Gini</th><th class="num">Entropy</th><th class="num">Error</th><th>یعنی</th></tr>
+  <tr><td class="num">(0, 6)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>خالص؛ کمترین ممکن</td></tr>
+  <tr><td class="num">(1, 5)</td><td class="num">.278</td><td class="num">.650</td><td class="num">.167</td><td></td></tr>
+  <tr><td class="num">(2, 4)</td><td class="num">.444</td><td class="num">.918</td><td class="num">.333</td><td></td></tr>
+  <tr><td class="num">(3, 3)</td><td class="num">.5</td><td class="num">1</td><td class="num">.5</td><td>نصف‌نصف؛ بیشترین ممکن با 2 کلاس</td></tr>
+  <tr><td class="num">(2, 2, 2)</td><td class="num">.667</td><td class="num">1.585</td><td class="num">.667</td><td>بیشترین ممکن با 3 کلاس</td></tr>
+</table></div>
+<ul>
+  <li>هر سه <strong>هرگز منفی نیستند</strong>. اگر منفی شد، جایی اشتباه کرده‌اید.</li>
+  <li>با 2 کلاس، Gini و Error حداکثر 0.5 و Entropy حداکثر 1 است. با c کلاس: Gini و Error حداکثر <span class="l">1 − 1/c</span>، Entropy حداکثر <span class="l">log<sub>2</sub> c</span>.</li>
+  <li><span class="l">(1, 5)</span> و <span class="l">(5, 1)</span> ناخالصی یکسان دارند؛ مهم فقط ترکیب سهم‌هاست، نه اینکه کدام کلاس بیشتر است.</li>
+</ul>
+
+<h2><span class="qn">3</span>یک شکاف کامل: ناخالصی وزنی و Gain</h2>
+<p>داده‌های وام (اسلاید 33): گرهٔ والد <span class="l">(3 Yes, 7 No)</span>. شکاف «مالک خانه»: فرزند «بله» <span class="l">(0, 3)</span> و فرزند «نه» <span class="l">(3, 4)</span>.</p>
+<ol class="trace">
+  <li><strong>ناخالصی والد:</strong> <span class="l">Entropy(3, 7) = .521 + .360 = 0.881</span> · <span class="l">Gini(3, 7) = 1 − .09 − .49 = 0.42</span></li>
+  <li><strong>ناخالصی هر فرزند:</strong> <span class="l">(0, 3)</span> خالص است: 0. <span class="l">Entropy(3, 4) = 0.985</span> · <span class="l">Gini(3, 4) = 1 − 9/49 − 16/49 = 24/49 ≈ 0.490</span></li>
+  <li><strong>میانگین وزنی (درس 9):</strong> Entropy: <span class="l">3/10 × 0 + 7/10 × 0.985 = 0.690</span> · Gini: <span class="l">7/10 × 0.490 = 0.343</span></li>
+  <li><strong>Gain = والد − وزنی:</strong> <span class="l">0.881 − 0.690 = 0.191</span> · کاهش Gini: <span class="l">0.42 − 0.343 = 0.077</span></li>
+  <li><strong>چک:</strong> Gain منفی نیست ✓؛ ناخالصی وزنی از والد بیشتر نیست ✓.</li>
+</ol>
+<div class="widget" data-widget="split" data-children="HomeOwner=Yes: 0 3
+HomeOwner=No: 3 4"></div>
+<p>در ماشین‌حساب بالا عددها را عوض کنید و جواب‌های دستی‌تان را با آن چک کنید. یک ماشین‌حساب تک‌گره هم اینجاست:</p>
+<div class="widget" data-widget="impurity" data-counts="1, 5"></div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">با دست حساب کنید، بعد با ماشین‌حساب‌های بالا چک کنید (تا 2 رقم اعشار).</p>
+  <div class="num-row" data-answer="0.32" data-tol="0.005"><span>Gini گرهٔ <span class="l">(4, 1)</span></span><p class="why"><span class="l">1 − (16 + 1)/25 = 8/25 = 0.32</span> · یا <span class="l">2 × 0.8 × 0.2</span></p></div>
+  <div class="num-row" data-answer="0.722" data-tol="0.005"><span>Entropy گرهٔ <span class="l">(4, 1)</span></span><p class="why"><span class="l">−0.8 log<sub>2</sub> 0.8 − 0.2 log<sub>2</sub> 0.2 = 0.258 + 0.464 = 0.722</span></p></div>
+  <div class="num-row" data-answer="0.2" data-tol="0.005"><span>Error گرهٔ <span class="l">(4, 1)</span></span><p class="why"><span class="l">1 − 4/5 = 0.2</span></p></div>
+  <div class="num-row" data-answer="0.32" data-tol="0.005"><span>والد <span class="l">(5, 5)</span> به <span class="l">(4, 1)</span> و <span class="l">(1, 4)</span>: Gini وزنی</span><p class="why"><span class="l">5/10 × 0.32 + 5/10 × 0.32 = 0.32</span></p></div>
+  <div class="num-row" data-answer="0.278" data-tol="0.005"><span>همان شکاف: Gain (با Entropy)</span><p class="why">Entropy والد 1 است، وزنی <span class="l">0.722</span>: <span class="l">1 − 0.722 = 0.278</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">کسی برای یک شکاف Gain برابر <span class="l">−0.06</span> به دست آورده است. چه نتیجه‌ای می‌گیرید؟</p>
+  <div class="options">
+    <button data-correct data-why="درست. ناخالصی وزنی فرزندها هرگز از والد بیشتر نیست، پس Gain همیشه ≥ 0 است. عدد منفی یعنی خطای محاسبه (همان اشتباه اسلایدهای 100 تا 114).">حتماً اشتباه محاسبه است؛ Gain هرگز منفی نمی‌شود</button>
+    <button data-why="Gain منفی ممکن نیست؛ شکاف بد Gain نزدیک صفر دارد، نه منفی.">یعنی این شکاف داده را نامنظم‌تر کرده است</button>
+    <button data-why="تعداد کلاس‌ها روی علامت Gain اثری ندارد.">یعنی بیش از دو کلاس داریم</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان (ترکیبی)</h2>
+<div class="drill" data-types="prop,wavg,log2,plogp,gini,ent" data-goal="10"></div>
+
+<h2>معیار پایان درس 11</h2>
+<details class="recall">
+  <summary>از حفظ: سه فرمول ناخالصی، حداکثر هر کدام با 2 کلاس، و چهار قدم Gain. بعد باز کنید</summary>
+  <p><span class="l">Gini = 1 − Σp²</span>، <span class="l">Entropy = −Σ p log<sub>2</sub> p</span>، <span class="l">Error = 1 − max p</span>. با 2 کلاس: 0.5، 1، 0.5. Gain: ناخالصی والد ← ناخالصی هر فرزند ← میانگین وزنی با <span class="l">N<sub>j</sub>/N</span> ← والد منهای وزنی (هرگز منفی).</p>
+</details>
+<p>10 جواب درست پشت سر هم در تمرین ترکیبی، و برگهٔ <code>math/work/lesson-11.md</code>. بعد بروید سراغ <a href="../../../ml/docs/lessons/0011-impurity-measures.html">درس 11 دورهٔ ml</a>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (25 دقیقه)</span>
+  <a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">Tan و همکاران، فصل 4</a>، بخش «Measures for Selecting the Best Split»: همین جدول‌ها با گره‌های N1 تا N3.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> عکس محاسبهٔ دستی‌تان را بفرستید تا ببینیم کجا با ماشین‌حساب فرق کرده است.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf">Tan, Steinbach, Kumar — Introduction to Data Mining, ch. 4</a></li>
+  <li id="s2">اسلایدهای Decision Tree (فقط در اختیار دانشجویان درس)، ص 29 تا 34</li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0010-logarithm-base-2.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a> · <a href="../reference/roadmap.html">نقشهٔ دوره</a></span>
+  <span><a href="../../../ml/docs/lessons/0011-impurity-measures.html">درس 11 دورهٔ ml ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>
