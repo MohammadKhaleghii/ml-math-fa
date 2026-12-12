@@ -41,6 +41,15 @@
   <tr><td class="fx">log<sub>2</sub> x</td><td>لگاریتم پایهٔ دو ایکس</td><td>2 به توان چند می‌شود x؟ ماشین‌حساب: <span class="l">log x ÷ log 2</span></td><td>10</td></tr>
   <tr><td class="fx">0 · log<sub>2</sub> 0 = 0</td><td>قرارداد</td><td>کلاسی که در گره نیست، 0 حساب می‌شود</td><td>10</td></tr>
   <tr><td class="fx">Ω</td><td>اُمگا</td><td>جریمهٔ هر برگ در خطای تعمیم</td><td>ml 13</td></tr>
+  <tr><td class="fx">P(A)</td><td>پی آ · احتمال A</td><td>حالت‌های مطلوب ÷ همهٔ حالت‌ها؛ بین 0 و 1</td><td>12</td></tr>
+  <tr><td class="fx">P(not A) = 1 − P(A)</td><td>احتمال «A نه»</td><td>متمم: همهٔ حالت‌هایی که A نیستند</td><td>12</td></tr>
+  <tr><td class="fx">P(A|B)</td><td>احتمال A به شرط B</td><td>فقط در بین حالت‌های B، سهم A</td><td>13</td></tr>
+  <tr><td class="fx">d(x, y)</td><td>فاصلهٔ x و y</td><td>فاصلهٔ دو رکورد (دو نقطه)</td><td>14</td></tr>
+  <tr><td class="fx">|x<sub>1</sub> − y<sub>1</sub>|</td><td>قدر مطلق تفاضل ویژگی اول</td><td>اختلاف دو رکورد در یک ویژگی</td><td>14</td></tr>
+  <tr><td class="fx">√(Σ (x<sub>i</sub> − y<sub>i</sub>)²)</td><td>جذر جمع مربع اختلاف‌ها</td><td>فاصلهٔ اقلیدسی</td><td>14</td></tr>
+  <tr><td class="fx">a , b در y = a + b·x</td><td>عرض از مبدأ · شیب</td><td>a: مقدار y وقتی x = 0؛ b: تغییر y به ازای یک واحد x</td><td>15</td></tr>
+  <tr><td class="fx">ŷ</td><td>وای هَت</td><td>مقدار پیش‌بینی‌شده (نه واقعی)</td><td>15</td></tr>
+  <tr><td class="fx">e = y − ŷ</td><td>باقیمانده</td><td>واقعی منهای پیش‌بینی؛ مثبت یعنی مدل کم حدس زده</td><td>15</td></tr>
 </table></div>
 
 <h2>فرمول‌های دورهٔ ml، بلند خوانده</h2>
@@ -69,6 +78,12 @@
   <tr><td class="fx">Gain = I(parent) − Σ (N<sub>j</sub>/N) · I(j)</td><td>ناخالصی والد منهای میانگین وزنی فرزندها</td><td>12</td></tr>
   <tr><td class="fx">Gain ratio = Gain / Split info</td><td>سود تقسیم بر Entropy اندازهٔ شاخه‌ها</td><td>12</td></tr>
   <tr><td class="fx">err<sub>gen</sub> = (e + Ω·k) / N</td><td>خطاهای آموزش به‌اضافهٔ جریمهٔ برگ‌ها، تقسیم بر تعداد رکوردها</td><td>13</td></tr>
+  <tr><td class="fx">P(A|B) = P(B|A) · P(A) / P(B)</td><td>قاعدهٔ بیز: احتمال B به شرط A، ضرب در احتمال A، تقسیم بر احتمال B</td><td>Naive Bayes (ریاضی 13)</td></tr>
+  <tr><td class="fx">d = √((x<sub>1</sub> − y<sub>1</sub>)² + (x<sub>2</sub> − y<sub>2</sub>)²)</td><td>فاصلهٔ اقلیدسی: اختلاف هر ویژگی به توان دو، جمع، جذر</td><td>k-NN، k-means (ریاضی 14)</td></tr>
+  <tr><td class="fx">d = |x<sub>1</sub> − y<sub>1</sub>| + |x<sub>2</sub> − y<sub>2</sub>|</td><td>فاصلهٔ منهتن: قدر مطلق اختلاف‌ها، جمع</td><td>k-NN (ریاضی 14)</td></tr>
+  <tr><td class="fx">b = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</td><td>شیب: تغییر y تقسیم بر تغییر x</td><td>رگرسیون خطی (ریاضی 15)</td></tr>
+  <tr><td class="fx">e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub></td><td>باقیمانده: واقعی منهای پیش‌بینی</td><td>رگرسیون خطی (ریاضی 15)</td></tr>
+  <tr><td class="fx">SSE = Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</td><td>مجموع مربع باقیمانده‌ها؛ هرچه کمتر، خط بهتر</td><td>رگرسیون خطی (ریاضی 15)</td></tr>
 </table></div>
 
 <div class="grid-2">

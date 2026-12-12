@@ -23,6 +23,12 @@ Weak on math? Do the [math course](../../math/docs/README.md) alongside (math 9�
 | 13 | [Overfitting and pruning](lessons/0013-overfitting-and-pruning.html) | [lesson-13](../work/lesson-13.md) | [Decision-tree sheet](reference/decision-tree.html) |
 | 14 | [Build a tree by hand (capstone)](lessons/0014-build-a-tree-by-hand.html) | [lesson-14](../work/lesson-14.md) | [Slide errata](reference/errata.html) |
 
+**Mock exams** (timed, interleaved, worked solutions, review links): [Introduction, lessons 1–4](reference/exam-intro.html) · [Statistics, lessons 5–8](reference/exam-statistics.html) · [Decision tree, lessons 9–14](reference/exam-decision-tree.html)
+
+**Optional Python track:** [notebooks](../notebooks/README.md) that redo each session's hand calculations with pandas and scikit-learn (Colab links inside).
+
+**Progress:** lessons have a "finished" button and drill-mastery marks, saved in your browser; the roadmap shows a summary.
+
 ## Other files
 
 | File / folder | What it is |
@@ -32,7 +38,7 @@ Weak on math? Do the [math course](../../math/docs/README.md) alongside (math 9�
 | [reference/booklet.html](reference/booklet.html) | All content of the first two decks on one page, corrected, with a box-plot calculator |
 | [reference/decision-tree.html](reference/decision-tree.html) | Decision-tree formulas, split rules, worked numbers, pruning, algorithms, with impurity/split/threshold calculators |
 | [reference/errata.html](reference/errata.html) | Every place the slides are wrong or need a caveat |
-| [assets/](assets/) | Shared RTL stylesheet; quiz widgets (multiple choice, matching, numeric answers, checklists); stats calculator, box plot, normal curve, z-score; association-rule calculator; CRISP-DM diagram; decision-tree calculators (`tree.js`) |
+| [assets/](assets/) | Shared RTL stylesheet; quiz widgets (multiple choice, matching, numeric answers, checklists); stats calculator, box plot, normal curve, z-score; association-rule calculator; CRISP-DM diagram; decision-tree calculators (`tree.js`); mock-exam engine (`exam.js`); browser-stored progress (`progress.js`) |
 | `learning-records/`, `GLOSSARY.md` | Created with the first real evidence of learning, not before |
 
 A lesson is finished only when its completion test passes. Leave a day between lessons.

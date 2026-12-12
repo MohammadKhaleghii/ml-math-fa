@@ -17,6 +17,14 @@
   تعریف لگاریتم به‌عنوان «توان گم‌شده» و تبدیل بین شکل توانی و لگاریتمی. Use for: درس 10. **منبع اصلی درس 10.**
 - [Tan, Steinbach, Kumar — *Introduction to Data Mining*, ch. 4 (PDF رایگان)](https://www-users.cse.umn.edu/~kumar001/dmbook/ch4.pdf)
   جدول‌های Entropy و Gini برای گره‌ها و قرارداد `0 log2 0 = 0`. Use for: درس‌های 10 و 11.
+- [OpenStax — *Introductory Statistics 2e*, ch. 3 Probability Topics](https://openstax.org/books/introductory-statistics-2e/pages/3-introduction)
+  احتمال، متمم، «و» و «یا»، احتمال شرطی، جدول توافقی و استقلال، با مثال‌های ساده. Use for: درس‌های 12 و 13. **منبع اصلی درس‌های 12 و 13.**
+- [OpenStax — *Elementary Algebra 2e*, ch. 4 Graphs](https://openstax.org/books/elementary-algebra-2e/pages/4-introduction)
+  محور مختصات، شیب خط و معادلهٔ `y = mx + b`. Use for: درس 15.
+- [OpenStax — *Introductory Statistics 2e*, ch. 12 Linear Regression and Correlation](https://openstax.org/books/introductory-statistics-2e/pages/12-introduction)
+  خط رگرسیون، باقیمانده و کمترین مربعات. Use for: درس 15 و جلسهٔ رگرسیون خطی دورهٔ ml.
+- [scikit-learn — Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html)
+  مستندات رسمی k-NN و معیارهای فاصله (اقلیدسی، منهتن). Use for: درس 14، برای دیدن اینکه همین فرمول‌ها در کتابخانهٔ واقعی چطور به کار می‌روند.
 - [NIST — Percentiles](https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm)
   فرمول درون‌یابی صدک. Use for: درس 7.
 

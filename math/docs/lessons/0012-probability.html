@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمال</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 12 از 15 · حدود 30 دقیقه · ریاضی برای یادگیری ماشین · آمادگی جلسه‌های بعد</p>
+<h1>احتمال: «از همهٔ حالت‌ها، چند تا؟»</h1>
+<p class="lede">در پایان این درس باید بتوانید احتمال یک پیشامد را از روی شمارش حساب کنید، متمم آن را بگویید، احتمال «و» و «یا» را از یک جدول شمارش بخوانید، و بدانید چرا احتمال همیشه بین 0 و 1 است.</p>
+
+<p class="used">جلسه‌های بعدی درس، مثل <strong>Naive Bayes</strong> و هر مدلی که به‌جای یک برچسب، «احتمال هر کلاس» را می‌دهد (مثل رگرسیون لجستیک). سهم کلاس‌ها در درخت تصمیم (درس 9 همین دوره) هم در واقع احتمال است.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از درس 2 و 9.</p>
+  <div class="num-row" data-answer="0.4"><span><span class="l">12/30</span> به اعشار</span><p class="why"><span class="l">12 ÷ 30 = 0.4</span></p></div>
+  <div class="num-row" data-answer="0.65"><span><span class="l">1 − 0.35</span></span><p class="why"><span class="l">0.65</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>احتمال = حالت‌های مطلوب ÷ همهٔ حالت‌ها</h2>
+<p>در کلاسی 30 نفره، 12 نفر خوابگاهی‌اند. استاد یک نفر را تصادفی برای ارائه صدا می‌زند. احتمال اینکه خوابگاهی باشد چقدر است؟</p>
+<div class="f">P(خوابگاهی) = <span class="fr"><i>12</i><i>30</i></span> = 0.4<small>P را «احتمالِ …» بخوانید. «تصادفی» یعنی همهٔ 30 نفر شانس برابر دارند.</small></div>
+<p>این دقیقاً همان «سهم» درس 9 است: تعداد ÷ کل. فقط حالا آن را به‌صورت «شانس» می‌خوانیم.<sup class="cite"><a href="#s1">1</a></sup></p>
+<ul>
+  <li><strong>همیشه بین 0 و 1:</strong> <span class="l">P = 0</span> یعنی غیرممکن، <span class="l">P = 1</span> یعنی حتمی. اگر جوابی مثل <span class="l">1.2</span> یا <span class="l">−0.3</span> گرفتید، حتماً اشتباه کرده‌اید.</li>
+  <li><strong>درصد هم می‌شود:</strong> <span class="l">0.4 = 40%</span>.</li>
+  <li><strong>تاس:</strong> شش حالت برابر. <span class="l">P(<bdi>زوج</bdi>) = 3/6 = 0.5</span>، چون 2، 4 و 6 مطلوب‌اند.</li>
+</ul>
+
+<h2><span class="qn">2</span>متمم: «اتفاق نیفتد»</h2>
+<p>هر پیشامد یا رخ می‌دهد یا نمی‌دهد، و جمع این دو 1 است:</p>
+<div class="f">P(نه A) = 1 − P(A)<small>مثال: P(خوابگاهی نباشد) = 1 − 0.4 = 0.6</small></div>
+<p>این همان قاعدهٔ «جمع سهم‌ها 1 است» از درس 9 است. وقتی شمردن «نشدن» سخت‌تر است، اول «شدن» را حساب کنید و از 1 کم کنید.</p>
+
+<h2><span class="qn">3</span>«و» و «یا» از روی جدول شمارش</h2>
+<p>از 40 دانشجوی یک ورودی پرسیدیم: لپ‌تاپ دارید؟ کار پاره‌وقت دارید؟</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th class="num">کار دارد</th><th class="num">کار ندارد</th><th class="num">جمع</th></tr>
+  <tr><th>لپ‌تاپ دارد</th><td class="num">10</td><td class="num">18</td><td class="num">28</td></tr>
+  <tr><th>لپ‌تاپ ندارد</th><td class="num">4</td><td class="num">8</td><td class="num">12</td></tr>
+  <tr><th>جمع</th><td class="num">14</td><td class="num">26</td><td class="num">40</td></tr>
+</table></div>
+<ul>
+  <li><span class="l">P(<bdi>لپ‌تاپ</bdi>) = 28/40 = 0.7</span> و <span class="l">P(<bdi>کار</bdi>) = 14/40 = 0.35</span>: از ستون و سطر «جمع».</li>
+  <li><strong>«و»</strong> یعنی هر دو با هم، یعنی یک خانهٔ جدول: <span class="l">P(<bdi>لپ‌تاپ و کار</bdi>) = 10/40 = 0.25</span>.</li>
+  <li><strong>«یا»</strong> یعنی دست‌کم یکی: همهٔ خانه‌ها جز «هیچ‌کدام»: <span class="l">(10 + 18 + 4)/40 = 32/40 = 0.8</span>.</li>
+</ul>
+<div class="f">P(A یا B) = P(A) + P(B) − P(A و B)<small>0.7 + 0.35 − 0.25 = 0.8 ✓ · خانهٔ «هر دو» دو بار شمرده شده، پس یک بار کمش می‌کنیم</small></div>
+<div class="callout good">
+  <span class="label">«و» برای پیشامدهای مستقل</span>
+  اگر دو پیشامد روی هم اثر ندارند (مثلاً باران در تهران و شیر یا خط آمدن یک سکه)، احتمال «هر دو» حاصل‌ضرب است: <span class="l">P(A و B) = P(A) × P(B)</span>. اگر <span class="l">P(<bdi>باران</bdi>) = 0.3</span> و <span class="l">P(<bdi>شیر</bdi>) = 0.5</span>، احتمال هر دو <span class="l">0.15</span> است. درس بعد نشان می‌دهد چطور بفهمیم دو پیشامد مستقل‌اند یا نه.<sup class="cite"><a href="#s2">2</a></sup>
+</div>
+
+<h2><span class="qn">4</span>احتمال از روی داده</h2>
+<p>در یادگیری ماشین احتمال را معمولاً از شمردن داده‌ها تخمین می‌زنیم. اگر از 200 سفارش غذای ماه گذشته 30 تا دیر رسیده‌اند، تخمین ما <span class="l">P(<bdi>دیر</bdi>) ≈ 30/200 = 0.15</span> است. به این «فراوانی نسبی» می‌گویند. هرچه داده بیشتر باشد، تخمین قابل‌اعتمادتر است.</p>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از 60 دانشجو: پایتون بلدند و قبول شدند 25، پایتون بلدند و مردود 5، پایتون بلد نیستند و قبول 18، پایتون بلد نیستند و مردود 12. تا سه رقم اعشار.</p>
+  <div class="num-row" data-answer="0.717" data-tol="0.002"><span><span class="l">P(قبول)</span></span><p class="why"><span class="l">(25 + 18)/60 = 43/60 ≈ 0.717</span></p></div>
+  <div class="num-row" data-answer="0.283" data-tol="0.002"><span><span class="l">P(مردود)</span> با متمم</span><p class="why"><span class="l">1 − 0.717 ≈ 0.283</span> (یا <span class="l">17/60</span>)</p></div>
+  <div class="num-row" data-answer="0.417" data-tol="0.002"><span><span class="l">P(پایتون و قبول)</span></span><p class="why">یک خانه: <span class="l">25/60 ≈ 0.417</span></p></div>
+  <div class="num-row" data-answer="0.8" data-tol="0.002"><span><span class="l">P(پایتون یا قبول)</span></span><p class="why">همه جز «بلد نیست و مردود»: <span class="l">(60 − 12)/60 = 0.8</span></p></div>
+  <div class="num-row" data-answer="0.333" data-tol="0.002"><span>تاس: <span class="l">P(<bdi>عدد بزرگ‌تر از</bdi> 4)</span></span><p class="why">5 و 6: <span class="l">2/6 ≈ 0.333</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">هم‌کلاسی‌تان حساب کرده «احتمال قبولی 1.3 است». چه می‌گویید؟</p>
+  <div class="options">
+    <button data-correct data-why="درست. احتمال هرگز از 1 بیشتر نمی‌شود؛ احتمالاً خانه‌ای را دو بار شمرده یا بر عدد اشتباهی تقسیم کرده است.">حتماً اشتباه است؛ احتمال بین 0 و 1 است</button>
+    <button data-why="احتمال 1 یعنی حتمی؛ بیشتر از حتمی معنا ندارد.">یعنی قبولی خیلی محتمل است</button>
+    <button data-why="درصد آن 130% می‌شد که آن هم بی‌معناست.">یعنی 1.3 درصد</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="prob,prop" data-goal="8"></div>
+
+<h2>معیار پایان درس 12</h2>
+<details class="recall">
+  <summary>از حفظ: تعریف احتمال، متمم، «و» و «یا» از جدول، «و» برای مستقل‌ها. بعد باز کنید</summary>
+  <p><span class="l">P = مطلوب ÷ همه</span>، بین 0 و 1. <span class="l">P(<bdi>نه</bdi> A) = 1 − P(A)</span>. «و» = یک خانهٔ جدول؛ «یا» = <span class="l">P(A) + P(B) − P(A و B)</span>. اگر مستقل باشند <span class="l">P(A و B) = P(A) × P(B)</span>.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-12.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openstax.org/books/introductory-statistics/pages/3-1-terminology">OpenStax Introductory Statistics، بخش 3.1</a> (اصطلاحات احتمال) و <a href="https://openstax.org/books/introductory-statistics/pages/3-4-contingency-tables">بخش 3.4</a> (جدول شمارش، همین روش بخش 3).
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا در «یا» یک بار «و» را کم می‌کنیم، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/introductory-statistics/pages/3-1-terminology">OpenStax — Introductory Statistics, §3.1 Terminology</a></li>
+  <li id="s2"><a href="https://openstax.org/books/introductory-statistics/pages/3-4-contingency-tables">OpenStax — Introductory Statistics, §3.4 Contingency Tables</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0011-impurity-by-hand.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0013-conditional-probability.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

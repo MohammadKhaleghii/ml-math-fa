@@ -11,6 +11,8 @@
 
 - **Slides set topics, not examples** (user feedback, 2026-12-12). Lessons must teach on their own: every section's main worked example uses original data; slide examples appear only as a short note or exercise. Slide pointers are a small badge `<span class="sl">اسلاید N</span>` (CSS `.sl`), never prose like «طبق اسلاید N». Errata callouts stay, compact. All 25 lessons were rewritten this way; the decision-tree lessons share one dataset of 12 food-delivery orders (root: Distance ≤ 4.25).
 
+- **Added 2026-12-12 (user: "add everything"):** three timed mock exams (`reference/exam-*.html`, `assets/exam.js`, results in localStorage `exam:ml:<file>`), browser progress tracking (`assets/progress.js`, key `progress:<course>`, shared with math/), and an optional Python track in `../notebooks/` (executed with pandas 3.1 / scikit-learn 1.10; Colab links assume the public repo `ml-math-fa`). The notebook caught that `min_samples_leaf=2` does not give lesson 14's 2-leaf tree; lesson 14 now says so.
+
 ## Terminology conventions (until GLOSSARY.md exists)
 - **Data mining**: «داده‌کاوی». When it means only the middle step of KDD, say «مرحلهٔ کاوش».
 - **Regression** = what Larose and slide 53 call **Estimation**. Always write «رگرسیون».

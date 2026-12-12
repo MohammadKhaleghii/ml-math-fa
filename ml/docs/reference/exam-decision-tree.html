@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون آمادگی: جلسهٔ درخت تصمیم</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">آزمون آمادگی · جلسهٔ Decision Tree · درس‌های 9 تا 14</p>
+<h1>آزمون آمادگی: ارزیابی، ناخالصی، انتخاب شکاف و هرس</h1>
+<p class="lede">یک آزمون ترکیبی مثل امتحان واقعی: پرسش‌ها به ترتیب درس‌ها نیستند و تا تحویل تصحیح نمی‌شوند. بعد از تحویل، حل قدم‌به‌قدم هر پرسش و درسی که باید مرور کنید را می‌بینید.</p>
+
+<div class="callout">
+  <span class="label">قبل از شروع</span>
+  <ul>
+    <li>اول درس‌های 9 تا 14 را تمام کنید (و برای محاسبه‌ها، درس‌های 9 تا 11 ریاضی را).</li>
+    <li>کتاب و جزوه بسته. <strong>کاغذ و ماشین‌حساب مجاز است</strong> و برای <span class="l">log<sub>2</sub></span> لازم می‌شود: <span class="l">log<sub>2</sub> x = log x ÷ log 2</span>.</li>
+    <li>جواب‌های اعشاری را تا دو یا سه رقم اعشار بنویسید.</li>
+    <li>اگر نمره‌تان کمتر از 85٪ شد، درس‌های پیشنهادی را مرور کنید و <strong>یک روز بعد</strong> دوباره امتحان دهید.</li>
+  </ul>
+</div>
+
+<div class="exam" data-minutes="45">
+
+<div class="exam-data callout">
+  <span class="label">دادهٔ مشترک</span>
+  <p><strong>تشخیص آگهی کلاهبرداری</strong>، روی 200 آگهی آزمون (کلاس مثبت = کلاهبرداری): <span class="l">TP = 18</span>، <span class="l">FN = 6</span>، <span class="l">FP = 12</span>، <span class="l">TN = 164</span>.</p>
+  <p><strong>ساعت مطالعهٔ هفتگی و قبولی</strong> (P = قبول، F = مردود)، 8 دانشجو: <span class="l">2(F), 3(F), 5(F), 6(P), 8(F), 9(P), 11(P), 12(P)</span></p>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.6" data-tol="0.005" data-lesson="0009-classification-and-evaluation.html">
+  <div class="q"><p>Precision مدل تشخیص کلاهبرداری چند است؟</p></div>
+  <div class="sol"><p><span class="l">Precision = TP / (TP + FP) = 18 / (18 + 12) = 18/30 = 0.6</span>. یعنی از آگهی‌هایی که مدل «کلاهبرداری» خواند، 60٪ واقعاً کلاهبرداری بودند.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0012-choosing-the-best-split.html">
+  <div class="q"><p>هم‌کلاسی شما برای یک شکاف <span class="l">Gain = −0.04</span> به دست آورده است. چه نتیجه‌ای می‌گیرید؟</p></div>
+  <div class="options">
+    <button data-correct>حتماً اشتباه محاسبه است؛ ناخالصی وزنی فرزندها هرگز از والد بیشتر نمی‌شود</button>
+    <button>یعنی این شکاف داده را نامنظم‌تر کرده و نباید انتخاب شود</button>
+    <button>یعنی بیش از دو کلاس داریم</button>
+    <button>با Entropy ممکن است، با Gini نه</button>
+  </div>
+  <div class="sol"><p>برای Entropy و Gini، میانگین وزنی ناخالصی فرزندها هرگز از ناخالصی والد بیشتر نیست، پس <span class="l">Gain ≥ 0</span>. عدد منفی یعنی جایی وزن‌ها (<span class="l">N<sub>j</sub>/N</span>) یا ناخالصی یک فرزند غلط حساب شده. شکاف بی‌فایده Gain نزدیک صفر دارد، نه منفی.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.375" data-tol="0.005" data-lesson="0011-impurity-measures.html">
+  <div class="q"><p>یک گره 3 رکورد کلاس «Yes» و 9 رکورد کلاس «No» دارد. Gini آن چند است؟</p></div>
+  <div class="sol"><p><span class="l">p = 3/12 = 0.25</span> و <span class="l">0.75</span>. <span class="l">Gini = 1 − (0.25² + 0.75²) = 1 − (0.0625 + 0.5625) = 0.375</span>. چک: <span class="l">2p(1 − p) = 2 × 0.25 × 0.75 = 0.375</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="4" data-tol="0.01" data-lesson="0010-decision-tree-structure.html">
+  <div class="q"><p>ویژگی ترتیبی «سطح زبان» پنج مقدار دارد: <span class="l">A1 &lt; A2 &lt; B1 &lt; B2 &lt; C1</span>. چند شکاف <strong>دوشاخهٔ مجاز</strong> دارد؟</p></div>
+  <div class="sol"><p>در ویژگی ترتیبی، دوشاخه باید ترتیب را حفظ کند، پس فقط می‌توانیم بین دو مقدار کنار هم برش بزنیم: بعد از A1، A2، B1 یا B2. <span class="l">5 − 1 = 4</span> شکاف. مثلاً <span class="l">{A1, B1} | {A2, B2, C1}</span> مجاز نیست.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.75" data-tol="0.005" data-lesson="0009-classification-and-evaluation.html">
+  <div class="q"><p>Recall مدل تشخیص کلاهبرداری چند است؟</p></div>
+  <div class="sol"><p><span class="l">Recall = TP / (TP + FN) = 18 / (18 + 6) = 18/24 = 0.75</span>. یعنی مدل 75٪ کلاهبرداری‌های واقعی را پیدا کرده و 25٪ را از دست داده.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0012-choosing-the-best-split.html">
+  <div class="q"><p>شکاف روی ستون «شمارهٔ دانشجویی» همهٔ فرزندها را خالص می‌کند و بیشترین Information gain را دارد. چرا الگوریتم C4.5 آن را انتخاب نمی‌کند؟</p></div>
+  <div class="options">
+    <button data-correct>C4.5 سود را بر Split info تقسیم می‌کند؛ شکافی با صدها شاخهٔ تک‌رکوردی Split info خیلی بزرگ و Gain ratio کوچک دارد</button>
+    <button>چون Information gain این شکاف در واقع صفر است</button>
+    <button>چون C4.5 فقط شکاف دوشاخه می‌سازد</button>
+    <button>چون ستون‌های عددی را نمی‌شود شکافت</button>
+  </div>
+  <div class="sol"><p>Entropy و Gini به ویژگی‌های پرمقدار تمایل دارند. <span class="l">Gain ratio = Gain / Split info</span> و Split info همان Entropy اندازهٔ شاخه‌هاست، که برای صدها شاخه بزرگ است. چنین شکافی برای دانشجوی تازه هیچ کمکی نمی‌کند، چون شمارهٔ او در داده نبوده. C4.5 چندشاخه هم می‌سازد؛ فقط‌دوشاخه، CART است.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.275" data-tol="0.002" data-lesson="0013-overfitting-and-pruning.html">
+  <div class="q"><p>درخت T2 روی <span class="l">N = 40</span> رکورد آموزشی 4 برگ و 7 خطا دارد. خطای تعمیم آن با <span class="l">err<sub>gen</sub> = (e + Ω·k) / N</span> و <span class="l">Ω = 1</span> چند است؟</p></div>
+  <div class="sol"><p><span class="l">(7 + 1 × 4) / 40 = 11 / 40 = 0.275</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.811" data-tol="0.005" data-lesson="0011-impurity-measures.html">
+  <div class="q"><p>Entropy همان گرهٔ <span class="l">(3 Yes, 9 No)</span> چند است؟</p></div>
+  <div class="sol"><p><span class="l">−0.25 log<sub>2</sub> 0.25 − 0.75 log<sub>2</sub> 0.75 = −0.25 × (−2) − 0.75 × (−0.415) = 0.5 + 0.311 = 0.811</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0013-overfitting-and-pruning.html">
+  <div class="q"><p>در scikit-learn کدام پارامتر <strong>پس‌هرس</strong> (هرس بعد از ساختن کامل درخت) انجام می‌دهد؟</p></div>
+  <div class="options">
+    <button data-correct><code dir="ltr">ccp_alpha</code></button>
+    <button><code dir="ltr">max_depth</code></button>
+    <button><code dir="ltr">min_samples_leaf</code></button>
+    <button><code dir="ltr">min_impurity_decrease</code></button>
+  </div>
+  <div class="sol"><p><code dir="ltr">ccp_alpha</code> هرس هزینه‌ـپیچیدگی است: درخت کامل ساخته می‌شود و بعد زیردرخت‌هایی که ارزش پیچیدگی‌شان را ندارند حذف می‌شوند. سه گزینهٔ دیگر جلوی رشد را زودتر می‌گیرند، یعنی <strong>پیش‌هرس</strong>‌اند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="15" data-tol="0.01" data-lesson="0010-decision-tree-structure.html">
+  <div class="q"><p>ویژگی اسمی «شهر محل تولد» 5 مقدار دارد. چند گروه‌بندی دوتایی (شکاف دوشاخه) برای آن وجود دارد؟</p></div>
+  <div class="sol"><p>برای k مقدار اسمی: <span class="l">2<sup>k−1</sup> − 1 = 2<sup>4</sup> − 1 = 15</span>. ویژگی اسمی ترتیب ندارد، پس هر گروه‌بندی مجاز است.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.2" data-tol="0.005" data-lesson="0012-choosing-the-best-split.html">
+  <div class="q"><p>با دادهٔ ساعت مطالعه: همهٔ آستانه‌های وسط (میان دو مقدار متوالی) را امتحان کنید. <strong>کمترین</strong> Gini وزنی بین آن‌ها چند است؟</p></div>
+  <div class="sol"><p>آستانه‌ها: 2.5، 4، 5.5، 7، 8.5، 10، 11.5. برای <span class="l">≤ 5.5</span>: چپ <span class="l">(0 P, 3 F)</span> خالص، راست <span class="l">(4 P, 1 F)</span> با Gini <span class="l">0.32</span>؛ وزنی <span class="l">5/8 × 0.32 = 0.2</span>. برای <span class="l">≤ 8.5</span>: چپ <span class="l">(1 P, 4 F)</span> و راست <span class="l">(3 P, 0 F)</span> خالص، باز هم <span class="l">0.2</span>. بقیه بیشترند (مثلاً 7 → 0.375). پس کمترین 0.2 است و دو آستانه با هم برابرند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.667" data-tol="0.005" data-lesson="0009-classification-and-evaluation.html">
+  <div class="q"><p>F1 مدل تشخیص کلاهبرداری چند است؟ (تا سه رقم اعشار)</p></div>
+  <div class="sol"><p><span class="l">F1 = 2 × P × R / (P + R) = 2 × 0.6 × 0.75 / (0.6 + 0.75) = 0.9 / 1.35 ≈ 0.667</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0013-overfitting-and-pruning.html">
+  <div class="q"><p>دو درخت روی 40 رکورد: T1 با 9 برگ و 3 خطا، T2 با 4 برگ و 7 خطا. با فرمول <span class="l">err<sub>gen</sub> = (e + Ω·k) / N</span> کدام انتخاب می‌شود؟</p></div>
+  <div class="options">
+    <button data-correct>با <span class="l">Ω = 0.5</span> درخت T1، با <span class="l">Ω = 1</span> درخت T2</button>
+    <button>همیشه T1، چون خطای آموزشش کمتر است</button>
+    <button>همیشه T2، چون ساده‌تر است</button>
+    <button>با <span class="l">Ω = 0.5</span> درخت T2، با <span class="l">Ω = 1</span> درخت T1</button>
+  </div>
+  <div class="sol"><p>Ω = 0.5: T1 → <span class="l">(3 + 4.5)/40 = 0.1875</span>، T2 → <span class="l">(7 + 2)/40 = 0.225</span>؛ T1 بهتر. Ω = 1: T1 → <span class="l">12/40 = 0.3</span>، T2 → <span class="l">11/40 = 0.275</span>؛ T2 بهتر. جریمهٔ بیشتر برای هر برگ، درخت ساده‌تر را برنده می‌کند. جواب به Ω بستگی دارد.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.189" data-tol="0.005" data-lesson="0012-choosing-the-best-split.html">
+  <div class="q"><p>والد <span class="l">(8 Yes, 8 No)</span> به دو فرزند <span class="l">(6, 2)</span> و <span class="l">(2, 6)</span> شکافته می‌شود. Information gain (با Entropy) چند است؟</p></div>
+  <div class="sol"><p>Entropy والد = 1. هر فرزند: <span class="l">p = 0.75, 0.25</span> ← <span class="l">0.311 + 0.5 = 0.811</span>. وزنی: <span class="l">8/16 × 0.811 + 8/16 × 0.811 = 0.811</span>. <span class="l">Gain = 1 − 0.811 = 0.189</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0009-classification-and-evaluation.html">
+  <div class="q"><p>برای سایت آگهی، جا انداختن یک آگهی کلاهبرداری خیلی گران‌تر از بررسی دستی یک آگهی سالم است. روی کدام معیار باید بیشتر حساس باشیم؟</p></div>
+  <div class="options">
+    <button data-correct>Recall</button>
+    <button>Precision</button>
+    <button>Accuracy</button>
+    <button>Error rate</button>
+  </div>
+  <div class="sol"><p>آگهی کلاهبرداری جاافتاده یعنی <strong>FN</strong>. Recall دقیقاً سهم کلاهبرداری‌های پیداشده است: <span class="l">TP/(TP + FN)</span>. Accuracy اینجا گمراه‌کننده است: مدلی که همه را «سالم» بگوید 88٪ دقت دارد (<span class="l">176/200</span>) و هیچ کلاهبرداری پیدا نمی‌کند.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0010-decision-tree-structure.html">
+  <div class="q"><p>در الگوریتم هانت به گره‌ای می‌رسیم که همهٔ رکوردهایش مقدارهای ویژگی یکسان ولی کلاس‌های متفاوت دارند (2 Yes و 1 No). چه می‌کنیم؟</p></div>
+  <div class="options">
+    <button data-correct>برگ می‌سازیم با کلاس اکثریت (Yes)</button>
+    <button>آن‌قدر شکاف می‌زنیم تا خالص شود</button>
+    <button>رکوردها را حذف می‌کنیم</button>
+    <button>برگ خالی می‌سازیم</button>
+  </div>
+  <div class="sol"><p>وقتی ویژگی‌ها یکسان‌اند، هیچ شرطی نمی‌تواند این رکوردها را از هم جدا کند. پس رشد متوقف می‌شود و گره برگی با <strong>کلاس اکثریت</strong> می‌شود. (فرزند خالی هم برگی با کلاس اکثریت والد می‌گیرد.)</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0013-overfitting-and-pruning.html">
+  <div class="q"><p>خطای آموزش و اعتبارسنجی برای عمق‌های مختلف درخت:</p>
+    <div class="table-wrap"><table>
+      <tr><th class="num">عمق</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr>
+      <tr><th>خطای آموزش</th><td class="num">0.25</td><td class="num">0.18</td><td class="num">0.12</td><td class="num">0.08</td><td class="num">0.04</td><td class="num">0</td></tr>
+      <tr><th>خطای اعتبارسنجی</th><td class="num">0.26</td><td class="num">0.20</td><td class="num">0.15</td><td class="num">0.14</td><td class="num">0.17</td><td class="num">0.22</td></tr>
+    </table></div>
+    <p>کدام <code dir="ltr">max_depth</code> را انتخاب می‌کنید؟</p></div>
+  <div class="options">
+    <button data-correct>4</button>
+    <button>6</button>
+    <button>1</button>
+    <button>5</button>
+  </div>
+  <div class="sol"><p>ملاک، خطای <strong>اعتبارسنجی</strong> است که در عمق 4 کمترین (0.14) است. بعد از آن خطای آموزش پایین‌تر می‌رود ولی خطای اعتبارسنجی بالا می‌رود: نشانهٔ بیش‌برازش. عمق 6 خطای آموزش صفر دارد و بدترین انتخاب است.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0014-build-a-tree-by-hand.html">
+  <div class="q"><p>درختی که روی 12 رکورد با دست ساخته‌اید خطای آموزش صفر دارد، ولی یکی از برگ‌هایش فقط بر یک رکورد تکیه دارد. بهترین کار؟</p></div>
+  <div class="options">
+    <button data-correct>به آن برگ اعتماد نکنید؛ با شرطی مثل «حداقل 2 رکورد در هر برگ» هرس کنید و با دادهٔ آزمون بسنجید</button>
+    <button>درخت عالی است، چون خطای آموزش صفر است</button>
+    <button>شکاف‌های بیشتری بزنید تا همه برگ‌ها تک‌رکوردی شوند</button>
+    <button>دادهٔ آزمون لازم نیست، چون خطای آموزش صفر است</button>
+  </div>
+  <div class="sol"><p>برگی که فقط یک رکورد پشتش است به احتمال زیاد یک اتفاق تصادفی را حفظ کرده است: این بیش‌برازش است. خطای آموزش صفر نشانهٔ خوبی نیست، به‌خصوص با دادهٔ کم. پیش‌هرس (<code dir="ltr">min_samples_leaf=2</code>) یا پس‌هرس، و سنجش روی دادهٔ دیده‌نشده، راه درست است.</p></div>
+</div>
+
+</div>
+
+<nav class="footer-nav">
+  <span><a href="exam-statistics.html">→ آزمون جلسهٔ آمار</a> · <a href="decision-tree.html">برگهٔ درخت تصمیم</a></span>
+  <span><a href="roadmap.html">نقشهٔ دوره ←</a></span>
+</nav>
+</main>
+<script src="../assets/exam.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

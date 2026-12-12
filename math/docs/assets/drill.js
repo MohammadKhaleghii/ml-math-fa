@@ -6,7 +6,8 @@
  * then always shows the worked steps. "Mastery" = data-goal correct in a row.
  *
  * Types: neg, order, frac, pct, sq, sqrt, sub, sigma, mean, median, interp, abs, z,
- *        prop, wavg, log2, plogp, gini, ent (decision-tree math)
+ *        prop, wavg, log2, plogp, gini, ent (decision-tree math),
+ *        prob, cond, dist, slope (probability, Bayes, distance, lines: upcoming ML topics)
  * Answers accept Persian or Latin digits, a Persian or Latin decimal point, "−" or "-", and a/b fractions.
  */
 (function () {
@@ -123,8 +124,8 @@
     },
     prop() {
       const a = R(0, 9), b = R(1, 9), n = a + b;
-      if (R(1, 2) === 1) return { q: `<span class="rtl">${a} رکورد کلاس الف و ${b} رکورد کلاس ب. p(الف) = ?</span>`, ans: a / n, tol: 0.001, st: `سهم = تعداد ÷ کل: ${L(a + " ÷ (" + a + " + " + b + ") = " + a + "/" + n + " = " + s(a / n))}` };
-      return { q: `<span class="rtl">p(الف) = ${a}/${n}. احتمال «الف نبودن» = ?</span>`, ans: 1 - a / n, tol: 0.001, st: `جمع سهم‌ها همیشه 1 است: ${L("1 " + M + " " + a + "/" + n + " = " + b + "/" + n + " = " + s(1 - a / n))}` };
+      if (R(1, 2) === 1) return { q: `<span class="rtl">${a} رکورد کلاس الف و ${b} رکورد کلاس ب.</span><br>p(<bdi>الف</bdi>) = ?`, ans: a / n, tol: 0.001, st: `سهم = تعداد ÷ کل: ${L(a + " ÷ (" + a + " + " + b + ") = " + a + "/" + n + " = " + s(a / n))}` };
+      return { q: `<span class="rtl">سهم کلاس الف ${L(a + "/" + n)} است. احتمال «الف نبودن» = ?</span>`, ans: 1 - a / n, tol: 0.001, st: `جمع سهم‌ها همیشه 1 است: ${L("1 " + M + " " + a + "/" + n + " = " + b + "/" + n + " = " + s(1 - a / n))}` };
     },
     wavg() {
       const k = R(2, 3), ns = Array.from({ length: k }, () => R(1, 8)), vs = Array.from({ length: k }, () => pick([0, 0.25, 0.32, 0.4, 0.48, 0.5, 0.75, 0.918, 0.971, 1]));
@@ -151,9 +152,42 @@
       const a = R(0, 6), b = R(1, 6), n = a + b, t = (x) => (x > 0 ? -(x / n) * Math.log2(x / n) : 0), ans = t(a) + t(b);
       return { q: `<span class="rtl">گره با ${a} رکورد کلاس 0 و ${b} رکورد کلاس 1</span><br>Entropy = −p<sub>0</sub>log<sub>2</sub>p<sub>0</sub> − p<sub>1</sub>log<sub>2</sub>p<sub>1</sub> = ?`, ans, tol: 0.005, st: `دو جمله را جدا حساب کن: ${L(t(a).toFixed(3) + " + " + t(b).toFixed(3) + " ≈ " + ans.toFixed(3))}${a === 0 ? ` (جملهٔ اول صفر است: ${L("0 · log 0 = 0")})` : ""}` };
     },
+    prob() {
+      const f = R(1, 4);
+      if (f === 1) { const n = pick([20, 25, 30, 40, 50]), k = R(1, n - 1), ans = k / n; return { q: `<span class="rtl">در کلاسی با ${n} دانشجو، ${k} نفر خوابگاهی‌اند. یک نفر تصادفی انتخاب می‌شود.</span><br>P(خوابگاهی) = ?`, ans, tol: 0.001, st: `حالت‌های مطلوب ÷ همهٔ حالت‌ها: ${L(k + " ÷ " + n + " = " + s(ans))}` }; }
+      if (f === 2) { const pr = pick([0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.6, 0.7, 0.85]), ans = 1 - pr; return { q: `<span class="rtl">احتمال اینکه سرویس دانشگاه دیر بیاید ${pr} است.</span><br>P(دیر نیاید) = ?`, ans, tol: 0.001, st: `متمم: ${L("1 " + M + " " + pr + " = " + s(ans))}. یا اتفاق می‌افتد یا نمی‌افتد، پس جمع دو احتمال 1 است.` }; }
+      if (f === 3) { const k = R(1, 5), ans = k / 6; return { q: `<span class="rtl">یک تاس معمولی می‌اندازیم.</span><br>P(<bdi>عدد</bdi> ≤ ${k}) = ?`, ans, tol: 0.001, st: `حالت‌های مطلوب: ${L(Array.from({ length: k }, (_, i) => i + 1).join(", "))}، یعنی ${k} حالت از 6. ${L(k + "/6 ≈ " + s(ans))}` }; }
+      const a = pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8]), b = pick([0.1, 0.2, 0.25, 0.5, 0.9]), ans = a * b;
+      return { q: `<span class="rtl">احتمال باران ${L(a)} و احتمال قطعی برق ${L(b)} است، و این دو مستقل‌اند.</span><br>P(<bdi>باران و قطعی برق</bdi>) = ?`, ans, tol: 0.001, st: `برای دو پیشامد مستقل، «و» یعنی ضرب: ${L(a + " × " + b + " = " + s(ans))}` };
+    },
+    cond() {
+      const a = R(5, 30), b = R(2, 20), c = R(2, 15), d = R(20, 80), f = R(1, 3);
+      const tbl = `<span class="rtl">از ${a + b + c + d} ایمیل: «جایزه» و اسپم ${L(a)} · «جایزه» و عادی ${L(b)} · بدون «جایزه» و اسپم ${L(c)} · بدون «جایزه» و عادی ${L(d)}</span>`;
+      if (f === 1) { const ans = a / (a + b); return { q: `${tbl}<br>P(<bdi>اسپم | «جایزه»</bdi>) = ?`, ans, tol: 0.005, st: `فقط ایمیل‌هایی که «جایزه» دارند: ${L(a + " + " + b + " = " + (a + b))}. از این‌ها ${a} اسپم‌اند: ${L(a + "/" + (a + b) + " ≈ " + ans.toFixed(3))}` }; }
+      if (f === 2) { const ans = a / (a + c); return { q: `${tbl}<br>P(<bdi>«جایزه» | اسپم</bdi>) = ?`, ans, tol: 0.005, st: `فقط ایمیل‌های اسپم: ${L(a + " + " + c + " = " + (a + c))}. از این‌ها ${a} «جایزه» دارند: ${L(a + "/" + (a + c) + " ≈ " + ans.toFixed(3))}` }; }
+      const pB = pick([0.1, 0.2, 0.25, 0.3, 0.4]), pAB = pick([0.5, 0.6, 0.7, 0.8, 0.9]), pAn = pick([0.05, 0.1, 0.2, 0.3]);
+      const num = pAB * pB, den = num + pAn * (1 - pB), ans = num / den;
+      return { q: `<span class="rtl">احتمال اسپم ${L(pB)} · احتمال «جایزه» در اسپم‌ها ${L(pAB)} · احتمال «جایزه» در ایمیل‌های عادی ${L(pAn)}</span><br>P(<bdi>اسپم | «جایزه»</bdi>) = ?<small>قاعدهٔ بیز</small>`, ans, tol: 0.005, st: `صورت: ${L(pAB + " × " + pB + " = " + s(num))}. مخرج: ${L(s(num) + " + " + pAn + " × " + s(1 - pB) + " = " + s(den))}. جواب: ${L(s(num) + " ÷ " + s(den) + " ≈ " + ans.toFixed(3))}` };
+    },
+    dist() {
+      const f = R(1, 3), dim = f === 2 ? 3 : R(2, 3);
+      const P = Array.from({ length: dim }, () => R(-5, 9)), Q = Array.from({ length: dim }, () => R(-5, 9));
+      const d = P.map((v, i) => Q[i] - v), pt = (v) => "(" + v.map(s).join(", ") + ")";
+      if (f === 3) { const ans = d.reduce((acc, x) => acc + Math.abs(x), 0); return { q: `A = ${pt(P)} , B = ${pt(Q)}<br><span class="rtl">فاصلهٔ منهتن = ?</span>`, ans, st: `قدر مطلق اختلاف هر مختصات را جمع کن: ${L(d.map((x) => "|" + s(x) + "|").join(" + ") + " = " + ans)}` }; }
+      const sq = d.reduce((acc, x) => acc + x * x, 0), ans = Math.sqrt(sq);
+      return { q: `A = ${pt(P)} , B = ${pt(Q)}<br><span class="rtl">فاصلهٔ اقلیدسی = ?</span><small>تا دو رقم اعشار</small>`, ans, tol: 0.01, st: `اختلاف‌ها: ${L(d.map(s).join(", "))}. مربع‌ها: ${L(d.map((x) => x * x).join(" + ") + " = " + sq)}. جذر: ${L("√" + sq + " ≈ " + ans.toFixed(2))}` };
+    },
+    slope() {
+      const f = R(1, 3);
+      if (f === 1) { const x1 = R(0, 6), x2 = x1 + R(1, 5), y1 = R(0, 20), y2 = R(0, 20), ans = (y2 - y1) / (x2 - x1); return { q: `(${x1}, ${y1}) , (${x2}, ${y2})<br><span class="rtl">شیب خطی که از این دو نقطه می‌گذرد = ?</span><small>تا دو رقم اعشار</small>`, ans, tol: 0.01, st: `شیب = تغییر y ÷ تغییر x: ${L("(" + y2 + " " + M + " " + y1 + ") / (" + x2 + " " + M + " " + x1 + ") = " + s(y2 - y1) + "/" + (x2 - x1) + " ≈ " + s(ans))}` }; }
+      const a = R(2, 10), b = pick([0.5, 1, 1.5, 2, 2.5, 3, -0.5, -1]), x = R(1, 10), yhat = a + b * x;
+      if (f === 2) return { q: `y = ${a} + ${p(b)}·x<br><span class="rtl">پیش‌بینی برای ${L("x = " + x)}</span>`, ans: yhat, tol: 0.001, st: `x را جای‌گذاری کن: ${L(a + " + " + p(b) + " × " + x + " = " + a + " + " + s(b * x) + " = " + s(yhat))}` };
+      const y = Math.round(yhat + R(-4, 4)), ans = y - yhat;
+      return { q: `y = ${a} + ${p(b)}·x<br><span class="rtl">نقطهٔ واقعی ${L("(" + x + ", " + y + ")")}. باقی‌مانده = واقعی − پیش‌بینی = ?</span>`, ans, tol: 0.001, st: `پیش‌بینی: ${L(a + " + " + p(b) + " × " + x + " = " + s(yhat))}. باقی‌مانده: ${L(y + " " + M + " " + p(yhat) + " = " + s(ans))}${ans > 0 ? " (نقطه بالای خط است)" : ans < 0 ? " (نقطه زیر خط است)" : " (نقطه روی خط است)"}` };
+    },
   };
 
-  const NAMES = { prop: "سهم و احتمال", wavg: "میانگین وزنی", log2: "لگاریتم پایه 2", plogp: "−p·log₂p", gini: "Gini", ent: "Entropy",  neg: "اعداد منفی", order: "ترتیب عملیات", frac: "کسر", pct: "درصد", sq: "توان دو", sqrt: "جذر", sub: "اندیس", sigma: "Σ", mean: "میانگین", median: "میانه", interp: "درون‌یابی", abs: "قدر مطلق", z: "نمرهٔ z" };
+  const NAMES = { prob: "احتمال", cond: "احتمال شرطی و بیز", dist: "فاصله", slope: "خط و شیب", prop: "سهم و احتمال", wavg: "میانگین وزنی", log2: "لگاریتم پایه 2", plogp: "−p·log₂p", gini: "Gini", ent: "Entropy",  neg: "اعداد منفی", order: "ترتیب عملیات", frac: "کسر", pct: "درصد", sq: "توان دو", sqrt: "جذر", sub: "اندیس", sigma: "Σ", mean: "میانگین", median: "میانه", interp: "درون‌یابی", abs: "قدر مطلق", z: "نمرهٔ z" };
 
   document.querySelectorAll(".drill").forEach((box) => {
     const types = (box.dataset.types || "neg").split(",").map((t) => t.trim()).filter((t) => G[t]);

@@ -7,6 +7,7 @@ Your learning workspace for the university **Machine Learning** course. The firs
 | [`docs/`](docs/) | 14-lesson course: lessons, reference sheets, mission, resources |
 | `sources/` (در نسخهٔ عمومی نیست) | The slide decks (Introduction, Fundamental Statistical Concepts, Decision Tree) |
 | [`work/`](work/) | Hand-written practice worksheets, one per lesson |
+| [`notebooks/`](notebooks/) | Optional Python notebooks (pandas, scikit-learn) that redo the hand calculations |
 
 Start at [`docs/README.md`](docs/README.md), or:
 

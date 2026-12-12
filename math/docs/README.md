@@ -1,6 +1,6 @@
 # Math for ML: Learning Workspace (Persian)
 
-Eleven short lessons covering exactly the math used in [`../../ml/`](../../ml/docs/README.md). Start with the **placement test**: it tells you which lessons you can skip.
+Fifteen short lessons covering exactly the math used in [`../../ml/`](../../ml/docs/README.md). Lessons 12–15 are written one step ahead of class, for the sessions that usually follow decision trees. Start with the **placement test** (two parts, 30 questions): it tells you which lessons you can skip.
 
 Start here: [Placement test](reference/placement.html) · [Roadmap](reference/roadmap.html) · [Mission](MISSION.md) · [Symbols and formulas sheet](reference/symbols.html)
 
@@ -19,13 +19,17 @@ Start here: [Placement test](reference/placement.html) · [Roadmap](reference/ro
 | 9 | [Proportions and weighted average](lessons/0009-proportions-and-weighted-average.html) | 9–13 | [lesson-09](../work/lesson-09.md) |
 | 10 | [Logarithm base 2](lessons/0010-logarithm-base-2.html) | 11, 12 | [lesson-10](../work/lesson-10.md) |
 | 11 | [Gini, entropy and gain by hand](lessons/0011-impurity-by-hand.html) | 11, 12, 14 | [lesson-11](../work/lesson-11.md) |
+| 12 | [Probability](lessons/0012-probability.html) | upcoming sessions (Naive Bayes) | [lesson-12](../work/lesson-12.md) |
+| 13 | [Conditional probability and Bayes' rule](lessons/0013-conditional-probability.html) | upcoming sessions (Naive Bayes) | [lesson-13](../work/lesson-13.md) |
+| 14 | [Distance: Euclidean and Manhattan](lessons/0014-distance.html) | upcoming sessions (k-NN, k-means) | [lesson-14](../work/lesson-14.md) |
+| 15 | [Line equation and slope](lessons/0015-line-and-slope.html) | upcoming sessions (linear regression) | [lesson-15](../work/lesson-15.md) |
 
 ## Other files
 
 | File / folder | What it is |
 | --- | --- |
-| [reference/placement.html](reference/placement.html) | 16-question diagnostic; each wrong answer points to a lesson |
+| [reference/placement.html](reference/placement.html) | 30-question diagnostic in two parts (lessons 1–8, 9–15); each wrong answer points to a lesson |
 | [reference/symbols.html](reference/symbols.html) | Every symbol and formula in the ml/ course, read aloud in Persian |
-| [RESOURCES.md](RESOURCES.md) | OpenStax Prealgebra 2e (primary), OpenStax College Algebra (logarithms), Tan ch. 4, OSU sigma notes, Khan Academy, communities |
+| [RESOURCES.md](RESOURCES.md) | OpenStax Prealgebra 2e (primary), OpenStax College Algebra (logarithms), OpenStax Introductory Statistics (probability, regression), OpenStax Elementary Algebra (slope), scikit-learn neighbors docs (distance), Tan ch. 4, OSU sigma notes, Khan Academy, communities |
 | [NOTES.md](NOTES.md) | Preferences, teaching approach, open questions |
 | [assets/](assets/) | Shared RTL stylesheet; quiz widgets; **drill.js** (endless random practice with worked steps); stats calculator; decision-tree calculators (`tree.js`, copied from ml/) |

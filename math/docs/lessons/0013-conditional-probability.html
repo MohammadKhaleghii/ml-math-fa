@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمال شرطی و قاعدهٔ بیز</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 13 از 15 · حدود 35 دقیقه · ریاضی برای یادگیری ماشین · آمادگی جلسه‌های بعد</p>
+<h1>احتمال شرطی و قاعدهٔ بیز</h1>
+<p class="lede">در پایان این درس باید بتوانید احتمال شرطی را از یک جدول شمارش حساب کنید، بدانید چرا <span class="l">P(A|B)</span> با <span class="l">P(B|A)</span> فرق دارد، مستقل بودن دو پیشامد را چک کنید، و با قاعدهٔ بیز یک احتمال را «برعکس» کنید.</p>
+
+<p class="used">جلسه‌های بعدی درس، مثل <strong>Naive Bayes</strong> (فیلتر اسپم، دسته‌بندی متن)، که کل آن روی قاعدهٔ بیز ساخته شده است. Precision و Recall درس 9 دورهٔ ml هم در واقع دو احتمال شرطی‌اند.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از درس 12.</p>
+  <div class="num-row" data-answer="0.25"><span>از 100 ایمیل، 25 تا کلمهٔ «تخفیف» دارند. <span class="l">P(تخفیف)</span></span><p class="why"><span class="l">25/100</span></p></div>
+  <div class="num-row" data-answer="0.8"><span><span class="l">P(<bdi>اسپم</bdi>) = 0.2</span>. <span class="l">P(عادی)</span>؟</span><p class="why">متمم: <span class="l">1 − 0.2</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>«به شرط اینکه …»: فقط یک سطر را نگاه کن</h2>
+<p>100 ایمیل داریم. بعضی کلمهٔ «تخفیف» دارند و بعضی اسپم‌اند:</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th class="num">اسپم</th><th class="num">عادی</th><th class="num">جمع</th></tr>
+  <tr><th>«تخفیف» دارد</th><td class="num">15</td><td class="num">10</td><td class="num">25</td></tr>
+  <tr><th>«تخفیف» ندارد</th><td class="num">5</td><td class="num">70</td><td class="num">75</td></tr>
+  <tr><th>جمع</th><td class="num">20</td><td class="num">80</td><td class="num">100</td></tr>
+</table></div>
+<p>سؤال: «اگر ایمیلی «تخفیف» داشته باشد، چقدر احتمال دارد اسپم باشد؟» دیگر به همهٔ 100 ایمیل کاری نداریم. <strong>فقط سطر «تخفیف دارد»</strong> را نگاه می‌کنیم: 25 ایمیل، که 15 تایش اسپم است.</p>
+<div class="f">P(اسپم | تخفیف) = <span class="fr"><i>15</i><i>25</i></span> = 0.6<small>خط عمودی | را «به شرط» بخوانید · مخرج = فقط آن‌هایی که شرط را دارند</small></div>
+<div class="f">P(A | B) = <span class="fr"><i>P(A و B)</i><i>P(B)</i></span><small>همان، با احتمال‌ها: 0.15 ÷ 0.25 = 0.6</small></div>
+<p>مقایسه کنید: بدون هیچ اطلاعی، <span class="l">P(<bdi>اسپم</bdi>) = 20/100 = 0.2</span>. دیدن کلمهٔ «تخفیف» احتمال اسپم بودن را از 0.2 به 0.6 رساند. یادگیری ماشین دقیقاً همین کار را می‌کند: با دیدن ویژگی‌ها، احتمال هر کلاس را به‌روز می‌کند.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>جای A و B را عوض نکنید</h2>
+<p>حالا برعکس: «اگر ایمیلی اسپم باشد، چقدر احتمال دارد «تخفیف» داشته باشد؟» این بار <strong>فقط ستون «اسپم»</strong>: 20 ایمیل، که 15 تایش «تخفیف» دارد.</p>
+<div class="f">P(تخفیف | اسپم) = <span class="fr"><i>15</i><i>20</i></span> = 0.75 &nbsp;&nbsp; ≠ &nbsp;&nbsp; P(اسپم | تخفیف) = 0.6</div>
+<div class="callout warn">
+  <span class="label">اشتباه رایج</span>
+  «بیشتر بازیکنان بسکتبال قدبلندند» با «بیشتر آدم‌های قدبلند بسکتبالیست‌اند» فرق دارد. اولی تقریباً درست است و دومی کاملاً غلط. مخرج‌ها فرق دارند: یکی «بازیکنان بسکتبال» است و دیگری «همهٔ آدم‌های قدبلند».
+</div>
+
+<h2><span class="qn">3</span>مستقل بودن</h2>
+<p>دو پیشامد مستقل‌اند اگر دانستن یکی احتمال دیگری را عوض نکند: <span class="l">P(A | B) = P(A)</span>.</p>
+<ul>
+  <li>اسپم و «تخفیف»: <span class="l">P(<bdi>اسپم</bdi> | <bdi>تخفیف</bdi>) = 0.6</span> ولی <span class="l">P(<bdi>اسپم</bdi>) = 0.2</span>. فرق دارند، پس <strong>وابسته‌اند</strong>. همین وابستگی است که «تخفیف» را ویژگی مفیدی برای مدل می‌کند.</li>
+  <li>از 40 دانشجو، 8 نفر چپ‌دست‌اند و 6 نفرشان قبول شده‌اند؛ از کل، 30 نفر قبول شده‌اند. <span class="l">P(<bdi>قبول</bdi> | <bdi>چپ‌دست</bdi>) = 6/8 = 0.75</span> و <span class="l">P(<bdi>قبول</bdi>) = 30/40 = 0.75</span>. برابرند، پس چپ‌دست بودن با قبولی <strong>مستقل</strong> است، و برای پیش‌بینی قبولی به درد نمی‌خورد.</li>
+</ul>
+
+<h2><span class="qn">4</span>قاعدهٔ بیز: برعکس کردن احتمال</h2>
+<p>گاهی <span class="l">P(B | A)</span> را می‌دانیم ولی <span class="l">P(A | B)</span> را می‌خواهیم. مثال: یک بیماری نادر 1٪ مردم را گرفتار می‌کند. آزمایشش 90٪ بیمارها را مثبت نشان می‌دهد، ولی 5٪ آدم‌های سالم را هم به اشتباه مثبت نشان می‌دهد. جواب آزمایش کسی مثبت شده. چقدر احتمال دارد واقعاً بیمار باشد؟</p>
+<p><strong>اول با شمارش</strong> (راحت‌ترین راه): 10000 نفر را تصور کنید.</p>
+<ol class="trace">
+  <li>1٪ بیمارند: <span class="l">100</span> نفر. 9900 نفر سالم‌اند.</li>
+  <li>از 100 بیمار، 90٪ مثبت می‌شوند: <span class="l">90</span> نفر.</li>
+  <li>از 9900 سالم، 5٪ هم مثبت می‌شوند: <span class="l">495</span> نفر.</li>
+  <li>کل مثبت‌ها: <span class="l">90 + 495 = 585</span>. از این‌ها فقط 90 نفر بیمارند: <span class="l">90/585 ≈ 0.154</span>.</li>
+</ol>
+<p>فقط حدود 15٪! چون بیماری نادر است، تعداد سالم‌های «مثبت‌شده به اشتباه» از بیمارهای واقعی بیشتر است.</p>
+<div class="f">P(A | B) = <span class="fr"><i>P(B | A) · P(A)</i><i>P(B | A) · P(A) + P(B | نه A) · P(نه A)</i></span><small><span class="l">0.9 × 0.01 / (0.9 × 0.01 + 0.05 × 0.99) = 0.009 / 0.0585 ≈ 0.154</span> · همان جواب شمارش</small></div>
+<div class="callout good">
+  <span class="label">ایدهٔ Naive Bayes در یک پاراگراف</span>
+  برای اسپم بودن یک ایمیل با چند کلمه، Naive Bayes فرض می‌کند کلمه‌ها، به شرط کلاس، از هم مستقل‌اند. پس به‌جای یک احتمال پیچیده، برای هر کلاس این را حساب می‌کند: <span class="l">P(<bdi>کلاس</bdi>) × P(<bdi>کلمهٔ</bdi> 1 | <bdi>کلاس</bdi>) × P(<bdi>کلمهٔ</bdi> 2 | <bdi>کلاس</bdi>) × …</span>، و کلاسی را انتخاب می‌کند که عدد بزرگ‌تری دارد. همهٔ این احتمال‌ها با شمردن داده‌های آموزشی به دست می‌آیند. «ساده‌لوحانه» (naive) است چون آن فرض استقلال معمولاً دقیق نیست، ولی در عمل خوب کار می‌کند.<sup class="cite"><a href="#s2">2</a></sup>
+</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از 200 سفارش غذا: بارانی و دیر 24، بارانی و به‌موقع 16، خشک و دیر 26، خشک و به‌موقع 134. تا سه رقم اعشار.</p>
+  <div class="num-row" data-answer="0.6" data-tol="0.002"><span><span class="l">P(دیر | بارانی)</span></span><p class="why">فقط بارانی‌ها: <span class="l">24/(24 + 16) = 24/40 = 0.6</span></p></div>
+  <div class="num-row" data-answer="0.48" data-tol="0.002"><span><span class="l">P(بارانی | دیر)</span></span><p class="why">فقط دیرها: <span class="l">24/(24 + 26) = 24/50 = 0.48</span></p></div>
+  <div class="num-row" data-answer="0.25" data-tol="0.002"><span><span class="l">P(دیر)</span></span><p class="why"><span class="l">50/200 = 0.25</span>. چون <span class="l">0.6 ≠ 0.25</span>، باران و دیر رسیدن وابسته‌اند.</p></div>
+  <div class="num-row" data-answer="0.72" data-tol="0.005"><span>بیز: <span class="l">P(<bdi>اسپم</bdi>) = 0.3</span>، <span class="l">P(<bdi>کلمه</bdi> | <bdi>اسپم</bdi>) = 0.6</span>، <span class="l">P(<bdi>کلمه</bdi> | <bdi>عادی</bdi>) = 0.1</span>. <span class="l">P(اسپم | کلمه)</span>؟</span><p class="why"><span class="l">0.6 × 0.3 = 0.18</span>؛ <span class="l">0.1 × 0.7 = 0.07</span>؛ <span class="l">0.18/(0.18 + 0.07) = 0.72</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">«90٪ کسانی که تقلب کرده‌اند از شهر دیگری خرید کرده‌اند.» یعنی چه؟</p>
+  <div class="options">
+    <button data-correct data-why="درست. شرط «تقلب» است؛ دربارهٔ برعکسش چیزی نمی‌گوید. ممکن است بیشتر خریدهای شهر دیگر کاملاً عادی باشند.">P(شهر دیگر | تقلب) = 0.9؛ دربارهٔ P(تقلب | شهر دیگر) چیزی نمی‌دانیم</button>
+    <button data-why="این همان جابه‌جا کردن A و B است. برای برعکس کردن، قاعدهٔ بیز و احتمال پایهٔ تقلب لازم است.">هر خرید از شهر دیگر به احتمال 90٪ تقلب است</button>
+    <button data-why="اگر مستقل بودند، دانستن «تقلب» احتمال «شهر دیگر» را عوض نمی‌کرد.">تقلب و شهر دیگر مستقل‌اند</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="cond,prob" data-goal="8"></div>
+
+<h2>معیار پایان درس 13</h2>
+<details class="recall">
+  <summary>از حفظ: تعریف <span class="l">P(A|B)</span>، چک استقلال، قاعدهٔ بیز، و راه شمارش 10000 نفر. بعد باز کنید</summary>
+  <p><span class="l">P(A|B) = P(A و B) / P(B)</span>: فقط سطر یا ستونِ شرط. <span class="l">P(A|B) ≠ P(B|A)</span>. مستقل اگر <span class="l">P(A|B) = P(A)</span>. بیز: <span class="l">P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|نه A)P(نه A)]</span>. راه مطمئن: یک جمعیت فرضی بسازید و بشمارید.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-13.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (25 دقیقه)</span>
+  <a href="https://openintro.org/book/os/">OpenIntro Statistics</a>، بخش 3.2 (Conditional probability)، شامل درخت احتمال و قاعدهٔ بیز. کتاب رایگان است.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر جواب 15٪ در مثال آزمایش عجیب به نظرتان می‌رسد، در چت بپرسید؛ این یکی از غافلگیرکننده‌ترین نتیجه‌های احتمال است.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/introductory-statistics/pages/3-4-contingency-tables">OpenStax — Introductory Statistics, §3.4 Contingency Tables</a></li>
+  <li id="s2"><a href="https://scikit-learn.org/stable/modules/naive_bayes.html">scikit-learn — Naive Bayes</a></li>
+  <li id="s3"><a href="https://openintro.org/book/os/">OpenIntro Statistics, 4th ed., ch. 3</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0012-probability.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0014-distance.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

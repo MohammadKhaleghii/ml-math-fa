@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاصله بین دو نقطه</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 14 از 15 · حدود 30 دقیقه · ریاضی برای یادگیری ماشین · آمادگی جلسه‌های بعد</p>
+<h1>فاصله: «این دو چقدر شبیه‌اند؟»</h1>
+<p class="lede">در پایان این درس باید بتوانید فاصلهٔ اقلیدسی و فاصلهٔ منهتن را بین دو نقطه (با 2، 3 یا چند ویژگی) حساب کنید، نزدیک‌ترین همسایهٔ یک نقطهٔ تازه را با دست پیدا کنید، و بگویید چرا قبل از حساب فاصله باید مقیاس ویژگی‌ها را یکسان کرد.</p>
+
+<p class="used">جلسه‌های بعدی درس، مثل <strong>k-نزدیک‌ترین همسایه (k-NN)</strong> و <strong>خوشه‌بندی k-means</strong>. هر دو فقط با یک سؤال کار می‌کنند: کدام نقطه‌ها به هم نزدیک‌اند؟</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از درس 3 و 7.</p>
+  <div class="num-row" data-answer="25"><span><span class="l">3² + 4²</span></span><p class="why"><span class="l">9 + 16 = 25</span></p></div>
+  <div class="num-row" data-answer="5"><span><span class="l">|2 − 7|</span></span><p class="why">فاصله روی محور اعداد: <span class="l">5</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>فاصلهٔ اقلیدسی: خط مستقیم</h2>
+<p>روی نقشهٔ یک شهرک، کافهٔ A در نقطهٔ <span class="l">(1, 2)</span> و کتاب‌فروشی B در <span class="l">(4, 6)</span> است (واحد: صد متر). فاصلهٔ مستقیمشان چقدر است؟</p>
+<div style="direction:ltr;text-align:center;margin:1rem 0">
+<svg viewBox="0 0 260 250" width="260" height="250" role="img" aria-label="مثلث قائم‌الزاویه بین دو نقطه">
+  <g style="stroke:var(--rule)" stroke-width="1">
+    <line x1="20" y1="10" x2="20" y2="240"/><line x1="20" y1="240" x2="250" y2="240"/>
+  </g>
+  <line style="stroke:var(--muted)" x1="60" y1="200" x2="180" y2="200" stroke-dasharray="4 3"/>
+  <line style="stroke:var(--muted)" x1="180" y1="200" x2="180" y2="40" stroke-dasharray="4 3"/>
+  <line style="stroke:var(--accent)" x1="60" y1="200" x2="180" y2="40" stroke-width="2.5"/>
+  <circle style="fill:var(--accent)" cx="60" cy="200" r="5"/><circle style="fill:var(--accent)" cx="180" cy="40" r="5"/>
+  <text style="fill:var(--ink)" x="40" y="222" font-size="13">A (1, 2)</text>
+  <text style="fill:var(--ink)" x="150" y="30" font-size="13">B (4, 6)</text>
+  <text style="fill:var(--muted)" x="105" y="218" font-size="13">3</text>
+  <text style="fill:var(--muted)" x="188" y="125" font-size="13">4</text>
+  <text style="fill:var(--accent)" x="90" y="110" font-size="13">5</text>
+</svg>
+</div>
+<p>یک مثلث قائم‌الزاویه بسازید: ضلع افقی <span class="l">4 − 1 = 3</span>، ضلع عمودی <span class="l">6 − 2 = 4</span>. طبق قضیهٔ فیثاغورس، وتر جذر جمع مربع‌هاست:</p>
+<div class="f">d(A, B) = √[(x<sub>2</sub> − x<sub>1</sub>)² + (y<sub>2</sub> − y<sub>1</sub>)²] = √(3² + 4²) = √25 = 5<small>یعنی 500 متر در خط مستقیم</small></div>
+<p><strong>با چند ویژگی هم همین است.</strong> هر رکورد داده یک «نقطه» است و هر ویژگی یک محور. علی (ساعت مطالعه 6، ساعت خواب 7، تعداد کلاس 3) و سارا <span class="l">(4, 8, 5)</span>:</p>
+<div class="f">√[(4 − 6)² + (8 − 7)² + (5 − 3)²] = √(4 + 1 + 4) = √9 = 3<small>برای هر ویژگی: اختلاف ← مربع ← همه را جمع کن (Σ، درس 5) ← جذر</small></div>
+<p>علامت اختلاف مهم نیست، چون به توان دو می‌رسد (درس 3).<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>فاصلهٔ منهتن: در خیابان‌ها</h2>
+<p>در شهر نمی‌شود از وسط ساختمان‌ها رد شد؛ باید در خیابان‌ها افقی و عمودی رفت. فاصلهٔ منهتن جمع قدر مطلق اختلاف‌هاست (درس 7):</p>
+<div class="f">|4 − 1| + |6 − 2| = 3 + 4 = 7<small>از A تا B از راه خیابان‌ها 700 متر است، بیشتر از 500 متر خط مستقیم</small></div>
+<p>فاصلهٔ منهتن هیچ‌وقت از فاصلهٔ اقلیدسی کمتر نیست. هر دو در یادگیری ماشین استفاده می‌شوند؛ اقلیدسی رایج‌تر است.<sup class="cite"><a href="#s2">2</a></sup></p>
+
+<h2><span class="qn">3</span>نزدیک‌ترین همسایه، با دست</h2>
+<p>چهار دانشجوی ترم قبل را با دو ویژگی می‌شناسیم: ساعت مطالعه در هفته و ساعت خواب در شب. دانشجوی تازه <span class="l">X = (5, 7)</span> است. قبول می‌شود؟</p>
+<div class="table-wrap"><table>
+  <tr><th>دانشجو</th><th class="num">(مطالعه، خواب)</th><th>نتیجه</th><th class="num">اختلاف‌ها</th><th class="num">فاصله تا X</th></tr>
+  <tr><td>S1</td><td class="num">(8, 7)</td><td>قبول</td><td class="num">3, 0</td><td class="num">√9 = 3</td></tr>
+  <tr><td>S2</td><td class="num">(1, 6)</td><td>مردود</td><td class="num">−4, −1</td><td class="num">√17 ≈ 4.12</td></tr>
+  <tr><td>S3</td><td class="num">(6, 5)</td><td>قبول</td><td class="num">1, −2</td><td class="num">√5 ≈ 2.24</td></tr>
+  <tr><td>S4</td><td class="num">(2, 8)</td><td>مردود</td><td class="num">−3, 1</td><td class="num">√10 ≈ 3.16</td></tr>
+</table></div>
+<ul>
+  <li><strong>1 همسایه:</strong> نزدیک‌ترین S3 است (2.24) ← «قبول».</li>
+  <li><strong>3 همسایه:</strong> S3 (قبول)، S1 (قبول)، S4 (مردود) ← رأی اکثریت: «قبول».</li>
+</ul>
+<p>این کل ایدهٔ k-NN است: مدلی که هیچ فرمولی یاد نمی‌گیرد، فقط داده‌ها را نگه می‌دارد و برای نقطهٔ تازه به نزدیک‌ترین‌ها نگاه می‌کند.</p>
+
+<h2><span class="qn">4</span>دام مقیاس</h2>
+<p>دو دانشجو: A با (نمره 18، خرج ماهانه 2000 هزار تومان) و B با (نمره 10، خرج 2050). فاصله: <span class="l">√(8² + 50²) = √2564 ≈ 50.6</span>. تقریباً همه‌اش از خرج آمده، چون عددهای خرج بزرگ‌اند، در حالی که اختلاف 8 نمره خیلی مهم‌تر است.</p>
+<div class="callout warn">
+  <span class="label">قبل از فاصله، مقیاس را یکسان کنید</span>
+  هر ویژگی را به نمرهٔ z تبدیل کنید (<span class="l">z = (x − μ)/σ</span>، درس 8 همین دوره و درس 6 دورهٔ ml) تا همهٔ ویژگی‌ها هم‌واحد باشند. وگرنه ویژگی‌ای که عددهای بزرگ‌تری دارد، فقط به خاطر واحدش، فاصله را تعیین می‌کند.
+</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">تا دو رقم اعشار.</p>
+  <div class="num-row" data-answer="10" data-tol="0.01"><span>اقلیدسی <span class="l">(0, 0)</span> تا <span class="l">(6, 8)</span></span><p class="why"><span class="l">√(36 + 64) = √100 = 10</span></p></div>
+  <div class="num-row" data-answer="5" data-tol="0.01"><span>اقلیدسی <span class="l">(2, 3)</span> تا <span class="l">(5, −1)</span></span><p class="why">اختلاف‌ها <span class="l">3, −4</span>: <span class="l">√(9 + 16) = 5</span></p></div>
+  <div class="num-row" data-answer="7"><span>منهتن <span class="l">(2, 3)</span> تا <span class="l">(5, −1)</span></span><p class="why"><span class="l">3 + 4 = 7</span></p></div>
+  <div class="num-row" data-answer="7" data-tol="0.01"><span>اقلیدسی <span class="l">(1, 2, 3)</span> تا <span class="l">(3, 5, 9)</span></span><p class="why">اختلاف‌ها <span class="l">2, 3, 6</span>: <span class="l">√(4 + 9 + 36) = √49 = 7</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">در جدول بخش 3، اگر k = 4 بگیریم (هر چهار دانشجو)، چه اتفاقی می‌افتد؟</p>
+  <div class="options">
+    <button data-correct data-why="درست. دو قبول و دو مردود: تساوی. به همین دلیل k را معمولاً فرد انتخاب می‌کنند، یا به همسایه‌های نزدیک‌تر وزن بیشتری می‌دهند.">رأی‌ها مساوی می‌شود (2 در برابر 2)</button>
+    <button data-why="S2 و S4 مردودند؛ با k = 4 آن‌ها هم رأی می‌دهند.">باز هم قطعاً «قبول»</button>
+    <button data-why="هر چهار نفر رأی می‌دهند: دو قبول، دو مردود.">قطعاً «مردود»</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="dist,sqrt,abs" data-goal="8"></div>
+
+<h2>معیار پایان درس 14</h2>
+<details class="recall">
+  <summary>از حفظ: فرمول اقلیدسی و منهتن، قدم‌های k-NN، و دام مقیاس. بعد باز کنید</summary>
+  <p>اقلیدسی: <span class="l">√Σ(اختلاف)²</span>. منهتن: <span class="l">Σ|اختلاف|</span>. k-NN: فاصلهٔ نقطهٔ تازه تا همه ← k تای نزدیک‌تر ← رأی اکثریت. اول ویژگی‌ها را با z هم‌مقیاس کن.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-14.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (20 دقیقه)</span>
+  <a href="https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs">OpenStax College Algebra 2e، بخش 2.1</a>: دستگاه مختصات و «Distance Formula». بعد نگاهی به <a href="https://scikit-learn.org/stable/modules/neighbors.html">راهنمای scikit-learn برای Nearest Neighbors</a> بیندازید تا ببینید همین ایده در عمل چطور استفاده می‌شود.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا با چند ویژگی هم همان فیثاغورس کار می‌کند، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs">OpenStax — College Algebra 2e, §2.1 (Distance Formula)</a></li>
+  <li id="s2"><a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn — Nearest Neighbors</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0013-conditional-probability.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a></span>
+  <span><a href="0015-line-and-slope.html">درس بعد ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

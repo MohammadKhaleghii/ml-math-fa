@@ -19,5 +19,6 @@
 
 ## Observations
 - Lesson ↔ ml mapping: 1 → ml 5, 8 · 2 → ml 4, 6, 9 · 3 → ml 5 · 4 → ml 4–6 · 5 → ml 5 · 6 → ml 5, 7 · 7 → ml 6, 7 · 8 → ml 5, 6, 8 · 9 → ml 9–13 · 10 → ml 11, 12 · 11 → ml 11, 12, 14.
+- Lessons 12–15 (probability, conditional probability/Bayes, distance, line and slope) were written on 2026-12-12 ahead of the ML slides: the user asked to add "everything" suggested as complements. Mapping: 12 → Naive Bayes · 13 → Naive Bayes · 14 → k-NN, k-means · 15 → linear regression. When those decks arrive, check the lessons against the slides' notation and examples. Drill types: `prob`, `cond`, `dist`, `slope`.
 - Lessons 9–11 were added on 2026-12-12 with the ML decision-tree deck (user asked to add it to both courses). New drill types: `prop`, `wavg`, `log2`, `plogp`, `gini`, `ent`. Lesson 11 embeds `assets/tree.js`, a copy of `ml/docs/assets/tree.js`; keep the two in sync.
-- Placement test (2026-12-09): questions 1, 2, 3, 5 right, the rest wrong; see `learning-records/0001-placement-baseline.md`. The placement test does not cover lessons 9–11 yet.
+- Placement test (2026-12-09): questions 1, 2, 3, 5 right, the rest wrong; see `learning-records/0001-placement-baseline.md`. Questions 1–16 cover lessons 1–8. On 2026-12-12 a part 2 was added (questions 17–30, two per lesson for lessons 9–15), so the placement test now covers lessons 1–15.

@@ -88,7 +88,7 @@
   <span class="label">ولی آیا شاخهٔ «برفی» قابل اعتماد است؟</span>
   قاعدهٔ «سفارش نزدیک + برف ← دیر» فقط روی <strong>یک</strong> سفارش (ID 6) بنا شده است. شاید برف واقعاً پیک را کند می‌کند؛ شاید آن یک سفارش دلیل دیگری داشته. با 12 رکورد نمی‌شود فهمید. این همان بیش‌برازش درس 13 است: دادهٔ آموزشی کم (علت دوم) و جست‌وجو بین ویژگی‌ها و آستانه‌های زیاد (علت سوم). فقط دادهٔ آزمون یا دادهٔ بیشتر می‌تواند بگوید کدام درست است.
 </div>
-<p>با پیش‌هرس «حداقل 2 رکورد در هر برگ» (<code>min_samples_leaf=2</code>)، آن شکاف زده نمی‌شد و گرهٔ نزدیک یک برگ «به‌موقع» با 1 خطا می‌ماند. جریمهٔ پیچیدگی درس 13 (<span class="l">N = 12</span>) دو درخت را این‌طور مقایسه می‌کند:</p>
+<p>با پیش‌هرس «حداقل 2 رکورد در هر برگ» (<code>min_samples_leaf=2</code>)، شکاف «برفی» زده نمی‌شود، چون یکی از برگ‌هایش فقط 1 رکورد دارد. ولی الگوریتم سراغ بهترین شکاف بعدی می‌رود (ساعت شلوغ یا «فاصله ≤ 2.1»، هر دو با Gini وزنی <span class="l">0.167</span>) که هر دو برگش «به‌موقع» می‌گویند؛ پس هنوز 1 خطا می‌ماند و درخت 3 برگ دارد. برای رسیدن به درخت 2 برگی باید عمق را محدود کرد (<code>max_depth=1</code>) یا با <code>ccp_alpha</code> پس‌هرس کرد؛ <a href="https://github.com/MohammadKhaleghii/ml-math-fa/blob/main/ml/notebooks/04-decision-tree.ipynb">نوت‌بوک پایتون</a> هر دو را نشان می‌دهد. جریمهٔ پیچیدگی درس 13 (<span class="l">N = 12</span>) دو درخت را این‌طور مقایسه می‌کند:</p>
 <div class="table-wrap"><table>
   <tr><th>درخت</th><th class="num">برگ‌ها k</th><th class="num">خطاها e</th><th class="num">Ω = 0.5</th><th class="num">Ω = 1</th><th class="num">Ω = 2</th></tr>
   <tr><td>کامل</td><td class="num">3</td><td class="num">0</td><td class="num">1.5/12 = <strong>0.125</strong></td><td class="num">3/12 = 0.25</td><td class="num">6/12 = 0.5</td></tr>
@@ -189,5 +189,6 @@ Distance>4.25: 4 0"></div>
 </main>
 <script src="../assets/tree.js"></script>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/progress.js"></script>
 </body>
 </html>

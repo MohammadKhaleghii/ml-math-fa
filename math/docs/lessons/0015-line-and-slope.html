@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معادلهٔ خط و شیب</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+
+<p class="kicker">درس 15 از 15 · حدود 35 دقیقه · ریاضی برای یادگیری ماشین · آمادگی جلسه‌های بعد</p>
+<h1>معادلهٔ خط و شیب</h1>
+<p class="lede">در پایان این درس باید بتوانید معادلهٔ <span class="l">y = a + b·x</span> را بخوانید و معنای a و b را بگویید، شیب را از دو نقطه حساب کنید، با خط پیش‌بینی کنید، و با «باقی‌مانده» و «جمع مربع باقی‌مانده‌ها» بگویید یک خط چقدر خوب است.</p>
+
+<p class="used">جلسه‌های بعدی درس، مثل <strong>رگرسیون خطی</strong>: مدلی که بهترین خط را از میان نقطه‌های داده می‌گذراند. «خطا» و «تابع هزینه» در بیشتر مدل‌های بعدی هم همان ایدهٔ جمع مربع باقی‌مانده‌هاست.</p>
+
+<h2>گرم کردن</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">از درس 1 و 4.</p>
+  <div class="num-row" data-answer="23"><span><span class="l">5 + 3 × 6</span></span><p class="why">اول ضرب: <span class="l">5 + 18 = 23</span></p></div>
+  <div class="num-row" data-answer="-1"><span><span class="l">14 − 15</span></span><p class="why"><span class="l">−1</span></p></div>
+</div>
+
+<h2><span class="qn">1</span>یک خط، دو عدد</h2>
+<p>یک تاکسی اینترنتی برای هر سفر 20 هزار تومان ورودی می‌گیرد و هر کیلومتر 8 هزار تومان. کرایهٔ سفر x کیلومتری:</p>
+<div class="f">y = 20 + 8·x<small>a = 20 عرض از مبدأ (intercept) · b = 8 شیب (slope)</small></div>
+<ul>
+  <li><strong>شیب b</strong>: به ازای <strong>هر یک واحد</strong> که x بیشتر شود، y چقدر عوض می‌شود. اینجا هر کیلومتر 8 هزار تومان.</li>
+  <li><strong>عرض از مبدأ a</strong>: مقدار y وقتی <span class="l">x = 0</span> است. اینجا کرایهٔ سفر صفر کیلومتری، یعنی همان ورودی.</li>
+  <li><strong>پیش‌بینی:</strong> سفر 5 کیلومتری: <span class="l">20 + 8 × 5 = 60</span> هزار تومان.</li>
+</ul>
+<p>شیب منفی یعنی y با بیشتر شدن x کم می‌شود. مثلاً اگر هر ساعت استفاده از گوشی در روز، نمره را 0.5 کم کند، شیب <span class="l">−0.5</span> است.<sup class="cite"><a href="#s1">1</a></sup></p>
+
+<h2><span class="qn">2</span>شیب از روی دو نقطه</h2>
+<p>دانشجویی که 2 ساعت در هفته درس خوانده 11 گرفته و دانشجویی که 6 ساعت خوانده 17. اگر رابطه خطی باشد:</p>
+<div class="f">b = <span class="fr"><i>y<sub>2</sub> − y<sub>1</sub></i><i>x<sub>2</sub> − x<sub>1</sub></i></span> = <span class="fr"><i>17 − 11</i><i>6 − 2</i></span> = <span class="fr"><i>6</i><i>4</i></span> = 1.5<small>تغییر y تقسیم بر تغییر x: هر ساعت مطالعهٔ بیشتر، 1.5 نمرهٔ بیشتر</small></div>
+<p>حالا a: یکی از نقطه‌ها را جای‌گذاری کنید. <span class="l">11 = a + 1.5 × 2</span>، پس <span class="l">a = 11 − 3 = 8</span>. معادله: <span class="l">y = 8 + 1.5·x</span>. چک با نقطهٔ دوم: <span class="l">8 + 1.5 × 6 = 17</span> ✓.</p>
+
+<h2><span class="qn">3</span>باقی‌مانده: خط چقدر اشتباه کرد؟</h2>
+<p>داده‌های واقعی هیچ‌وقت دقیقاً روی یک خط نیستند. برای هر نقطه:</p>
+<div class="f">e = y − ŷ<small>باقی‌مانده (e) = مقدار واقعی (y) منهای پیش‌بینی (ŷ، «وای‌هت») · مثبت: نقطه بالای خط است · منفی: زیر خط · صفر: روی خط</small></div>
+<p>پنج دانشجو با ساعت مطالعه و نمره: <span class="l">(1, 9), (2, 11), (4, 15), (6, 17), (8, 19)</span>.</p>
+<div style="direction:ltr;text-align:center;margin:1rem 0">
+<svg viewBox="0 0 270 240" width="270" height="240" role="img" aria-label="پنج نقطه و خط y = 8 + 1.5x">
+  <line style="stroke:var(--rule)" x1="30" y1="230" x2="265" y2="230"/><line style="stroke:var(--rule)" x1="30" y1="10" x2="30" y2="230"/>
+  <line style="stroke:var(--accent)" x1="30" y1="194" x2="255" y2="32" stroke-width="2"/>
+  <g style="stroke:var(--bad)" stroke-dasharray="3 2">
+    <line x1="55" y1="182" x2="55" y2="176"/><line x1="130" y1="110" x2="130" y2="122"/><line x1="230" y1="62" x2="230" y2="50"/>
+  </g>
+  <g style="fill:var(--ink)">
+    <circle cx="55" cy="182" r="4"/><circle cx="80" cy="158" r="4"/><circle cx="130" cy="110" r="4"/><circle cx="180" cy="86" r="4"/><circle cx="230" cy="62" r="4"/>
+  </g>
+  <text style="fill:var(--muted)" x="150" y="226" font-size="12">ساعت مطالعه</text>
+  <text style="fill:var(--accent)" x="185" y="40" font-size="12">y = 8 + 1.5x</text>
+</svg>
+</div>
+<div class="table-wrap"><table>
+  <tr><th class="num">x</th><th class="num">y واقعی</th><th class="num">پیش‌بینی <span class="l">8 + 1.5x</span></th><th class="num">باقی‌مانده</th><th class="num">باقی‌مانده²</th></tr>
+  <tr><td class="num">1</td><td class="num">9</td><td class="num">9.5</td><td class="num">−0.5</td><td class="num">0.25</td></tr>
+  <tr><td class="num">2</td><td class="num">11</td><td class="num">11</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">4</td><td class="num">15</td><td class="num">14</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td class="num">6</td><td class="num">17</td><td class="num">17</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td class="num">8</td><td class="num">19</td><td class="num">20</td><td class="num">−1</td><td class="num">1</td></tr>
+  <tr><td class="num" colspan="4"><strong>جمع مربع باقی‌مانده‌ها</strong></td><td class="num"><strong>2.25</strong></td></tr>
+</table></div>
+
+<h2><span class="qn">4</span>کدام خط بهتر است؟</h2>
+<p>یک خط دیگر امتحان کنیم: <span class="l">y = 9 + 1.25·x</span>. پیش‌بینی‌ها <span class="l">10.25, 11.5, 14, 16.5, 19</span> و باقی‌مانده‌ها <span class="l">−1.25, −0.5, 1, 0.5, 0</span>. جمع مربع‌ها: <span class="l">1.5625 + 0.25 + 1 + 0.25 + 0 = 3.0625</span>.</p>
+<div class="callout good">
+  <span class="label">ایدهٔ رگرسیون خطی</span>
+  خط اول (2.25) از خط دوم (3.0625) بهتر است، چون مجموع مربع اشتباه‌هایش کمتر است. رگرسیون خطی خطی را پیدا می‌کند که این مجموع را <strong>کمترین</strong> کند («کمترین مربعات»، <span class="l">least squares</span>). چرا مربع؟ تا باقی‌مانده‌های مثبت و منفی همدیگر را خنثی نکنند، و اشتباه‌های بزرگ جریمهٔ بیشتری بگیرند، همان منطق واریانس در درس 8.<sup class="cite"><a href="#s2">2</a></sup>
+</div>
+
+<h2>بررسی فهم</h2>
+<div class="exercise" data-kind="num">
+  <p class="q">خطی از <span class="l">(1, 4)</span> و <span class="l">(5, 12)</span> می‌گذرد.</p>
+  <div class="num-row" data-answer="2"><span>شیب b</span><p class="why"><span class="l">(12 − 4)/(5 − 1) = 8/4 = 2</span></p></div>
+  <div class="num-row" data-answer="2"><span>عرض از مبدأ a</span><p class="why"><span class="l">4 = a + 2 × 1</span>، پس <span class="l">a = 2</span></p></div>
+  <div class="num-row" data-answer="16"><span>پیش‌بینی برای <span class="l">x = 7</span></span><p class="why"><span class="l">2 + 2 × 7 = 16</span></p></div>
+  <div class="num-row" data-answer="1"><span>نقطهٔ واقعی <span class="l">(5, 13)</span>: باقی‌مانده</span><p class="why"><span class="l">13 − (2 + 2 × 5) = 13 − 12 = 1</span></p></div>
+  <div class="num-row" data-answer="3"><span>نقطه‌های <span class="l">(1, 5), (2, 5), (3, 9)</span> با همین خط: جمع مربع باقی‌مانده‌ها</span><p class="why">پیش‌بینی‌ها <span class="l">4, 6, 8</span>؛ باقی‌مانده‌ها <span class="l">1, −1, 1</span>؛ <span class="l">1 + 1 + 1 = 3</span></p></div>
+</div>
+<div class="exercise" data-kind="mcq">
+  <p class="q">مدلی پیش‌بینی می‌کند <span class="l"><bdi>قیمت آپارتمان</bdi> = 500 + 40 × <bdi>متراژ</bdi></span> (میلیون تومان). عدد 40 یعنی چه؟</p>
+  <div class="options">
+    <button data-correct data-why="درست. شیب یعنی تغییر y به ازای یک واحد x.">هر متر مربع بیشتر، حدود 40 میلیون تومان به قیمت اضافه می‌کند</button>
+    <button data-why="این معنای عرض از مبدأ (500) است، آن هم فقط روی کاغذ؛ آپارتمان صفر متری وجود ندارد.">قیمت یک آپارتمان صفر متری</button>
+    <button data-why="باقی‌مانده برای هر آپارتمان جداست و از داده‌ها حساب می‌شود، نه از ضریب.">خطای مدل برای هر آپارتمان</button>
+  </div>
+</div>
+
+<h2>تمرین بی‌پایان</h2>
+<div class="drill" data-types="slope,order,neg" data-goal="8"></div>
+
+<h2>معیار پایان درس 15</h2>
+<details class="recall">
+  <summary>از حفظ: معنای a و b، فرمول شیب از دو نقطه، تعریف باقی‌مانده، و معیار «بهترین خط». بعد باز کنید</summary>
+  <p><span class="l">y = a + b·x</span>: b تغییر y به ازای یک واحد x، a مقدار y در <span class="l">x = 0</span>. <span class="l">b = (y₂ − y₁)/(x₂ − x₁)</span>. باقی‌مانده = واقعی − پیش‌بینی. بهترین خط کمترین جمع مربع باقی‌مانده‌ها را دارد.</p>
+</details>
+<p>8 جواب درست پشت سر هم، و برگهٔ <code>math/work/lesson-15.md</code>.</p>
+
+<div class="callout">
+  <span class="label">منبع اصلی (25 دقیقه)</span>
+  <a href="https://openstax.org/books/introductory-statistics/pages/12-1-linear-equations">OpenStax Introductory Statistics، بخش 12.1</a> (معادلهٔ خط، شیب و عرض از مبدأ) و <a href="https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation">بخش 12.3</a> (خط رگرسیون و کمترین مربعات)، فقط تا قبل از فرمول‌های ضریب.
+</div>
+<div class="ask"><strong>سؤال دارید؟</strong> اگر نمی‌دانید چرا باقی‌مانده‌ها را به توان دو می‌رسانیم، در چت بپرسید.</div>
+
+<h2>منابع</h2>
+<ol class="sources">
+  <li id="s1"><a href="https://openstax.org/books/introductory-statistics/pages/12-1-linear-equations">OpenStax — Introductory Statistics, §12.1 Linear Equations</a></li>
+  <li id="s2"><a href="https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation">OpenStax — Introductory Statistics, §12.3 The Regression Equation</a></li>
+</ol>
+<nav class="footer-nav">
+  <span><a href="0014-distance.html">→ درس قبل</a> · <a href="../reference/symbols.html">برگهٔ نمادها</a> · <a href="../reference/roadmap.html">نقشهٔ دوره</a></span>
+  <span><a href="../../../ml/docs/README.md">دورهٔ یادگیری ماشین ←</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

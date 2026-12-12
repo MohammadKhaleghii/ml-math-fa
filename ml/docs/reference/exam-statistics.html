@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون آمادگی: جلسهٔ آمار</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">آزمون آمادگی · جلسهٔ مفاهیم پایهٔ آمار · درس‌های 5 تا 8</p>
+<h1>آزمون آمادگی: مرکز، پراکندگی، توزیع نرمال و نمودار جعبه‌ای</h1>
+<p class="lede">یک آزمون ترکیبی مثل امتحان واقعی: پرسش‌ها به ترتیب درس‌ها نیستند و تا تحویل تصحیح نمی‌شوند. بعد از تحویل، حل قدم‌به‌قدم هر پرسش و درسی که باید مرور کنید را می‌بینید.</p>
+
+<div class="callout">
+  <span class="label">قبل از شروع</span>
+  <ul>
+    <li>اول درس‌های 5 تا 8 را تمام کنید.</li>
+    <li>کتاب و جزوه بسته. <strong>کاغذ و ماشین‌حساب مجاز است</strong> و لازم می‌شود.</li>
+    <li>جواب‌های اعشاری را تا دو رقم اعشار بنویسید. برای درصد فقط عدد را بنویسید (مثلاً 68).</li>
+    <li>اگر نمره‌تان کمتر از 85٪ شد، درس‌های پیشنهادی را مرور کنید و <strong>یک روز بعد</strong> دوباره امتحان دهید.</li>
+  </ul>
+</div>
+
+<div class="exam" data-minutes="40">
+
+<div class="exam-data callout">
+  <span class="label">دادهٔ مشترک</span>
+  <p><strong>دادهٔ الف</strong>، دقیقه‌های مطالعهٔ دیروز 6 دانشجو: <span class="l">30, 45, 45, 60, 75, 105</span></p>
+  <p><strong>دادهٔ ب</strong>، زمان پاسخ پشتیبانی یک فروشگاه اینترنتی به 9 تیکت (دقیقه، مرتب‌شده): <span class="l">12, 15, 18, 20, 24, 27, 31, 35, 60</span></p>
+  <p>روش‌های چارک: <strong>روش الف</strong> = میانهٔ نیمه‌ها (با n فرد، میانه در هیچ نیمه‌ای نیست). <strong>روش ب</strong> = درون‌یابی در مکان <span class="l">h = (n − 1) × p</span> با شمارش از صفر.</p>
+</div>
+
+<div class="eq" data-kind="num" data-answer="60" data-tol="0.01" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>میانگین دادهٔ الف چند است؟</p></div>
+  <div class="sol"><p><span class="l">30 + 45 + 45 + 60 + 75 + 105 = 360</span> و <span class="l">360 / 6 = 60</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>در دادهٔ الف، عدد 105 به اشتباه 405 ثبت می‌شود. کدام معیار <strong>تغییر نمی‌کند</strong>؟</p></div>
+  <div class="options">
+    <button data-correct>میانه</button>
+    <button>میانگین</button>
+    <button>انحراف معیار</button>
+    <button>دامنه</button>
+  </div>
+  <div class="sol"><p>میانه فقط به عدد(های) وسط بستگی دارد: <span class="l">(45 + 60)/2 = 52.5</span> چه 105 باشد چه 405. میانگین به 110 می‌رسد و انحراف معیار و دامنه هم بزرگ می‌شوند. برای همین می‌گوییم میانه <strong>مقاوم</strong> است.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="1.6" data-tol="0.01" data-lesson="0006-normal-and-z.html">
+  <div class="q"><p>میانگین نمرهٔ یک امتحان 14 و انحراف معیارش 2.5 است. نمرهٔ z دانشجویی که 18 گرفته چند است؟</p></div>
+  <div class="sol"><p><span class="l">z = (x − μ) / σ = (18 − 14) / 2.5 = 4 / 2.5 = 1.6</span>. یعنی 1.6 انحراف معیار بالاتر از میانگین.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="16.5" data-tol="0.01" data-lesson="0007-quartiles-and-boxplots.html">
+  <div class="q"><p>Q1 دادهٔ ب با <strong>روش الف</strong> چند است؟</p></div>
+  <div class="sol"><p>n = 9 و میانه عدد پنجم (24) است. نیمهٔ پایین بدون میانه: <span class="l">12, 15, 18, 20</span>. میانهٔ آن: <span class="l">(15 + 18)/2 = 16.5</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>از یک دانشکدهٔ 1000 نفره، معدل 40 دانشجو را به‌تصادف جمع کرده‌اید و می‌خواهید پراکندگی معدل <em>کل دانشکده</em> را تخمین بزنید. کدام فرمول؟</p></div>
+  <div class="options">
+    <button data-correct>واریانس نمونه، با تقسیم بر <span class="l">n − 1 = 39</span></button>
+    <button>واریانس جامعه، با تقسیم بر <span class="l">n = 40</span></button>
+    <button>واریانس جامعه، با تقسیم بر 1000</button>
+    <button>فرقی نمی‌کند؛ هر دو یک جواب می‌دهند</button>
+  </div>
+  <div class="sol"><p>40 نفر <strong>نمونه‌ای</strong> از جامعهٔ 1000 نفره‌اند. تقسیم بر n پراکندگی جامعه را کمتر از واقع تخمین می‌زند؛ برای همین در نمونه بر <span class="l">n − 1</span> تقسیم می‌کنیم. دو فرمول جواب‌های متفاوت می‌دهند (اینجا 39 در برابر 40).</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="95" data-tol="0.5" data-lesson="0006-normal-and-z.html">
+  <div class="q"><p>قد دانشجوهای یک دانشگاه تقریباً نرمال است با <span class="l">μ = 170</span> و <span class="l">σ = 8</span> سانتی‌متر. حدوداً چند درصد بین 154 و 186 سانتی‌متر قد دارند؟</p></div>
+  <div class="sol"><p><span class="l">154 = 170 − 2×8</span> و <span class="l">186 = 170 + 2×8</span>، یعنی بازهٔ <span class="l">μ ± 2σ</span>. طبق قاعدهٔ <span class="l">68–95–99.7</span> حدود <strong>95٪</strong>.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="52.5" data-tol="0.01" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>میانهٔ دادهٔ الف چند است؟</p></div>
+  <div class="sol"><p>داده مرتب است و n = 6 زوج است، پس میانه میانگین دو عدد وسط (سوم و چهارم) است: <span class="l">(45 + 60)/2 = 52.5</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="31" data-tol="0.01" data-lesson="0007-quartiles-and-boxplots.html">
+  <div class="q"><p>Q3 دادهٔ ب با <strong>روش ب</strong> (درون‌یابی) چند است؟</p></div>
+  <div class="sol"><p><span class="l">h = (9 − 1) × 0.75 = 6</span>. h عدد صحیح است، پس Q3 همان دادهٔ مکان 6 (شمارش از صفر) است: <span class="l">x[6] = 31</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0006-normal-and-z.html">
+  <div class="q"><p>در 12 تراکنش کارت، دو خرید خیلی بزرگ (تقلب) هست. شما مرز «μ ± 3σ» را حساب می‌کنید و هیچ‌کدام بیرون از آن نمی‌افتند. محتمل‌ترین توضیح؟</p></div>
+  <div class="options">
+    <button data-correct>خود دو عدد بزرگ میانگین و σ را آن‌قدر بزرگ کرده‌اند که مرز تا آن‌ها جلو رفته (پوشاندن)</button>
+    <button>آن دو خرید پرت نیستند، چون قاعدهٔ 3σ همیشه درست است</button>
+    <button>باید مرز را <span class="l">μ ± σ</span> گرفت تا همه پیدا شوند</button>
+    <button>دادهٔ کم مشکلی ندارد؛ حتماً خطای محاسبه است</button>
+  </div>
+  <div class="sol"><p>این <strong>پوشاندن</strong> (masking) است: پرت‌ها σ را بزرگ می‌کنند و خودشان را پنهان می‌کنند، به‌خصوص وقتی داده کم است. قاعدهٔ 3σ هم فقط برای دادهٔ تقریباً نرمال است. معیار مقاوم‌تر، مرزهای IQR است. <span class="l">μ ± σ</span> هم حدود یک‌سوم داده‌های عادی را «پرت» اعلام می‌کند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="26.83" data-tol="0.02" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>انحراف معیار <strong>نمونه</strong> (s) دادهٔ الف چند است؟ (تا دو رقم اعشار)</p></div>
+  <div class="sol"><p>فاصله‌ها از میانگین 60: <span class="l">−30, −15, −15, 0, 15, 45</span>. مربع‌ها: <span class="l">900, 225, 225, 0, 225, 2025</span>، جمع <span class="l">3600</span>. <span class="l">s² = 3600 / 5 = 720</span> و <span class="l">s = √720 ≈ 26.83</span>. (نسخهٔ جامعه: <span class="l">σ² = 600</span>، <span class="l">σ ≈ 24.49</span>.)</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>استاد به نمرهٔ همهٔ دانشجوها 2 نمره اضافه می‌کند. میانگین و انحراف معیار چه می‌شوند؟</p></div>
+  <div class="options">
+    <button data-correct>میانگین 2 واحد بیشتر می‌شود؛ انحراف معیار تغییر نمی‌کند</button>
+    <button>هر دو 2 واحد بیشتر می‌شوند</button>
+    <button>میانگین تغییر نمی‌کند؛ انحراف معیار 2 واحد بیشتر می‌شود</button>
+    <button>هیچ‌کدام تغییر نمی‌کنند</button>
+  </div>
+  <div class="sol"><p>همهٔ داده‌ها و میانگین با هم 2 واحد جابه‌جا می‌شوند، پس <span class="l">x − μ</span> هر داده عوض نمی‌شود. انحراف معیار فقط از همین فاصله‌ها ساخته می‌شود، پس ثابت می‌ماند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="57.75" data-tol="0.01" data-lesson="0007-quartiles-and-boxplots.html">
+  <div class="q"><p>مرز بالای پرت دادهٔ ب با <strong>روش الف</strong> چند است؟ (Q3 روش الف برابر 33 است.)</p></div>
+  <div class="sol"><p>Q1 روش الف = 16.5 و Q3 = 33 (میانهٔ <span class="l">27, 31, 35, 60</span>). <span class="l">IQR = 33 − 16.5 = 16.5</span>. مرز بالا: <span class="l">Q3 + 1.5 × IQR = 33 + 24.75 = 57.75</span>. پس 60 پرت است.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="16" data-tol="0.5" data-lesson="0006-normal-and-z.html">
+  <div class="q"><p>با همان قدهای نرمال (<span class="l">μ = 170</span>، <span class="l">σ = 8</span>): حدوداً چند درصد بلندتر از 178 سانتی‌متر هستند؟</p></div>
+  <div class="sol"><p>178 یعنی <span class="l">μ + σ</span>. حدود 68٪ بین <span class="l">μ − σ</span> و <span class="l">μ + σ</span> است؛ 32٪ باقی‌مانده نصف‌نصف دو طرف است: <span class="l">32 / 2 = 16</span>٪ بالاتر از 178.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0007-quartiles-and-boxplots.html">
+  <div class="q"><p>در یک نمودار جعبه‌ای، خط میانه به Q1 نزدیک‌تر است و سبیل راست خیلی بلندتر از سبیل چپ است. دربارهٔ داده چه می‌گویید؟</p></div>
+  <div class="options">
+    <button data-correct>چوله به راست است؛ احتمالاً میانگین از میانه بزرگ‌تر است</button>
+    <button>چوله به چپ است؛ میانگین از میانه کوچک‌تر است</button>
+    <button>متقارن است</button>
+    <button>از نمودار جعبه‌ای نمی‌شود چیزی دربارهٔ چولگی گفت</button>
+  </div>
+  <div class="sol"><p>نیمهٔ بالای داده (میانه تا Q3 و سبیل راست) کشیده‌تر است: دُم بلند در سمت مقادیر بزرگ، یعنی <strong>چولهٔ راست</strong>. عددهای بزرگِ دُم، میانگین را به سمت راست می‌کشند، پس معمولاً میانگین از میانه بیشتر است.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="35" data-tol="0.01" data-lesson="0007-quartiles-and-boxplots.html">
+  <div class="q"><p>با <strong>روش ب</strong>، سبیل بالای نمودار جعبه‌ای دادهٔ ب تا چه عددی کشیده می‌شود؟</p></div>
+  <div class="sol"><p>روش ب: <span class="l">Q1 = x[2] = 18</span> و <span class="l">Q3 = x[6] = 31</span>، پس <span class="l">IQR = 13</span> و مرز بالا <span class="l">31 + 19.5 = 50.5</span>. 60 پرت است. سبیل تا <strong>بزرگ‌ترین دادهٔ غیرپرت</strong> می‌رود، نه تا خود مرز: 35.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="9" data-tol="0.01" data-lesson="0006-normal-and-z.html">
+  <div class="q"><p>با همان امتحان (<span class="l">μ = 14</span>، <span class="l">σ = 2.5</span>): نمرهٔ دانشجویی که <span class="l">z = −2</span> دارد چند است؟</p></div>
+  <div class="sol"><p><span class="l">x = μ + z × σ = 14 + (−2) × 2.5 = 14 − 5 = 9</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0005-center-and-spread.html">
+  <div class="q"><p>برای ستون «رشتهٔ تحصیلی» (کامپیوتر، برق، عمران، …) کدام معیار مرکز معنا دارد؟</p></div>
+  <div class="options">
+    <button data-correct>مُد (پرتکرارترین رشته)</button>
+    <button>میانگین</button>
+    <button>میانه</button>
+    <button>انحراف معیار</button>
+  </div>
+  <div class="sol"><p>رشته دسته‌ای است و ترتیب ندارد؛ نه می‌شود جمعش زد (میانگین) نه مرتبش کرد (میانه). فقط <strong>مُد</strong> معنا دارد. انحراف معیار هم اصلاً معیار مرکز نیست.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0008-review-and-capstone.html">
+  <div class="q"><p>یک فروشگاه 15 مبلغ خرید دارد؛ داده چوله به راست است و چند عدد خیلی بزرگ دارد. برای علامت زدن خریدهای مشکوک، کدام قاعده مناسب‌تر است؟</p></div>
+  <div class="options">
+    <button data-correct>مرزهای <span class="l">Q1 − 1.5·IQR</span> و <span class="l">Q3 + 1.5·IQR</span></button>
+    <button>بیرون از <span class="l">μ ± 3σ</span></button>
+    <button>هر خرید بالاتر از میانگین</button>
+    <button>هر خرید با z مثبت</button>
+  </div>
+  <div class="sol"><p>چارک‌ها مقاوم‌اند و فرض نرمال بودن لازم ندارند؛ با دادهٔ کم و چوله، مرزهای IQR قابل اعتمادترند. قاعدهٔ 3σ برای دادهٔ تقریباً نرمال است و با پرت‌های بزرگ دچار پوشاندن می‌شود. دو گزینهٔ آخر نصف داده‌های عادی را مشکوک اعلام می‌کنند.</p></div>
+</div>
+
+</div>
+
+<nav class="footer-nav">
+  <span><a href="exam-intro.html">→ آزمون جلسهٔ مقدمه</a> · <a href="statistics.html">برگهٔ فرمول‌ها</a> · <a href="boxplot.html">برگهٔ نمودار جعبه‌ای</a></span>
+  <span><a href="exam-decision-tree.html">آزمون جلسهٔ درخت تصمیم ←</a></span>
+</nav>
+</main>
+<script src="../assets/exam.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

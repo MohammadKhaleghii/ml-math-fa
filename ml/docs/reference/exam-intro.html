@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون آمادگی: جلسهٔ مقدمه</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="wide">
+<p class="kicker">آزمون آمادگی · جلسهٔ مقدمه · درس‌های 1 تا 4</p>
+<h1>آزمون آمادگی: مقدمه، CRISP-DM، وظایف و قواعد انجمنی</h1>
+<p class="lede">یک آزمون ترکیبی مثل امتحان واقعی: پرسش‌ها به ترتیب درس‌ها نیستند و تا تحویل تصحیح نمی‌شوند. بعد از تحویل، حل هر پرسش و درسی که باید مرور کنید را می‌بینید.</p>
+
+<div class="callout">
+  <span class="label">قبل از شروع</span>
+  <ul>
+    <li>اول درس‌های 1 تا 4 را تمام کنید. این آزمون برای سنجیدن است، نه یاد گرفتن.</li>
+    <li>کتاب و جزوه بسته. کاغذ و ماشین‌حساب مجاز است.</li>
+    <li>اگر نمره‌تان کمتر از 85٪ شد، درس‌های پیشنهادی را مرور کنید و <strong>یک روز بعد</strong> دوباره امتحان دهید، نه همان روز.</li>
+  </ul>
+</div>
+
+<div class="exam" data-minutes="25">
+
+<div class="exam-data callout">
+  <span class="label">دادهٔ مشترک پرسش‌های قواعد انجمنی: 10 خرید از لوازم‌التحریر دانشگاه</span>
+  <div class="table-wrap"><table>
+    <tr><th class="num">خرید</th><th>اقلام</th></tr>
+    <tr><td class="num">1</td><td>دفتر، خودکار</td></tr>
+    <tr><td class="num">2</td><td>دفتر، خودکار، ماژیک</td></tr>
+    <tr><td class="num">3</td><td>ماشین‌حساب، خودکار</td></tr>
+    <tr><td class="num">4</td><td>دفتر، ماشین‌حساب</td></tr>
+    <tr><td class="num">5</td><td>دفتر، خودکار، خط‌کش</td></tr>
+    <tr><td class="num">6</td><td>خودکار، ماژیک</td></tr>
+    <tr><td class="num">7</td><td>دفتر، خودکار، ماشین‌حساب</td></tr>
+    <tr><td class="num">8</td><td>ماشین‌حساب، خط‌کش</td></tr>
+    <tr><td class="num">9</td><td>دفتر، ماژیک</td></tr>
+    <tr><td class="num">10</td><td>خودکار، دفتر، ماژیک</td></tr>
+  </table></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0003-data-mining-tasks.html">
+  <div class="q"><p>یک اپ اشتراکی می‌خواهد حدس بزند هر کاربر کدام یک از 4 نوع اشتراک (برنزی، نقره‌ای، طلایی، الماس) را می‌خرد. این مسئله از چه نوعی است؟</p></div>
+  <div class="options">
+    <button data-correct>طبقه‌بندی</button>
+    <button>رگرسیون</button>
+    <button>خوشه‌بندی</button>
+    <button>قواعد انجمنی</button>
+  </div>
+  <div class="sol"><p>متغیر هدف داریم (نوع اشتراکی که کاربر خریده) و خروجی یکی از 4 دستهٔ بسته است، پس <strong>طبقه‌بندی</strong> با نظارت است. بیش از دو دسته بودن آن را رگرسیون نمی‌کند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.5" data-tol="0.001" data-lesson="0004-association-rules.html">
+  <div class="q"><p>با دادهٔ لوازم‌التحریر بالا: <span class="l">support({دفتر، خودکار})</span> چند است؟ (اعشاری بنویسید)</p></div>
+  <div class="sol"><p>خریدهایی که هر دو را دارند: 1، 2، 5، 7، 10، یعنی 5 خرید. <span class="l">support = 5/10 = 0.5</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0002-crisp-dm.html">
+  <div class="q"><p>تیم داده ستون «سن» را که 12٪ آن خالی است پر می‌کند و یک ستون تازهٔ «تعداد سفارش در ماه» از روی جدول سفارش‌ها می‌سازد. این کارها در کدام مرحلهٔ CRISP-DM است؟</p></div>
+  <div class="options">
+    <button data-correct>آماده‌سازی داده</button>
+    <button>درک داده</button>
+    <button>مدل‌سازی</button>
+    <button>ارزیابی</button>
+  </div>
+  <div class="sol"><p>پاک‌سازی (پر کردن مقدار گمشده) و ساختن ویژگی تازه، کارهای رسمی <strong>آماده‌سازی داده</strong>اند. در «درک داده» فقط کشف می‌کنیم که 12٪ خالی است؛ رفعش در آماده‌سازی است.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0001-from-data-to-knowledge.html">
+  <div class="q"><p>کدام جمله «دانش» است، نه دادهٔ خام یا اطلاعات؟</p></div>
+  <div class="options">
+    <button data-correct>«در شب‌های بارانی، سفارش رستوران‌های دورتر از 5 کیلومتر معمولاً دیر می‌رسد؛ پس آن شب‌ها پیک بیشتری بگذارید.»</button>
+    <button>«میانگین زمان رسیدن سفارش‌های پنجشنبه‌شب در منطقهٔ ونک 52 دقیقه است.»</button>
+    <button>«52»</button>
+    <button>«جدول همهٔ سفارش‌های دیروز با زمان ثبت و زمان تحویل»</button>
+  </div>
+  <div class="sol"><p>«52» و جدول سفارش‌ها <strong>داده</strong>اند. میانگین پنجشنبه‌شب‌های ونک <strong>اطلاعات</strong> است: داده‌ای که زمینه گرفته. فقط جملهٔ اول یک <strong>الگو</strong> است که به تصمیم (پیک بیشتر) کمک می‌کند؛ این دانش است.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0003-data-mining-tasks.html">
+  <div class="q"><p>مدلی روی دادهٔ آموزشی دقت <span class="l">99%</span> و روی دادهٔ آزمون دقت <span class="l">71%</span> دارد. مدل دیگری <span class="l">86%</span> و <span class="l">84%</span>. کدام جمله درست است؟</p></div>
+  <div class="options">
+    <button data-correct>مدل اول بیش‌برازش دارد؛ مدل دوم برای دادهٔ تازه قابل اعتمادتر است</button>
+    <button>مدل اول بهتر است، چون دقت آموزشش بیشتر است</button>
+    <button>مدل دوم کم‌برازش دارد، چون دقتش زیر 90٪ است</button>
+    <button>با این عددها نمی‌شود چیزی گفت؛ باید دقت آموزش برابر باشد</button>
+  </div>
+  <div class="sol"><p>فاصلهٔ زیاد بین دقت آموزش و آزمون (99 در برابر 71) نشانهٔ <strong>بیش‌برازش</strong> است: مدل دادهٔ آموزشی را حفظ کرده. ملاک انتخاب، عملکرد روی دادهٔ دیده‌نشده است، یعنی دقت آزمون؛ مدل دوم با 84٪ بهتر است. کم‌برازش یعنی هر دو دقت پایین باشند، نه اینکه زیر عدد خاصی باشند.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0001-from-data-to-knowledge.html">
+  <div class="q"><p>کدام فعالیت «داده‌کاوی» است، نه بازیابی ساده؟</p></div>
+  <div class="options">
+    <button data-correct>کشف اینکه دانشجویانی که سه جلسهٔ اول غیبت دارند، بیشتر مشروط می‌شوند</button>
+    <button>پیدا کردن شمارهٔ دانشجویی یک نفر در سامانهٔ آموزش</button>
+    <button>مرتب کردن کتاب‌های یک فروشگاه بر اساس قیمت</button>
+    <button>شمردن تعداد سفارش‌های امروز</button>
+  </div>
+  <div class="sol"><p>داده‌کاوی یعنی کشف <strong>الگوی تازه و مفید</strong> که از قبل معلوم نبود. جست‌وجو، مرتب‌سازی و شمارش فقط داده را بازیابی یا خلاصه می‌کنند و الگوی تازه‌ای کشف نمی‌کنند.</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.75" data-tol="0.001" data-lesson="0004-association-rules.html">
+  <div class="q"><p>با دادهٔ لوازم‌التحریر: <span class="l">confidence({ماژیک} → {دفتر})</span> چند است؟</p></div>
+  <div class="sol"><p>ماژیک در 4 خرید هست (2، 6، 9، 10). از این 4 تا، دفتر در 3 تا هست (2، 9، 10). <span class="l">confidence = 3/4 = 0.75</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0003-data-mining-tasks.html">
+  <div class="q"><p>«رگرسیون لجستیک» برای کدام مسئله مناسب است؟</p></div>
+  <div class="options">
+    <button data-correct>تشخیص اینکه یک ایمیل اسپم است یا نه</button>
+    <button>حدس قیمت یک آپارتمان به تومان</button>
+    <button>گروه‌بندی مشتری‌ها بدون هیچ برچسب</button>
+    <button>پیدا کردن اقلامی که با هم خریده می‌شوند</button>
+  </div>
+  <div class="sol"><p>رگرسیون لجستیک، با وجود اسمش، روش <strong>طبقه‌بندی</strong> است: احتمال تعلق به یک دسته را حساب می‌کند و بر اساس آن برچسب می‌دهد. قیمت آپارتمان عدد پیوسته است (رگرسیون معمولی)، و دو گزینهٔ آخر بدون نظارت‌اند.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0002-crisp-dm.html">
+  <div class="q"><p>تیم داده را به آموزش و آزمون تقسیم می‌کند و سه الگوریتم مختلف را امتحان می‌کند تا بهترین را پیدا کند. این کار در کدام مرحلهٔ CRISP-DM است؟</p></div>
+  <div class="options">
+    <button data-correct>مدل‌سازی</button>
+    <button>آماده‌سازی داده</button>
+    <button>ارزیابی</button>
+    <button>استقرار</button>
+  </div>
+  <div class="sol"><p>انتخاب روش، طراحی آزمون (همان تقسیم آموزش و آزمون) و ساختن مدل، کارهای <strong>مدل‌سازی</strong>اند. مرحلهٔ ارزیابی بعد از آن می‌پرسد: آیا مدل هدف <em>کسب‌وکار</em> را برآورده می‌کند؟</p></div>
+</div>
+
+<div class="eq" data-kind="num" data-answer="0.714" data-tol="0.01" data-lesson="0004-association-rules.html">
+  <div class="q"><p>با دادهٔ لوازم‌التحریر: <span class="l">lift({ماشین‌حساب} → {دفتر})</span> چند است؟ (تا دو رقم اعشار)</p></div>
+  <div class="sol"><p>ماشین‌حساب در 4 خرید هست (3، 4، 7، 8)؛ دفتر در 2 تا از آن‌ها (4، 7). <span class="l">confidence = 2/4 = 0.5</span>. دفتر روی هم در 7 خرید از 10 هست: <span class="l">support(دفتر) = 0.7</span>. <span class="l">lift = 0.5 / 0.7 ≈ 0.714</span>.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0003-data-mining-tasks.html">
+  <div class="q"><p>مدلی می‌خواهد حدس بزند داوطلب کنکور کدام «کد دانشکده» (عددهای 1 تا 9) را انتخاب می‌کند. چون خروجی عدد است، یکی از هم‌کلاسی‌ها می‌گوید «رگرسیون است». درست است؟</p></div>
+  <div class="options">
+    <button data-correct>نه؛ کد دانشکده 2.5 ندارد و فقط برچسب است، پس طبقه‌بندی است</button>
+    <button>بله؛ هر خروجی عددی رگرسیون است</button>
+    <button>بله، چون عددها بین 1 و 9 مرتب‌اند</button>
+    <button>نه؛ چون برچسب نداریم، خوشه‌بندی است</button>
+  </div>
+  <div class="sol"><p>آزمون ساده: آیا <span class="l">2.5</span> معنا دارد؟ «دانشکدهٔ 2.5» وجود ندارد، پس عددها فقط اسم دسته‌اند و مسئله <strong>طبقه‌بندی</strong> است. برچسب هم داریم (انتخاب واقعی داوطلبان قبلی)، پس خوشه‌بندی نیست.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0004-association-rules.html">
+  <div class="q"><p>در پرسش قبلی قاعدهٔ <span class="l">{ماشین‌حساب} → {دفتر}</span> lift کمتر از 1 داشت، با اینکه confidence آن 50٪ است. معنای آن چیست؟</p></div>
+  <div class="options">
+    <button data-correct>خریدن ماشین‌حساب احتمال خرید دفتر را کمتر از حالت عادی (70٪) می‌کند؛ قاعدهٔ مفیدی برای پیشنهاد نیست</button>
+    <button>قاعده قوی است، چون confidence بالای 50٪ است</button>
+    <button>ماشین‌حساب باعث نخریدن دفتر می‌شود</button>
+    <button>lift کمتر از 1 همیشه یعنی خطای محاسبه</button>
+  </div>
+  <div class="sol"><p>دفتر خودش در 70٪ همهٔ خریدها هست. در خریدهای ماشین‌حساب‌دار فقط 50٪؛ پس lift کمتر از 1 یعنی <strong>هم‌رخدادی منفی</strong>. ولی قاعده فقط هم‌رخدادی را نشان می‌دهد، <strong>نه علت</strong>؛ گزینهٔ «باعث می‌شود» غلط است. confidence به‌تنهایی گمراه‌کننده است، چون رایج بودن خود Y را نمی‌بیند.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0003-data-mining-tasks.html">
+  <div class="q"><p>5000 رسید خرید داریم، بدون هیچ ستون برچسب. می‌خواهیم مشتری‌هایی را که رفتار خرید شبیه دارند در گروه‌ها بگذاریم. این کار چیست؟</p></div>
+  <div class="options">
+    <button data-correct>یادگیری بدون نظارت؛ خوشه‌بندی</button>
+    <button>یادگیری با نظارت؛ طبقه‌بندی</button>
+    <button>یادگیری بدون نظارت؛ قواعد انجمنی</button>
+    <button>یادگیری با نظارت؛ رگرسیون</button>
+  </div>
+  <div class="sol"><p>ستون جواب نداریم، پس <strong>بدون نظارت</strong>. هدف ساختن گروه‌های شبیه است: <strong>خوشه‌بندی</strong>. قواعد انجمنی دربارهٔ <em>اقلامی</em> است که با هم می‌آیند، نه گروه کردن مشتری‌ها.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0001-from-data-to-knowledge.html">
+  <div class="q"><p>در فرایند KDD، حذف الگوهای بی‌معنا و نمایش نتیجه به شکل نمودار برای مدیر در کدام مرحله است؟</p></div>
+  <div class="options">
+    <button data-correct>پس‌پردازش</button>
+    <button>پیش‌پردازش</button>
+    <button>داده‌کاوی (کاوش)</button>
+    <button>جمع‌آوری داده</button>
+  </div>
+  <div class="sol"><p>KDD سه قدم دارد: <strong>پیش‌پردازش</strong> (پاک‌سازی و آماده کردن داده) ← <strong>کاوش</strong> (پیدا کردن الگو) ← <strong>پس‌پردازش</strong> (فیلتر کردن الگوها، تفسیر و نمایش). نمایش نتیجه بعد از کاوش است.</p></div>
+</div>
+
+<div class="eq" data-kind="mcq" data-lesson="0002-crisp-dm.html">
+  <div class="q"><p>در مرحلهٔ ارزیابی معلوم می‌شود مدل دقت خوبی دارد، ولی هدف اصلی «کم کردن ریزش مشتری» را برآورده نمی‌کند، چون داده‌ها ستون مهم «شکایت‌های کاربر» را ندارند. محتمل‌ترین قدم بعدی طبق CRISP-DM چیست؟</p></div>
+  <div class="options">
+    <button data-correct>برگشت به مرحله‌های قبل (درک داده و آماده‌سازی) برای اضافه کردن دادهٔ شکایت‌ها</button>
+    <button>رفتن به استقرار، چون دقت مدل خوب است</button>
+    <button>پایان پروژه، چون CRISP-DM فقط یک بار اجرا می‌شود</button>
+    <button>عوض کردن الگوریتم، بدون تغییر داده</button>
+  </div>
+  <div class="sol"><p>CRISP-DM یک <strong>چرخه</strong> است و برگشت به مرحله‌های قبل عادی است. ملاک ارزیابی هدف کسب‌وکار است، نه فقط دقت. مشکل از نبودن داده است، پس عوض کردن الگوریتم حلش نمی‌کند.</p></div>
+</div>
+
+</div>
+
+<nav class="footer-nav">
+  <span><a href="roadmap.html">→ نقشهٔ دوره</a> · <a href="errata.html">فهرست اصلاحات</a></span>
+  <span><a href="exam-statistics.html">آزمون جلسهٔ آمار ←</a></span>
+</nav>
+</main>
+<script src="../assets/exam.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -13,8 +13,9 @@
 </head>
 <body>
 <main class="wide">
-<p class="kicker">مرجع · 11 درس · ریاضی لازم برای دورهٔ یادگیری ماشین</p>
+<p class="kicker">مرجع · 15 درس · ریاضی لازم برای دورهٔ یادگیری ماشین</p>
 <h1>نقشهٔ دورهٔ ریاضی</h1>
+<div id="progress-summary"></div>
 <p class="lede">اول <a href="placement.html">آزمون تعیین سطح</a> را بدهید. هر درس یک مهارت دارد و با <strong>8 جواب درست پشت سر هم</strong> در تمرین بی‌پایانش تمام می‌شود. هر درس دو ستون دارد: چه یاد می‌گیرید، و کجای دورهٔ ml به کارتان می‌آید.</p>
 <div class="callout"><span class="label">هر جلسه (حدود 45 دقیقه)</span>5′ گرم کردن (اول هر درس) · 20′ خواندن درس · 15′ تمرین بی‌پایان تا تسلط · 5′ برگهٔ تمرین. بین درس‌ها یک روز فاصله بگذارید.</div>
 
@@ -31,7 +32,14 @@
 <section class="step"><h2><span class="n">درس 10</span>لگاریتم پایهٔ 2</h2><p>«2 به توان چند؟»؛ جدول 1/8 تا 32؛ لگاریتم عدد کوچک‌تر از 1 منفی است؛ ماشین‌حساب؛ <span class="l">0 · log 0 = 0</span>؛ <span class="l">−p log<sub>2</sub> p</span>. <strong>در ml:</strong> درس 11 و 12.</p><p><a href="../lessons/0010-logarithm-base-2.html">درس 0010</a> · <a href="../../work/lesson-10.html">برگهٔ تمرین</a></p></section>
 <section class="step"><h2><span class="n">درس 11</span>Gini، Entropy و Gain با دست</h2><p>جدول یک گره؛ میان‌بر <span class="l">2p(1 − p)</span>؛ آزمون عقل سلیم ناخالصی؛ یک شکاف کامل با Gain؛ تمرین ترکیبی (10 درست پشت سر هم). <strong>در ml:</strong> درس 11، 12 و 14.</p><p><a href="../lessons/0011-impurity-by-hand.html">درس 0011</a> · <a href="../../work/lesson-11.html">برگهٔ تمرین</a></p></section>
 
-<p><strong>ترتیب پیشنهادی با دورهٔ ml:</strong> ریاضی 1 تا 3 ← ml 1 تا 4 (ریاضی 2 قبل از ml 4) ← ریاضی 4 تا 6 ← ml 5 ← ریاضی 7 ← ml 6 و 7 ← ریاضی 8 ← ml 8 ← ریاضی 9 ← ml 9 و 10 ← ریاضی 10 ← ml 11 ← ریاضی 11 ← ml 12 تا 14.</p>
+<div class="callout"><span class="label">درس‌های 12 تا 15: یک قدم جلوتر از کلاس</span>این چهار درس ریاضی جلسه‌هایی را آماده می‌کنند که اسلایدشان هنوز نرسیده ولی تقریباً در هر درس یادگیری ماشین بعد از درخت تصمیم می‌آیند: Naive Bayes، k-NN و k-means، و رگرسیون خطی. چون جا افتادن این مهارت‌ها وقت می‌برد، بهتر است از حالا شروع کنید.</div>
+<section class="step"><h2><span class="n">درس 12</span>احتمال</h2><p>احتمال = حالت‌های مطلوب ÷ همهٔ حالت‌ها؛ متمم <span class="l">1 − P(A)</span>؛ فراوانی نسبی؛ «و» و «یا» در حالت‌های ساده. <strong>در ml:</strong> جلسه‌های بعدی: Naive Bayes و هر مدلی که «احتمال» تحویل می‌دهد.</p><p><a href="../lessons/0012-probability.html">درس 0012</a> · <a href="../../work/lesson-12.html">برگهٔ تمرین</a></p></section>
+<section class="step"><h2><span class="n">درس 13</span>احتمال شرطی و قاعدهٔ بیز</h2><p><span class="l">P(A|B)</span> از جدول شمارش 2 × 2؛ چرا <span class="l">P(A|B) ≠ P(B|A)</span>؛ استقلال؛ قاعدهٔ بیز. <strong>در ml:</strong> جلسه‌های بعدی: Naive Bayes.</p><p><a href="../lessons/0013-conditional-probability.html">درس 0013</a> · <a href="../../work/lesson-13.html">برگهٔ تمرین</a></p></section>
+<section class="step"><h2><span class="n">درس 14</span>فاصله: اقلیدسی و منهتن</h2><p>فاصلهٔ دو نقطه با چند ویژگی؛ نزدیک‌ترین همسایه؛ چرا باید ویژگی‌ها را هم‌مقیاس کرد (همان z درس 6 ml). <strong>در ml:</strong> جلسه‌های بعدی: k-NN و k-means.</p><p><a href="../lessons/0014-distance.html">درس 0014</a> · <a href="../../work/lesson-14.html">برگهٔ تمرین</a></p></section>
+<section class="step"><h2><span class="n">درس 15</span>معادلهٔ خط و شیب</h2><p><span class="l">y = a + b·x</span>؛ شیب از دو نقطه؛ پیش‌بینی <span class="l">ŷ</span>؛ باقیمانده <span class="l">y − ŷ</span>؛ مجموع مربع باقیمانده‌ها. <strong>در ml:</strong> جلسه‌های بعدی: رگرسیون خطی.</p><p><a href="../lessons/0015-line-and-slope.html">درس 0015</a> · <a href="../../work/lesson-15.html">برگهٔ تمرین</a></p></section>
+
+<p><strong>ترتیب پیشنهادی با دورهٔ ml:</strong> ریاضی 1 تا 3 ← ml 1 تا 4 (ریاضی 2 قبل از ml 4) ← ریاضی 4 تا 6 ← ml 5 ← ریاضی 7 ← ml 6 و 7 ← ریاضی 8 ← ml 8 ← ریاضی 9 ← ml 9 و 10 ← ریاضی 10 ← ml 11 ← ریاضی 11 ← ml 12 تا 14 ← ریاضی 12 تا 15، قبل از جلسه‌های بعدی (Naive Bayes ← ریاضی 12 و 13؛ k-NN و k-means ← ریاضی 14؛ رگرسیون خطی ← ریاضی 15). بخش 2 <a href="placement.html">آزمون تعیین سطح</a> نشان می‌دهد کدام را می‌توانید رد کنید.</p>
 </main>
+<script src="../assets/progress.js"></script>
 </body>
 </html>
